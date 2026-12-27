@@ -1,39 +1,24 @@
-# Shiv Prem Agencies
+# Shiv Prem Agencies storefront
 
-A premium storefront for candle fragrances and aroma oils.
+Production source for [Shiv Prem Agencies](https://www.shivpremagencies.in/). The storefront uses Vite and is hosted on Vercel. Supabase provides the live catalogue, account and order data. Razorpay handles payment.
 
-## Current implementation
+## Develop and build
 
-- Next.js App Router + TypeScript starter
-- Botanical green, cream, and earthy visual system
-- Responsive landing page at `/`
-- Searchable, filterable catalogue at `/catalogue`
-- Candle fragrance and aroma oil categories
-- Pack options from 500 ml through 10 kg
-- Custom kg input in the catalogue
-- Client-side cart at `/cart` with localStorage persistence
-- Sign in at `/sign-in`, sign up at `/sign-up`, and account dashboard at `/account`
+Use Node.js 24.x, matching the Vercel project. Run `npm ci` and `npm run dev` for local development. Run `npm run build` and `npm run audit:site` to verify a release. The production build uses the live Supabase catalogue when configured.
 
-## Run locally
+Set environment variables in Vercel or in a gitignored local environment file. See [admin setup](ADMIN_SETUP.md), [Google sign-in setup](GOOGLE_SIGN_IN_SETUP.md) and [payments setup](PAYMENTS_SETUP.md) for variable names and access requirements.
 
-```bash
-npm install
-npm run dev
-```
+## Shipping release
 
-Open http://localhost:3000, then visit `/catalogue`.
+The [November 12, 2026 database migration](supabase/2026-11-12-shipping-regular-prices.sql) is already applied to the production Supabase project. It restores regular rates and calculates shipping in the order RPCs. For another environment, apply it after the existing catalogue, Discovery Box and first-order offer migrations.
 
-## Important authentication note
+Bulk shipping is ₹50 for the first 100 g plus ₹30 for each additional 100 g or part thereof, based on combined order weight. The Discovery Box ships for ₹50.
 
-The current sign-in/account flow is a client-side UX prototype using browser localStorage. It must be replaced with server-side authentication, password hashing, sessions, and database persistence before production use.
 
-## Important catalogue note
+## GitHub and Vercel
 
-The current data in `lib/catalog.ts` is a starter catalogue. Replace it with the complete, verified fragrance list from the supplied PDF before launch. Starter prices are configurable placeholders and must be verified before accepting orders.
+This repository contains the storefront source synchronized from the December 24, 2026 production deployment, including its pages, generators, serverless API handlers and public assets.
 
-## Next milestones
+Vercel project `shiv-prem-agencies` is connected to this repository. Changes committed to `main` trigger a production build; other branches receive preview deployments. Run `npm ci` and `npm run audit:release` before merging changes. Keep the Vercel framework preset at Vite and the project root at the repository root. The build and routing configuration lives in `vercel.json`.
 
-1. Replace demo auth with secure Auth.js/database authentication.
-2. Add Prisma/PostgreSQL persistence for products, variants, inventory, customers, addresses, and orders.
-3. Add protected admin routes and dashboard.
-4. Connect cart checkout and payment-provider-ready order creation.
+Environment variables remain in Vercel and gitignored local environment files. Supabase stores live customer accounts, orders, stock and catalogue data separately; database contents are not a GitHub backup. Never commit environment files, payment secrets or Supabase service role keys.

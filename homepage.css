@@ -1,0 +1,27 @@
+@import './fonts.css';
+@import './soap-catalogue.css';
+@import './extra.css';
+@import './atelier.css';
+@import './marketplace.css';
+@import './storefront-hero.css';
+@import './journal.css';
+@import './perfume-collection.css';
+@import './performance.css';
+@import './readable-storefront.css';
+
+/* Keep the shopping entry points visible while deferring layout farther down. */
+.campaign-gallery,
+#scent-finder,
+#about,
+#making-journey {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 520px;
+}
+
+@media (max-width: 700px) {
+  #about,
+  #making-journey,
+  #scent-finder {
+    contain-intrinsic-block-size: auto 780px;
+  }
+}

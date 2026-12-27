@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "Shiv Prem Agencies",
+  "short_name": "Shiv Prem",
+  "description": "Fragrances and aromatic oils for makers and businesses.",
+  "lang": "en-IN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f6f0",
+  "theme_color": "#00a651",
+  "icons": [
+    {"src": "/assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "/assets/shivprem-logo.png", "sizes": "any", "type": "image/png", "purpose": "any"}
+  ]
+}

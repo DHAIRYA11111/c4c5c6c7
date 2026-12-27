@@ -1,0 +1,36 @@
+/* Preserve the original typography; reduce italics in selected headings only. */
+.market-hero-copy :is(h1,h2) em,.page-hero h1 em,.section-top h2 em{font-style:normal!important}
+.marketplace-home .market-hero{width:100%!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important}
+.marketplace-home .market-slide.image-only-slide{padding:0!important;min-height:0!important}
+.marketplace-home .image-only-slide>a,.marketplace-home .image-only-slide img{display:block;width:100%!important;max-width:none!important;margin:0!important;border-radius:0!important}
+.marketplace-home .image-only-slide img{height:auto!important;object-fit:cover!important}
+.buy-now{display:inline-flex;align-items:center;justify-content:center;background:#163e2b;color:#fff!important;border:1px solid #163e2b;border-radius:5px;padding:12px 20px;min-height:44px;text-decoration:none!important;margin-top:10px;font-size:15px!important}
+.all-catalogue-section{margin:42px 0}.all-catalogue-section>p{margin:0 0 20px}.all-products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;align-items:stretch}.all-product-card{display:flex;flex-direction:column;min-width:0;border:1px solid #d5ded7;border-radius:8px;padding:0;gap:12px;background:white;overflow:hidden}.all-product-card>a:first-child{flex:1;border:0!important;padding:0!important}.all-product-card-link{display:flex;flex-direction:column;gap:12px;text-decoration:none!important}.all-card{border-radius:7px 7px 0 0}.all-product-card-copy{display:block;padding:0 16px}.all-product-card-copy h3{margin:5px 0 8px}.all-product-card-copy p{font-size:14px;color:#53614e}.all-product-rate{padding:0 16px;margin:0;font-size:15px}.all-product-rate small{font-size:12px;color:#65755e}.all-product-prices{margin:0 16px 4px;border-top:1px solid #d7dfd5;border-bottom:1px solid #d7dfd5}.all-product-prices summary{cursor:pointer;padding:11px 0;font-weight:600;text-underline-offset:3px}.all-product-prices table{width:100%;border-collapse:collapse;margin:0 0 12px;font-size:13px}.all-product-prices caption{text-align:left;color:#65755e;font-size:12px;padding:3px 0 8px}.all-product-prices th,.all-product-prices td{text-align:left;padding:7px 4px;border-bottom:1px solid #e5e8e1}.all-product-prices td{text-align:right;white-space:nowrap}.all-product-prices td small{color:#65755e}.all-product-card>.buy-now{align-self:stretch;margin:0 16px 16px}
+@media(max-width:520px){.all-products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.all-product-card-copy{padding:0 10px}.all-product-card-copy h3{font-size:19px}.all-product-card-copy p{font-size:12px}.all-product-rate{padding:0 10px;font-size:13px}.all-product-prices{margin-inline:10px}.all-product-card>.buy-now{margin-inline:10px;padding-inline:10px;font-size:13px!important}}
+#account-btn,.header-account-btn:not(#wishlist-btn),label:has(input[name="save_address"]){display:none!important}
+.pcard-actions{flex-wrap:wrap;gap:8px}
+
+.marketplace-home .collections-section h1 {
+  max-width: 20ch;
+  margin: 0;
+  font-size: clamp(39px, 4vw, 57px);
+  letter-spacing: -.035em;
+}
+.marketplace-home .market-hero-copy .discovery-slide-accent { color: #4f6242; }
+
+/* Collection directory */
+.shop-directory { background: #152d24; color: #e3e9e1; padding: 56px 6% 64px; }
+.shop-directory-inner { max-width: 1240px; margin: 0 auto; }
+.shop-directory #shop-directory-title { color: #fff; font-size: clamp(30px, 3vw, 42px); margin: 0 0 30px; }
+.shop-directory-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 72px; list-style: none; padding: 0; margin: 0; }
+.shop-directory-grid li { min-width: 0; }
+.shop-directory-grid h3 { margin: 0 0 8px; font-size: 24px; font-family: inherit; font-weight: 400; }
+.shop-directory-grid a { color: #c3dfc5; text-decoration: none; text-underline-offset: 5px; }
+.shop-directory-grid a:hover { text-decoration: underline; }
+.shop-directory-grid a:focus-visible { outline: 2px solid #c3dfc5; outline-offset: 5px; }
+.shop-directory-grid p { color: #d1dad1; font-size: 16px; line-height: 1.65; margin: 0; max-width: 52ch; }
+@media (max-width: 600px) {
+  .shop-directory { padding: 40px 6%; }
+  .shop-directory-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .shop-directory-grid h3 { font-size: 22px; }
+}

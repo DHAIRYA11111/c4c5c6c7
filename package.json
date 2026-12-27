@@ -1,23 +1,38 @@
 {
   "name": "shiv-prem-agencies",
-  "version": "0.1.0",
-  "private": true,
+  "version": "1.0.0",
+  "description": "Shiv Prem Agencies fragrance storefront and business dashboard",
+  "main": "index.js",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "predev": "node scripts/generate-content.mjs",
+    "prebuild": "node scripts/optimize-catalogue-images.mjs && node scripts/generate-content.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "postbuild": "node scripts/render-pack-landings.mjs",
+    "preview": "vite preview",
+    "audit:site": "node scripts/audit-site.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "audit:release": "npm run build && npm run audit:site && npm test"
   },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
   "dependencies": {
-    "next": "14.2.15",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
-    "lucide-react": "^0.468.0"
+    "@supabase/supabase-js": "^2.117.2",
+    "@vercel/analytics": "^2.0.1",
+    "cannon-es": "^0.20.0",
+    "dotenv": "^18.0.6",
+    "razorpay": "^2.9.8",
+    "three": "^0.186.0",
+    "three-mesh-bvh": "^0.9.14"
   },
   "devDependencies": {
-    "@types/node": "^20.17.10",
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
-    "typescript": "^5.7.2"
+    "puppeteer-core": "^25.13.0",
+    "sharp": "^0.35.5",
+    "vite": "^8.2.2"
+  },
+  "type": "module",
+  "engines": {
+    "node": "24.x"
   }
 }

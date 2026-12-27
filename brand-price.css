@@ -1,0 +1,26 @@
+@import url('/fonts.css');
+
+/* One shared brand lockup for every header and footer that uses the logo. */
+.product-brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
+.product-brand .brand-text{font:600 22px/.95 'Cormorant Garamond',Georgia,serif;letter-spacing:.015em;white-space:nowrap}
+.product-brand .brand-text small{display:block;font:600 7px/1.5 'DM Sans',Arial,sans-serif;letter-spacing:.22em;margin-top:7px}
+.catalogue-page .catalogue-footer .brand-text{color:#f6f5ef}
+.catalogue-page .catalogue-footer .brand-text small{color:#b5c9b2}
+.brand-header{display:flex;align-items:center;padding:22px 6%;border-bottom:1px solid #d7dfd5}
+
+/* Make the selected pack's price easy to scan while keeping the tax detail visible. */
+.product-price{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;margin:8px 0 4px;padding:15px 16px;border:1px solid #d7dfd1;border-radius:8px;background:#fffdf8}
+.product-price strong{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:clamp(36px,4vw,46px);font-weight:650;line-height:1;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.product-price>span{flex-basis:100%;font-size:12px;line-height:1.35;color:#65755e}
+.product-price-breakdown{margin:0 0 20px;padding-left:2px}
+.product-price strong .sale-price{color:#785b12!important;font-size:inherit!important;line-height:inherit!important}
+.product-price strong .sale-original{font-size:17px!important}
+.product-price strong .sale-badge{font-size:11px!important;padding:5px 8px;line-height:1.2}
+
+@media(max-width:600px){
+  .product-brand .brand-text{font-size:19px}
+  .product-brand .brand-text small{font-size:5px;letter-spacing:.18em}
+  .product-price{padding:13px 14px}
+  .product-price strong{font-size:36px}
+  .product-price strong .sale-original{font-size:15px!important}
+}

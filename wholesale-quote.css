@@ -1,0 +1,46 @@
+.quote-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:24px 0}.quote-form label,.quote-result label{display:flex;flex-direction:column;gap:7px;font-weight:600;min-width:0}.quote-wide{grid-column:1/-1}.quote-form input,.quote-form select,.quote-form textarea,.quote-result textarea{box-sizing:border-box;width:100%;max-width:100%;min-width:0;padding:12px;border:1px solid #7b8f80;border-radius:6px;background:white;color:#183e2b;font:400 1rem/1.5 Arial,sans-serif}.quote-form small{font-size:.875rem;font-weight:400;line-height:1.5}.quote-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;border:1px solid #123c2b;border-radius:6px;padding:10px 20px;background:#123c2b;color:white!important;font:600 1rem/1.5 Arial,sans-serif;cursor:pointer;text-decoration:none!important}.quote-actions{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0}.quote-result textarea{margin-top:10px;resize:vertical}.quote-form :focus-visible,.quote-result :focus-visible{outline:3px solid #96722b;outline-offset:3px}#quote{scroll-margin-top:100px}#quote-status{min-height:1.8em}@media(max-width:600px){.quote-form{grid-template-columns:minmax(0,1fr)}.quote-actions>*{width:100%}}
+.quote-pack-prices {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: 1rem;
+  color: #183e2b;
+  font-variant-numeric: tabular-nums;
+}
+
+.quote-pack-prices caption {
+  padding-bottom: .75rem;
+  text-align: start;
+}
+
+.quote-pack-prices th,
+.quote-pack-prices td {
+  padding: .6rem clamp(.35rem, 2vw, 1rem);
+  border-bottom: 1px solid #bdcbbf;
+  text-align: start;
+  vertical-align: top;
+}
+
+.quote-pack-prices thead {
+  background: #edf2eb;
+}
+
+.quote-pack-prices td,
+.quote-pack-prices thead th:not(:first-child) {
+  text-align: end;
+  white-space: nowrap;
+}
+
+.quote-pack-prices small {
+  display: block;
+  font-weight: 400;
+}
+
+.quote-actions{align-items:center}
+.quote-pack-prices th{overflow-wrap:anywhere}
+#pack-price-heading {scroll-margin-top:120px}
+@media (max-width:490px) {
+  .quote-pack-prices {font-size:13px;table-layout:fixed}
+  .quote-pack-prices th:first-child {width:36%}
+  .quote-pack-prices td{white-space:normal;overflow-wrap:anywhere}
+  .quote-pack-prices th,.quote-pack-prices td{padding:.55rem .2rem}
+}

@@ -1,0 +1,50 @@
+.marketplace-home .maker-assurances small,
+.marketplace-home .section-top>p,
+.marketplace-home .collection-meta p,
+.marketplace-home .gallery-heading>p,
+.marketplace-home .finder-result>p,
+.marketplace-home .finder-fineprint,
+.marketplace-home .contact-copy>p:not(.eyebrow),
+.marketplace-home .contact address,
+.marketplace-home .form-intro>p,
+.marketplace-home .seo-intro>p {
+  color: #535f50 !important;
+}
+.marketplace-home .featured-price .sale-original {
+  color: #5e6959 !important;
+}
+.marketplace-home .featured-group-head h3 small {
+  color: #535f50 !important;
+}
+.marketplace-home .welcome-eyebrow {
+  color: #535f50 !important;
+}
+.marketplace-home .market-hero-controls .hero-dot {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+.marketplace-home .market-hero-controls .hero-dot::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8b9e83;
+  content: "";
+}
+.marketplace-home .market-hero-controls .hero-dot.active::before {
+  width: 24px;
+  height: 7px;
+  border-radius: 99px;
+  background: #dfebc4;
+}
+.marketplace-home .footer-links a {
+  min-height: 24px;
+  line-height: 2.4;
+}

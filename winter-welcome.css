@@ -1,0 +1,13 @@
+.winter-entry {position:fixed;inset:0;z-index:980;pointer-events:none;overflow:hidden;animation:winter-fade 4.8s both}
+.winter-entry i {position:absolute;top:-10px;aspect-ratio:1;border-radius:50%;background:white;box-shadow:0 0 4px #7c9eaf80;animation:winter-fall 5s ease-in-out infinite}
+.winter-entry i:nth-of-type(3n) {animation-duration:6.5s;filter:blur(1px)}
+.winter-friend {position:absolute;width:clamp(62px,7vw,105px);left:16px;bottom:78px;filter:drop-shadow(0 5px 7px #172d3240);animation:pop-in .75s both}
+.winter-wave {transform-origin:81px 100px;animation:wave .6s ease-in-out alternate infinite}
+.winter-ribbon {position:absolute;right:-81px;top:26px;width:255px;height:31px;background:linear-gradient(#920d24,#d13743 12%,#ac1329 52%,#76041a);border-block:2px solid #efd19d;box-shadow:0 2px 8px #30081244;transform:rotate(45deg);animation:untie 4.4s both}
+@keyframes winter-fade {0%,78%{opacity:1}100%{opacity:0}}
+@keyframes winter-fall {to{transform:translate(45px,calc(100dvh + 25px)) rotate(120deg)}}
+@keyframes pop-in {from{transform:translateY(150%) rotate(-15deg)}75%{transform:translateY(-6%)}}
+@keyframes wave {to{transform:rotate(28deg)}}
+@keyframes untie {0%{transform:rotate(45deg) translateX(-125%)}20%,64%{transform:rotate(45deg)}100%{transform:rotate(45deg) translateX(125%)}}
+@media(max-width:700px){.winter-ribbon{top:12px;right:-98px;height:16px}}
+@media(prefers-reduced-motion:reduce){.winter-entry{display:none}}

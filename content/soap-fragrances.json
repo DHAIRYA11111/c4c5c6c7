@@ -1,0 +1,429 @@
+[
+  {
+    "name": "Al Arabia Oudh",
+    "sku": "SD-001",
+    "slug": "soap-fragrance-al-arabia-oudh",
+    "price_per_kg": 1800,
+    "description": "Start here for an oud-inspired soap brief. Compare Al Arabia Oudh with Amber Oudh in the same base if you are deciding how prominent you want the amber impression to be."
+  },
+  {
+    "name": "Aloe Vera",
+    "sku": "SD-002",
+    "slug": "soap-fragrance-aloe-vera",
+    "price_per_kg": 1200,
+    "description": "For a fresh, green soap concept, compare Aloe Vera with Cucumber. The name describes the fragrance idea and says nothing about aloe content."
+  },
+  {
+    "name": "Amber Oudh",
+    "sku": "SD-003",
+    "slug": "soap-fragrance-amber-oudh",
+    "price_per_kg": 2600,
+    "description": "Amber Oudh pairs two familiar perfume ideas in its name. Shortlist it alongside Musk for a warm soap range, or Al Arabia Oudh when oud is the focus."
+  },
+  {
+    "name": "Aqua",
+    "sku": "SD-004",
+    "slug": "soap-fragrance-aqua",
+    "price_per_kg": 1400,
+    "description": "Consider Aqua for a water-inspired wash. Smell it beside Fresh Linen to decide whether your brief calls for an aquatic impression or a laundry association."
+  },
+  {
+    "name": "Ariel",
+    "sku": "SD-005",
+    "slug": "soap-fragrance-ariel",
+    "price_per_kg": 850,
+    "description": "Ariel is the catalogue reference to quote when sampling this laundry-inspired fragrance. Compare it with Surf in your actual detergent base and keep the sample codes with your wash notes."
+  },
+  {
+    "name": "Bergamot",
+    "sku": "SD-006",
+    "slug": "soap-fragrance-bergamot",
+    "price_per_kg": 2500,
+    "description": "Try Bergamot alongside Lemon when choosing a citrus direction for soap. Ask for the specification for this fragrance oil if your formula calls for a particular botanical ingredient."
+  },
+  {
+    "name": "Blueberry",
+    "sku": "SD-007",
+    "slug": "soap-fragrance-blueberry",
+    "price_per_kg": 1600,
+    "description": "For a berry-themed soap collection, sample Blueberry beside Strawberry. Evaluate both in the same unfragranced base so that its own smell stays constant."
+  },
+  {
+    "name": "Bouquet",
+    "sku": "SD-008",
+    "slug": "soap-fragrance-bouquet",
+    "price_per_kg": 2200,
+    "description": "Bouquet is a starting point for a mixed-floral concept. Compare it with single-flower references such as Rose and Jasmine before choosing the direction for a bar."
+  },
+  {
+    "name": "Camay",
+    "sku": "SD-009",
+    "slug": "soap-fragrance-camay",
+    "price_per_kg": 2000,
+    "description": "Shortlist Camay when you have a classic beauty-bar reference in your brief. Supply a reference sample if matching a particular scent impression matters."
+  },
+  {
+    "name": "Cedar and Balsam",
+    "sku": "SD-010",
+    "slug": "soap-fragrance-cedar-and-balsam",
+    "price_per_kg": 2000,
+    "description": "Choose Cedar and Balsam for a wood-inspired shortlist. Sandal Mysore is a useful second sample when you want to compare two distinct wood references."
+  },
+  {
+    "name": "Chamomile",
+    "sku": "SD-011",
+    "slug": "soap-fragrance-chamomile",
+    "price_per_kg": 1350,
+    "description": "Chamomile suits a brief built around a herbal-floral fragrance idea. Sample it against Lavender and judge the aroma of the finished wash as well as the concentrate."
+  },
+  {
+    "name": "Cherry",
+    "sku": "SD-012",
+    "slug": "soap-fragrance-cherry",
+    "price_per_kg": 1800,
+    "description": "Compare Cherry with Red Apple for a fruit-led bar. A side-by-side trial makes it easier to choose between the stone-fruit and orchard-fruit themes."
+  },
+  {
+    "name": "Cinthol",
+    "sku": "SD-013",
+    "slug": "soap-fragrance-cinthol",
+    "price_per_kg": 1250,
+    "description": "Use the Cinthol catalogue name when requesting a reference-style fragrance for a soap trial. Test it alongside Cologne if a fresh personal-care scent is your starting point."
+  },
+  {
+    "name": "Cologne",
+    "sku": "SD-014",
+    "slug": "soap-fragrance-cologne",
+    "price_per_kg": 1500,
+    "description": "Cologne offers a perfumery reference for a wash or bar. Compare it with Bergamot for a citrus-led alternative, then record which better fits the finished product."
+  },
+  {
+    "name": "Comfort",
+    "sku": "SD-015",
+    "slug": "soap-fragrance-comfort",
+    "price_per_kg": 1200,
+    "description": "For a fabric-care scent brief, compare the Comfort reference with Fresh Linen. Evaluate a washed and dried swatch in your own trial before selecting the production fragrance."
+  },
+  {
+    "name": "Cucumber",
+    "sku": "SD-016",
+    "slug": "soap-fragrance-cucumber",
+    "price_per_kg": 1500,
+    "description": "Cucumber is a useful starting point for a green, garden-inspired wash. Pair it with Watermelon on the sample shortlist if you also want to explore a fruit direction."
+  },
+  {
+    "name": "Denim",
+    "sku": "SD-017",
+    "slug": "soap-fragrance-denim",
+    "price_per_kg": 1400,
+    "description": "Choose the Denim reference when comparing grooming-inspired scents for a bar. Keep Park Avenue as a second reference and judge both in the same soap base."
+  },
+  {
+    "name": "Dettol",
+    "sku": "SD-018",
+    "slug": "soap-fragrance-dettol",
+    "price_per_kg": 1400,
+    "description": "Dettol identifies a scent reference in this collection. For a hygiene-themed wash, evaluate the aroma independently of any cleansing or antimicrobial claims about your finished formula."
+  },
+  {
+    "name": "Dove",
+    "sku": "SD-019",
+    "slug": "soap-fragrance-dove",
+    "price_per_kg": 1000,
+    "description": "Compare the Dove reference with Camay for a beauty-bar brief. Ask for application guidance for your exact base before selecting between the two."
+  },
+  {
+    "name": "Fair N Lovely",
+    "sku": "SD-020",
+    "slug": "soap-fragrance-fair-n-lovely",
+    "price_per_kg": 1600,
+    "description": "Use the full catalogue name Fair N Lovely when requesting this reference fragrance. Specify whether the concept is a wash or a leave-on cosmetic so the team can identify the relevant documentation."
+  },
+  {
+    "name": "Fresh Linen",
+    "sku": "SD-021",
+    "slug": "soap-fragrance-fresh-linen",
+    "price_per_kg": 1600,
+    "description": "Shortlist Fresh Linen for a freshly laundered scent theme. Compare it with Aqua on a damp and a dry test swatch if the final product is a laundry detergent."
+  },
+  {
+    "name": "Frutella",
+    "sku": "SD-022",
+    "slug": "soap-fragrance-frutella",
+    "price_per_kg": 2200,
+    "description": "Frutella is an option for a confectionery-inspired fruit brief. Try it alongside Grape or Strawberry when deciding between a mixed-fruit idea and one named fruit."
+  },
+  {
+    "name": "Grape",
+    "sku": "SD-023",
+    "slug": "soap-fragrance-grape",
+    "price_per_kg": 1400,
+    "description": "Grape gives a distinct fruit reference for a playful soap range. Compare it with Blueberry and record which impression is easier to recognise in your finished base."
+  },
+  {
+    "name": "Hamam",
+    "sku": "SD-024",
+    "slug": "soap-fragrance-hamam",
+    "price_per_kg": 1500,
+    "description": "Hamam is a named soap-style reference. If your brief also mentions a herbal direction, trial Neem separately and keep both sample labels for the reorder."
+  },
+  {
+    "name": "Jasmine",
+    "sku": "SD-025",
+    "slug": "soap-fragrance-jasmine",
+    "price_per_kg": 900,
+    "description": "For a jasmine-led floral bar, compare Jasmine with Mogra. Use the two catalogue codes when reordering because they identify separate fragrances."
+  },
+  {
+    "name": "Kesar Chandan",
+    "sku": "SD-026",
+    "slug": "soap-fragrance-kesar-chandan",
+    "price_per_kg": 3800,
+    "description": "Kesar Chandan takes its name from saffron and sandalwood. Compare this fragrance idea with Sandal Mysore when choosing between a paired theme and a sandalwood-led brief."
+  },
+  {
+    "name": "Lavender",
+    "sku": "SD-027",
+    "slug": "soap-fragrance-lavender",
+    "price_per_kg": 1400,
+    "description": "Compare Lavender with Chamomile for a botanical-inspired soap range. This entry is a fragrance oil. If the specification calls for lavender essential oil, ask for the separate material."
+  },
+  {
+    "name": "Lemon",
+    "sku": "SD-028",
+    "slug": "soap-fragrance-lemon",
+    "price_per_kg": 900,
+    "description": "Lemon is the straightforward starting point for a lemon-themed detergent or soap trial. Compare it with Lemon Bru and Lemon LG using labelled samples of the same base."
+  },
+  {
+    "name": "Lemon Bru",
+    "sku": "SD-029",
+    "slug": "soap-fragrance-lemon-bru",
+    "price_per_kg": 1000,
+    "description": "Lemon Bru is a separate selection from Lemon and Lemon LG. Include “Bru” on the sample label and test it alongside the other two if you are matching an existing lemon brief."
+  },
+  {
+    "name": "Lemon LG",
+    "sku": "SD-030",
+    "slug": "soap-fragrance-lemon-lg",
+    "price_per_kg": 1250,
+    "description": "Order by the full name Lemon LG to distinguish it from Lemongrass. Sample both when you are deciding between two lemon-associated fragrance ideas."
+  },
+  {
+    "name": "Lemongrass",
+    "sku": "SD-031",
+    "slug": "soap-fragrance-lemongrass",
+    "price_per_kg": 1400,
+    "description": "Shortlist Lemongrass for a citrus-herbal concept. Compare it with Lemon for a fruit-led alternative and specify fragrance oil when placing a repeat order."
+  },
+  {
+    "name": "Lifebuoy",
+    "sku": "SD-032",
+    "slug": "soap-fragrance-lifebuoy",
+    "price_per_kg": 1200,
+    "description": "Lifebuoy is a reference for evaluating a familiar soap scent. Compare the aroma of the finished trial bar with your reference sample before selecting it for production."
+  },
+  {
+    "name": "Lily",
+    "sku": "SD-033",
+    "slug": "soap-fragrance-lily",
+    "price_per_kg": 1800,
+    "description": "Try Lily alongside Orchid when narrowing a floral wash brief. Evaluate the two after dilution in the intended base to choose the flower impression you prefer."
+  },
+  {
+    "name": "Lime",
+    "sku": "SD-034",
+    "slug": "soap-fragrance-lime",
+    "price_per_kg": 1000,
+    "description": "Compare Lime with Lemon for a citrus soap. If your brief also mentions a lime drink, include Lime Squash as a third sample."
+  },
+  {
+    "name": "Lime Squash",
+    "sku": "SD-035",
+    "slug": "soap-fragrance-lime-squash",
+    "price_per_kg": 1200,
+    "description": "For a lime-drink-inspired scent idea, begin with Lime Squash. Compare it directly with Lime to decide which better expresses the beverage theme in your formula."
+  },
+  {
+    "name": "Liril",
+    "sku": "SD-036",
+    "slug": "soap-fragrance-liril",
+    "price_per_kg": 1200,
+    "description": "Liril is one of the named soap references in this range. Use Lime as a comparison point if your brief calls for an identifiable citrus impression."
+  },
+  {
+    "name": "Lux",
+    "sku": "SD-037",
+    "slug": "soap-fragrance-lux",
+    "price_per_kg": 1000,
+    "description": "Sample the Lux reference for a perfumed beauty-bar concept. Bouquet makes a useful floral comparison when the brief has yet to settle on a single scent."
+  },
+  {
+    "name": "Maxi",
+    "sku": "SD-038",
+    "slug": "soap-fragrance-maxi",
+    "price_per_kg": 1400,
+    "description": "Request Maxi by its catalogue code when matching a supplier sample or an existing order. A reference strip or retained bar will help the team understand the scent you have in mind."
+  },
+  {
+    "name": "Mogra",
+    "sku": "SD-039",
+    "slug": "soap-fragrance-mogra",
+    "price_per_kg": 1200,
+    "description": "Mogra is a flower-inspired option for a white-floral soap collection. Compare it with Jasmine and Rajnigandha to choose a single direction before scaling up."
+  },
+  {
+    "name": "Musk",
+    "sku": "SD-040",
+    "slug": "soap-fragrance-musk",
+    "price_per_kg": 2000,
+    "description": "Use Musk as a reference for a musk-led bar or wash. Compare it with Amber Oudh if you also want a warmer, oud-themed alternative on the shortlist."
+  },
+  {
+    "name": "Neem",
+    "sku": "SD-041",
+    "slug": "soap-fragrance-neem",
+    "price_per_kg": 1500,
+    "description": "Neem is the fragrance reference for a neem-inspired soap concept. If your formulation requires neem oil or extract, specify that ingredient separately when ordering."
+  },
+  {
+    "name": "Nivea",
+    "sku": "SD-042",
+    "slug": "soap-fragrance-nivea",
+    "price_per_kg": 1400,
+    "description": "Nivea is a personal-care scent reference in the fragrance list. Identify the intended cosmetic format when asking about a trial, especially if you are comparing wash-off and leave-on uses."
+  },
+  {
+    "name": "Orange",
+    "sku": "SD-043",
+    "slug": "soap-fragrance-orange",
+    "price_per_kg": 1200,
+    "description": "For an orange-led soap brief, start with Orange and add Orange Cinnamon to the trial if you want a spice-inspired alternative. Keep the base and trial conditions consistent."
+  },
+  {
+    "name": "Orange Cinnamon",
+    "sku": "SD-044",
+    "slug": "soap-fragrance-orange-cinnamon",
+    "price_per_kg": 2000,
+    "description": "Orange Cinnamon brings citrus and spice together as a fragrance concept. Try it beside Orange when deciding how closely a seasonal soap should follow a single-fruit theme."
+  },
+  {
+    "name": "Orchid",
+    "sku": "SD-045",
+    "slug": "soap-fragrance-orchid",
+    "price_per_kg": 2200,
+    "description": "Orchid is a named floral direction for a personal-care scent brief. Sample it alongside Lily for a two-flower comparison in your chosen base."
+  },
+  {
+    "name": "Papaya",
+    "sku": "SD-046",
+    "slug": "soap-fragrance-papaya",
+    "price_per_kg": 1600,
+    "description": "Compare Papaya with Pineapple when designing a tropical fruit soap. Evaluate the fragrance after the bar has set to choose the closer match to your brief."
+  },
+  {
+    "name": "Park Avenue",
+    "sku": "SD-047",
+    "slug": "soap-fragrance-park-avenue",
+    "price_per_kg": 2400,
+    "description": "Park Avenue is a grooming-style reference to compare with Denim or Cologne. Specify the full product name on sample requests and repeat orders."
+  },
+  {
+    "name": "Peach",
+    "sku": "SD-048",
+    "slug": "soap-fragrance-peach",
+    "price_per_kg": 1500,
+    "description": "Peach is the stone-fruit option to try alongside Cherry. Choose between them after smelling the finished wash or bar at the intended product strength."
+  },
+  {
+    "name": "Pineapple",
+    "sku": "SD-049",
+    "slug": "soap-fragrance-pineapple",
+    "price_per_kg": 1350,
+    "description": "Select Pineapple for a tropical-fruit trial and compare it with Orange if citrus is also in your brief. The catalogue name identifies a scent direction."
+  },
+  {
+    "name": "Ponds",
+    "sku": "SD-050",
+    "slug": "soap-fragrance-ponds",
+    "price_per_kg": 1500,
+    "description": "Ponds is the named fragrance reference to request for a cosmetic-inspired brief. Give the team your intended product type and ask for its specific use documentation."
+  },
+  {
+    "name": "Raat Ki Rani",
+    "sku": "SD-051",
+    "slug": "soap-fragrance-raat-ki-rani",
+    "price_per_kg": 1400,
+    "description": "Raat Ki Rani takes its name from the night-blooming flower. Compare it with Mogra for a floral soap and retain the product code for future batches."
+  },
+  {
+    "name": "Rajnigandha",
+    "sku": "SD-052",
+    "slug": "soap-fragrance-rajnigandha",
+    "price_per_kg": 1400,
+    "description": "Rajnigandha and Tuberose are separate catalogue entries, even though the names refer to the same flower. Sample both if you are trying to reproduce a particular floral impression."
+  },
+  {
+    "name": "Red Apple",
+    "sku": "SD-053",
+    "slug": "soap-fragrance-red-apple",
+    "price_per_kg": 1200,
+    "description": "Choose Red Apple for an orchard-fruit scent theme. For a broader fruit range, trial it beside Peach to see which suits your bar or wash."
+  },
+  {
+    "name": "Rose",
+    "sku": "SD-054",
+    "slug": "soap-fragrance-rose",
+    "price_per_kg": 1700,
+    "description": "Rose is the single-flower reference to compare with Bouquet in a floral soap. Evaluate the finished base against your preferred rose reference before choosing a bulk pack."
+  },
+  {
+    "name": "Sandal Mysore",
+    "sku": "SD-055",
+    "slug": "soap-fragrance-sandal-mysore",
+    "price_per_kg": 4000,
+    "description": "For a sandalwood-inspired soap, compare Sandal Mysore with Kesar Chandan. The catalogue name describes the scent theme and does not establish the source of the ingredients."
+  },
+  {
+    "name": "Savlon",
+    "sku": "SD-056",
+    "slug": "soap-fragrance-savlon",
+    "price_per_kg": 1400,
+    "description": "Savlon is a scent reference for a hygiene-themed product brief. Ask about compatibility with your base and evaluate fragrance separately from any performance testing of the finished product."
+  },
+  {
+    "name": "Strawberry",
+    "sku": "SD-057",
+    "slug": "soap-fragrance-strawberry",
+    "price_per_kg": 1200,
+    "description": "Strawberry is a berry reference for a fruit-led wash or soap. Compare it with Blueberry for a two-berry range or with Frutella for a confectionery-inspired alternative."
+  },
+  {
+    "name": "Surf",
+    "sku": "SD-058",
+    "slug": "soap-fragrance-surf",
+    "price_per_kg": 950,
+    "description": "Compare Surf with Ariel when developing a laundry fragrance brief. Record the fragrance code, base and drying conditions alongside your observations on the test fabric."
+  },
+  {
+    "name": "Tagetes",
+    "sku": "SD-059",
+    "slug": "soap-fragrance-tagetes",
+    "price_per_kg": 1600,
+    "description": "Tagetes takes its name from the marigold family. Shortlist it with Chamomile if you are comparing flower-inspired scents beyond the usual rose and jasmine references."
+  },
+  {
+    "name": "Tuberose",
+    "sku": "SD-060",
+    "slug": "soap-fragrance-tuberose",
+    "price_per_kg": 1300,
+    "description": "Try Tuberose with Rajnigandha in matched sample bars. They have separate catalogue codes, so keep both codes on your test notes when choosing a reorder."
+  },
+  {
+    "name": "Watermelon",
+    "sku": "SD-061",
+    "slug": "soap-fragrance-watermelon",
+    "price_per_kg": 1400,
+    "description": "For a fresh fruit-themed wash, compare Watermelon with Cucumber. Sample Papaya as well if you want a tropical alternative for the same range."
+  }
+]

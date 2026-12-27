@@ -1,0 +1,138 @@
+.botanical-carousel.atelier-section {
+  padding-block: 22px 26px;
+  border-top: 1px solid #e0e3d5;
+}
+
+.botanical-carousel__header,
+.botanical-carousel__actions,
+.botanical-carousel__controls {
+  display: flex;
+  align-items: center;
+}
+
+.botanical-carousel__header {
+  justify-content: space-between;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.botanical-carousel__header h2 {
+  font: 500 clamp(23px, 3vw, 36px)/1.12 var(--display);
+  color: var(--green);
+  margin: 0;
+}
+
+.botanical-carousel__actions {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.botanical-carousel__shop {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 13px;
+}
+
+.botanical-carousel__controls {
+  gap: 4px;
+}
+
+.botanical-carousel__controls[hidden],
+.botanical-carousel__controls button[hidden] {
+  display: none;
+}
+
+.botanical-carousel__controls button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid #c9d0c3;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--green);
+  font: 600 12px/1 var(--sans);
+  cursor: pointer;
+}
+
+.botanical-carousel__controls button:is([data-botanical-previous], [data-botanical-next]) {
+  font-size: 24px;
+  font-weight: 400;
+  padding-bottom: 2px;
+}
+
+.botanical-carousel__controls button:hover {
+  background: #edf0e7;
+}
+
+.botanical-carousel__viewport {
+  display: flex;
+  gap: clamp(9px, 1.4vw, 19px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #c7cfc0 transparent;
+  margin: 0;
+  padding: 4px 4px 8px;
+  list-style: none;
+}
+
+.botanical-carousel__tile {
+  flex: 0 0 clamp(80px, 8vw, 108px);
+  min-width: 0;
+  scroll-snap-align: start;
+  text-align: center;
+}
+
+.botanical-carousel__tile a {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 2px;
+  border-radius: 8px;
+  color: var(--green);
+  text-decoration: none;
+  font: 600 12px/1.35 var(--sans);
+}
+
+.botanical-carousel__tile a:hover span,
+.botanical-carousel__tile a:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.botanical-carousel__tile a:focus-visible,
+.botanical-carousel__controls button:focus-visible,
+.botanical-carousel__shop:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.botanical-carousel__tile img {
+  display: block;
+  width: min(100%, 86px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid #e5dac3;
+  border-radius: 50%;
+  background: #f8eddb;
+}
+
+@media (max-width: 600px) {
+  .botanical-carousel.atelier-section {
+    padding-block: 16px 18px;
+  }
+
+  .botanical-carousel__header {
+    margin-bottom: 8px;
+  }
+
+  .botanical-carousel__tile img {
+    width: 68px;
+  }
+}

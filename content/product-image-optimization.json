@@ -1,0 +1,132 @@
+[
+  {
+    "sku": "AG-004",
+    "source": "https://ohxxgfoqnbgyrgvifips.supabase.co/storage/v1/object/public/product-images/1790589028430-2ee12b81-8082-4b89-b57f-65ba1bd6698f.png",
+    "path": "/assets/products/morgrra-2088c71c99fe.webp",
+    "originalBytes": 3555551,
+    "fullBytes": 79946,
+    "mobileBytes": 22016,
+    "width": 1200,
+    "height": 1365
+  },
+  {
+    "sku": "AG-019",
+    "source": "https://ohxxgfoqnbgyrgvifips.supabase.co/storage/v1/object/public/product-images/1790588994494-db0b4dd3-bb75-4b56-9ce7-bc0659ff26ba.png",
+    "path": "/assets/products/denim-2088c71c99fe.webp",
+    "originalBytes": 3555551,
+    "fullBytes": 79946,
+    "mobileBytes": 22016,
+    "width": 1200,
+    "height": 1365
+  },
+  {
+    "sku": "C-001",
+    "source": "https://ohxxgfoqnbgyrgvifips.supabase.co/storage/v1/object/public/product-images/1790600070487-eb11dc66-34ff-45d2-af76-4d31cb0f9c0f.png",
+    "path": "/assets/products/pink-fairy-gumdrop-c90968b2e215.webp",
+    "originalBytes": 1402501,
+    "fullBytes": 51710,
+    "mobileBytes": 16702,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "sku": "C-002",
+    "source": "https://ohxxgfoqnbgyrgvifips.supabase.co/storage/v1/object/public/product-images/1790600087739-8764019d-aebf-4319-a9bd-97a3cc3fb9cb.png",
+    "path": "/assets/products/aaa-fawak-3653e0782ea0.webp",
+    "originalBytes": 1594051,
+    "fullBytes": 60704,
+    "mobileBytes": 18114,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "sku": "C-003",
+    "source": "https://ohxxgfoqnbgyrgvifips.supabase.co/storage/v1/object/public/product-images/1790600099124-c23cea1f-6315-4eaa-bfaa-bf28e570d619.png",
+    "path": "/assets/products/pumpkin-spice-candle-6e8c83b182ee.webp",
+    "originalBytes": 1593948,
+    "fullBytes": 64658,
+    "mobileBytes": 18590,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "sku": "C-004",
+    "source": "https://ohxxgfoqnbgyrgvifips.supabase.co/storage/v1/object/public/product-images/1790600112268-f6844b6a-7751-4664-a9d1-58a6427197ee.png",
+    "path": "/assets/products/rose-oil-26a93ea0a27e.webp",
+    "originalBytes": 1390385,
+    "fullBytes": 48960,
+    "mobileBytes": 15656,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "sku": "C-005",
+    "source": "https://ohxxgfoqnbgyrgvifips.supabase.co/storage/v1/object/public/product-images/1790600129732-6d2d1e7d-0294-4210-9d12-e7abfd7c26cc.png",
+    "path": "/assets/products/rose-saffron-9deea94a1923.webp",
+    "originalBytes": 1404220,
+    "fullBytes": 50352,
+    "mobileBytes": 16230,
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "sku": "SITE-categories-oils",
+    "source": "https://ohxxgfoqnbgyrgvifips.supabase.co/storage/v1/object/public/product-images/site/1790599219966-5tebr82ef9w.png",
+    "path": "/assets/products/shiv-prem-categories-oils-c0b04c95a51a.webp",
+    "originalBytes": 231173,
+    "fullBytes": 16332,
+    "mobileBytes": 15460,
+    "width": 474,
+    "height": 270
+  },
+  {
+    "sku": "SITE-categories-soap",
+    "source": "https://ohxxgfoqnbgyrgvifips.supabase.co/storage/v1/object/public/product-images/site/1790599219163-evniowt751g.png",
+    "path": "/assets/products/shiv-prem-categories-soap-539254512cdf.webp",
+    "originalBytes": 244190,
+    "fullBytes": 21012,
+    "mobileBytes": 19384,
+    "width": 474,
+    "height": 474
+  },
+  {
+    "sku": "SITE-categories-candle",
+    "source": "https://ohxxgfoqnbgyrgvifips.supabase.co/storage/v1/object/public/product-images/site/1790599036615-wg2whghc0fk.png",
+    "path": "/assets/products/shiv-prem-categories-candle-acc6a0294f2e.webp",
+    "originalBytes": 430596,
+    "fullBytes": 28752,
+    "mobileBytes": 18662,
+    "width": 626,
+    "height": 417
+  },
+  {
+    "sku": "SITE-categories-supplies",
+    "source": "https://ohxxgfoqnbgyrgvifips.supabase.co/storage/v1/object/public/product-images/site/1790599220725-ak5mj4huy3c.png",
+    "path": "/assets/products/shiv-prem-categories-supplies-1ebdd18f2dd0.webp",
+    "originalBytes": 192436,
+    "fullBytes": 10168,
+    "mobileBytes": 9570,
+    "width": 474,
+    "height": 316
+  },
+  {
+    "sku": "SITE-categories-agarbatti",
+    "source": "https://ohxxgfoqnbgyrgvifips.supabase.co/storage/v1/object/public/product-images/site/1790599217997-ur60lop732.png",
+    "path": "/assets/products/shiv-prem-categories-agarbatti-61e846da9363.webp",
+    "originalBytes": 125518,
+    "fullBytes": 9898,
+    "mobileBytes": 9544,
+    "width": 474,
+    "height": 266
+  },
+  {
+    "sku": "SITE-hero-image_url",
+    "source": "https://ohxxgfoqnbgyrgvifips.supabase.co/storage/v1/object/public/product-images/site/1790895272886-13joytn2bmb.png",
+    "path": "/assets/products/shiv-prem-hero-image-url-847418dd0ec6.webp",
+    "originalBytes": 1984990,
+    "fullBytes": 246702,
+    "mobileBytes": 67402,
+    "width": 1024,
+    "height": 768
+  }
+]

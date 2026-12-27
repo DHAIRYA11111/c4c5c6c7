@@ -1,0 +1,222 @@
+.marketplace-home{--paper:#faf9f3;background:var(--paper)}
+.marketplace-home .site-header{height:auto;min-height:125px;display:grid;grid-template-columns:240px minmax(240px,1fr) auto;gap:0 45px;padding:18px 5% 0;background:#faf9f3fa}
+.marketplace-home .site-header .brand-text{font-size:28px}.marketplace-home .site-header .brand img{width:47px;height:47px}
+.storefront-search-trigger{display:flex;align-items:center;gap:15px;background:white;border:1px solid #dce2d4;border-radius:30px;padding:13px 22px;color:#6c7967;font-size:12px;text-align:left;width:100%;min-height:48px;transition:border-color .2s,box-shadow .2s}
+.storefront-search-trigger:hover{border-color:#6b8a5e;box-shadow:0 3px 16px #123c2b08}.storefront-search-trigger svg{width:18px;height:18px;fill:none;stroke:#123c2b;stroke-width:1.5}.storefront-search-trigger kbd{margin-left:auto;color:#658057;font:22px Georgia}
+.marketplace-home .header-center{grid-column:1/-1;grid-row:2}.marketplace-home .header-nav{justify-content:space-between;gap:22px;min-height:55px}.marketplace-home .header-nav a{font-size:11px}.nav-sample small{background:#d9ebc9;color:#32572d;border-radius:3px;padding:2px 5px;margin-left:4px;font-size:9px}.marketplace-home .header-actions{gap:18px}.marketplace-home .header-actions svg{width:20px;height:20px}.marketplace-home .header-search-icon-btn{display:none}.marketplace-home .cart-button{font-size:12px}
+.quick-categories{display:flex;justify-content:center;gap:35px;padding:25px 5% 24px;overflow-x:auto;scrollbar-width:none}.quick-categories::-webkit-scrollbar{display:none}.quick-categories>a{width:110px;flex:none;text-align:center;font-size:10px;line-height:1.6}.quick-categories img{width:80px;height:76px;border-radius:17px;object-fit:cover;margin:0 auto 8px;transition:transform .3s,box-shadow .3s}.quick-categories a:hover img{transform:translateY(-4px);box-shadow:0 7px 18px #294d2a25}.quick-categories b{font-size:6px;background:#e0eacb;color:#3b5d28;vertical-align:top;padding:2px 3px;border-radius:2px;margin-left:3px}
+.market-hero{margin:0 4.5%;max-width:1500px;border-radius:12px;overflow:hidden;background:#e7ebd9;border:1px solid #d7dfc9}.market-slide{display:grid;grid-template-columns:1fr 1.08fr;min-height:500px;animation:campaignIn .7s both}.market-hero-copy{padding:52px 7% 45px 9%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:radial-gradient(ellipse at 0 100%,#d9e5c8,transparent 65%),#edf1e2;min-width:0}.market-hero-copy .eyebrow{font-size:9px;letter-spacing:.14em;color:#657c4d;margin-bottom:20px}.market-hero-copy h1,.market-hero-copy h2{font:500 clamp(45px,4.5vw,72px)/1.02 var(--display);letter-spacing:-.04em;color:#133b27;max-width:650px}.market-hero-copy h1 em,.market-hero-copy h2 em{color:#6d8255}.market-hero-copy>p:not(.eyebrow){font-size:12px;line-height:1.9;max-width:360px;margin:20px 0 0;color:#65735a}.sample-facts{display:flex;gap:28px;margin:26px 0}.sample-facts span{font-size:9px;color:#6a7a5c;border-right:1px solid #cbd6bc;padding-right:26px}.sample-facts span:last-child{border:0;padding-right:0}.sample-facts b{display:block;font:500 31px/1.1 var(--display);color:#1d482c;margin-bottom:4px}.market-hero-copy .button{border-radius:4px;padding:15px 24px;font-size:12px;gap:35px}.hero-small-note{margin-top:14px;color:#7a866b;font-size:9px}.market-hero-picture{position:relative;min-width:0;overflow:hidden}.market-hero-picture>img{height:100%;width:100%;object-fit:cover;object-position:center}.sample-roundel{position:absolute;right:20px;top:22px;width:90px;height:90px;background:#eff3db;border:1px solid #8e9d6b;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:8px;color:#446138;transform:rotate(10deg);box-shadow:0 0 0 5px #eff3db80;letter-spacing:.04em}.sample-roundel strong{font:500 31px/1.2 var(--display);color:#123c2b}.sample-roundel small{font-size:7px}.sample-image-note{position:absolute;bottom:14px;right:17px;font-size:7px;padding:4px 7px;background:#faf6e9c4;color:#4d553e;border-radius:2px}.market-hero-controls{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:13px 25px;background:#f1f2e8;border-top:1px solid #d4dcc6;font-size:8px;letter-spacing:.12em;color:#758167}.market-hero-controls>div{display:flex;align-items:center;gap:14px}.market-hero-controls button{border:0;background:none;font-size:18px;padding:2px 4px;color:#335137;min-width:25px;min-height:27px}.market-hero-controls .hero-dot{min-width:6px;min-height:6px;width:6px;height:6px;padding:0;background:#bcc8ad;border-radius:50%;transition:width .3s}.market-hero-controls .hero-dot.active{width:22px;border-radius:6px;background:#335137}.market-hero-controls .hero-pause{font-size:9px;border-left:1px solid #cbd6bc;padding-left:13px;letter-spacing:0}
+.maker-assurances{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:25px;padding:31px 6% 30px;border-bottom:1px solid #e1e5d8}.maker-assurances>div{display:flex;align-items:center;gap:13px}.maker-assurances>div>span{width:39px;height:39px;display:grid;place-items:center;border:1px solid #c5d1b8;border-radius:50%;font-size:23px;color:#608155;flex:none}.maker-assurances strong{display:block;font-size:11px;font-weight:600;color:#355332}.maker-assurances small{font-size:9px;color:#879078;display:block;margin-top:3px}.marketplace-home .atelier-section{padding:65px 6%}.marketplace-home h2{font-size:clamp(39px,4vw,57px)}.marketplace-home .section-top{margin-bottom:30px}.marketplace-home .collection-image{aspect-ratio:1;border-radius:8px}.marketplace-home .collection-card h3{font-size:25px}.marketplace-home .collection-index{display:none}.marketplace-home .collection-card h3{margin-top:17px}.marketplace-home .collection-card p{font-size:10px}.marketplace-home .collection-link{font-size:9px}.marketplace-home .featured-section{background:#f0f2e8}.marketplace-home .featured-grid{gap:25px}.marketplace-home .featured-card{background:white;border:1px solid #e0e6d7;border-radius:8px;overflow:hidden;transition:transform .25s,box-shadow .25s}.marketplace-home .featured-card:hover{transform:translateY(-4px);box-shadow:0 12px 25px #123c2b0b}.marketplace-home .featured-img-wrap{border-radius:0}.marketplace-home .featured-info{padding:18px}.marketplace-home .featured-info h4{font:600 16px/1.4 var(--sans);max-width:230px}.marketplace-home .featured-price{font-size:13px}.marketplace-home .featured-group-head h3{font-size:30px}.marketplace-home .featured-group-head h3 small{font-size:8px}.marketplace-home .featured-badge{font-size:8px}.marketplace-home .featured-info .view-fragrance{font-size:9px}.marketplace-home .featured-img-wrap .product-art{height:100%}.marketplace-home .gallery-stage{height:390px}.marketplace-home .gallery-heading h2{font-size:49px}
+.fragrance-studio{display:grid;grid-template-columns:1fr 1.3fr;gap:9%;background:#e9efdf;border-block:1px solid #dbe3d0;max-width:none}.studio-intro{padding:20px 0;max-width:390px}.studio-intro>p:not(.eyebrow){font-size:12px;line-height:1.9;margin-top:22px}.studio-intro>a{margin-top:25px}.studio-picker{background:#fafbf6;border:1px solid #d4dec8;border-radius:8px;padding:30px}.studio-picker fieldset{margin:0 0 25px;padding:0;border:0;min-width:0}.studio-picker legend{font:600 11px var(--sans);margin:0 0 13px;color:#375b32}.application-switch{display:flex;gap:10px}.application-switch label{position:relative}.application-switch input{position:absolute;opacity:0;width:1px;height:1px}.application-switch span{display:block;border:1px solid #cfdac4;background:#fff;border-radius:30px;padding:9px 17px;font-size:11px}.application-switch input:checked+span{color:white;background:#123c2b;border-color:#123c2b}.application-switch input:focus-visible+span{outline:2px solid #00a651;outline-offset:3px}.mood-options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.mood-options button{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #d7dfce;border-radius:5px;background:#fff;color:#5a7050;font-size:11px;text-align:left;transition:background .2s,border-color .2s}.mood-options button>span{font-size:25px;color:#8ba078;width:27px}.mood-options button[aria-pressed=true]{border-color:#71915f;background:#e8efdf;color:#234c2a}.finder-result{padding:19px 20px;background:#edf1e5;border-radius:5px;border:1px solid #d8e2cc}.finder-result>p{font-size:10px;line-height:1.8}.finder-result h3{font-size:28px;margin:5px 0 10px}.finder-links{display:flex;gap:7px;flex-wrap:wrap}.finder-links a{font-size:10px;padding:6px 10px;background:white;border:1px solid #cedbc1;border-radius:3px;color:#446838}.finder-links a:hover{background:#dce9cf}.finder-fineprint{display:block;font-size:9px;line-height:1.8;color:#7d8d70;margin-top:12px}.marketplace-home .about{padding-block:65px}.marketplace-home .about-art img{height:390px}.marketplace-home .contact form{padding:30px}.marketplace-home .contact h2{font-size:55px}.marketplace-home .faq-section{padding-top:45px}
+.discovery-banner{display:grid;grid-template-columns:1fr 1fr;max-width:1400px;margin:65px 6%;background:#123c2b;border-radius:8px;overflow:hidden}.discovery-banner>img{width:100%;height:100%;min-height:350px;object-fit:cover}.discovery-banner-copy{padding:45px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.discovery-banner .eyebrow{color:#baca9e;margin-bottom:15px}.discovery-banner h2{color:#f4f5e9;font-size:52px}.discovery-banner p:not(.eyebrow){font-size:12px;line-height:1.9;color:#bfcdb4;margin:20px 0;max-width:380px}.discovery-banner .button{background:#e6edcf;color:#193d29}.discovery-banner .discovery-price{font-size:11px;color:#c2d4a7;margin-top:15px}.seo-intro{border-top:1px solid #e0e5d8}.seo-intro h2{font:600 21px/1.4 var(--sans);margin-bottom:18px;letter-spacing:-.02em}.seo-intro p{font-size:12px;line-height:1.95;max-width:1060px}.seo-intro p+p{margin-top:13px}.seo-intro a{text-decoration:underline;text-underline-offset:3px;color:#2d643b}.seo-intro .topic-links{display:flex;gap:10px 20px;flex-wrap:wrap;margin-top:22px;font-size:11px}.reveal-ready{opacity:0;transform:translateY(17px);transition:opacity .65s,transform .65s}.reveal-ready.is-visible{opacity:1;transform:none}@keyframes campaignIn{from{opacity:0}to{opacity:1}}
+@media(min-width:1650px){.market-hero{margin-inline:auto}.discovery-banner{margin-inline:auto}}
+@media(max-width:1100px){.marketplace-home .site-header{grid-template-columns:200px 1fr auto;gap:0 25px;padding-inline:4%}.marketplace-home .site-header .brand-text{font-size:24px}.marketplace-home .header-nav{gap:14px}.marketplace-home .header-nav a{font-size:9px}.quick-categories{gap:23px}.market-slide{min-height:450px}.market-hero-copy{padding:35px 7%}.market-hero-copy h1,.market-hero-copy h2{font-size:52px}.sample-facts{gap:19px}.sample-facts span{padding-right:18px}.maker-assurances{gap:17px;padding-inline:5%}.maker-assurances strong{font-size:10px}.maker-assurances small{font-size:8px}.maker-assurances>div>span{width:32px;height:32px;font-size:20px}.marketplace-home .featured-info{display:block}.marketplace-home .featured-price{text-align:left;margin-top:10px}.marketplace-home .featured-price .view-fragrance{display:inline-block;float:right;margin-top:2px}.fragrance-studio{gap:5%}.discovery-banner-copy{padding:30px}.discovery-banner h2{font-size:43px}}
+@media(max-width:800px){.marketplace-home .site-header{grid-template-columns:1fr auto;padding:14px 5%;gap:13px;min-height:120px}.marketplace-home .site-header .brand img{width:38px;height:38px}.marketplace-home .site-header .brand-text{font-size:23px}.marketplace-home .storefront-search-trigger{grid-column:1/-1;grid-row:2;min-height:40px;padding:8px 17px;font-size:11px}.marketplace-home .header-actions{grid-row:1;grid-column:2;gap:12px}.marketplace-home .header-actions .mobile-menu-toggle{display:flex}.marketplace-home .header-center{display:none;position:absolute;top:100%;left:0;right:0;background:#faf9f3;border-bottom:1px solid #d9e2cf;padding:12px 5% 20px;box-shadow:0 15px 25px #15342510}.marketplace-home .header-center.menu-open{display:block}.marketplace-home .header-nav{display:grid;grid-template-columns:1fr 1fr;gap:0}.marketplace-home .header-nav a{padding:12px 4px;font-size:11px;white-space:normal}.quick-categories{justify-content:flex-start;padding:20px 5%;gap:20px}.quick-categories>a{width:85px;font-size:9px}.quick-categories img{width:68px;height:66px;border-radius:14px}.market-slide{grid-template-columns:1fr 1fr;min-height:420px}.market-hero-copy h1,.market-hero-copy h2{font-size:43px}.market-hero-copy .eyebrow{font-size:7px}.market-hero-copy>p:not(.eyebrow){font-size:11px;margin-top:15px}.sample-facts{gap:13px;margin:20px 0}.sample-facts span{font-size:7px;padding-right:12px}.sample-facts b{font-size:25px}.market-hero-copy .button{font-size:10px;padding:12px 16px;gap:13px}.sample-roundel{width:72px;height:72px;right:13px;top:15px;font-size:7px}.sample-roundel strong{font-size:25px}.sample-roundel small{font-size:6px}.maker-assurances{grid-template-columns:1fr 1fr;gap:22px 20px;padding:25px 5%}.marketplace-home .atelier-section{padding:45px 5%}.marketplace-home .section-top{gap:25px}.marketplace-home .featured-grid{gap:13px}.marketplace-home .featured-info{padding:14px}.marketplace-home .featured-info h4{font-size:14px}.marketplace-home .featured-group-head h3 small{display:none}.marketplace-home .collection-card h3{font-size:22px}.marketplace-home .featured-price .view-fragrance{float:none;display:block;margin-top:10px}.fragrance-studio{grid-template-columns:1fr;gap:20px}.studio-intro{max-width:600px;padding:0}.studio-intro h2 br{display:none}.studio-intro>a{margin-top:17px}.studio-picker{padding:25px}.marketplace-home .gallery-stage{height:330px}.marketplace-home .gallery-heading h2{font-size:43px}.discovery-banner{margin:45px 5%}.discovery-banner h2{font-size:39px}.discovery-banner-copy{padding:26px}.discovery-banner>img{min-height:360px}.marketplace-home .contact h2{font-size:45px}}
+@media(max-width:560px){.marketplace-home .header-actions{gap:9px}.marketplace-home .header-actions .cart-button{padding-left:9px}.marketplace-home .header-actions svg{width:18px;height:18px}.marketplace-home .header-actions>button{min-width:22px}.marketplace-home .brand-text{font-size:21px!important}.marketplace-home .brand-text small{font-size:6px}.quick-categories{gap:14px;padding-block:17px}.market-hero{margin:0 4%;border-radius:8px}.market-slide{grid-template-columns:1fr;min-height:0}.market-hero-copy{padding:29px 25px 27px}.market-hero-copy h1,.market-hero-copy h2{font-size:47px;line-height:1.02}.market-hero-copy .eyebrow{font-size:8px;margin-bottom:15px}.market-hero-copy>p:not(.eyebrow){font-size:11px;max-width:340px}.market-hero-copy .button{font-size:11px;padding:13px 18px}.sample-facts{gap:25px;margin:22px 0}.sample-facts span{font-size:8px;padding-right:25px}.sample-facts b{font-size:28px}.hero-small-note{display:none}.market-hero-picture{height:250px}.market-hero-picture>img{object-position:center 57%}.sample-roundel{width:70px;height:70px}.market-hero-controls{padding:10px 15px;font-size:6px;letter-spacing:.07em;gap:10px}.market-hero-controls>div{gap:11px}.market-hero-controls .hero-pause{font-size:8px}.marketplace-home .section-top{display:block}.marketplace-home .section-top>p{margin-top:17px;font-size:11px}.marketplace-home h2{font-size:41px}.marketplace-home .collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 16px}.marketplace-home .collection-card:last-child{grid-column:auto}.marketplace-home .collection-card h3{font-size:23px;margin-top:13px}.marketplace-home .featured-grid{grid-template-columns:1fr;gap:24px}.marketplace-home .featured-img-wrap{aspect-ratio:1.1}.marketplace-home .featured-info{display:flex;padding:17px}.marketplace-home .featured-info h4{font-size:16px}.marketplace-home .featured-price{text-align:right;margin:0}.marketplace-home .featured-price .view-fragrance{margin-top:9px}.marketplace-home .featured-group-head{align-items:center;gap:12px}.marketplace-home .featured-group-head h3{font-size:28px}.marketplace-home .featured-group-head>a{font-size:9px;max-width:96px;flex:none}.maker-assurances{gap:18px 12px}.maker-assurances>div{gap:9px}.maker-assurances>div>span{width:29px;height:29px;font-size:18px}.maker-assurances strong{font-size:9px;line-height:1.7}.maker-assurances small{font-size:7px;line-height:1.6}.marketplace-home .gallery-stage{height:330px}.marketplace-home .gallery-heading{display:block}.marketplace-home .gallery-heading>p{margin-top:18px;max-width:320px}.studio-picker{padding:20px 17px}.studio-picker legend{font-size:11px}.mood-options{gap:8px}.mood-options button{padding:10px 8px;gap:6px;font-size:10px}.mood-options button>span{font-size:23px;width:24px}.finder-result{padding:17px}.finder-result h3{font-size:27px}.finder-links{gap:6px}.finder-links a{font-size:9px;padding:7px 8px}.marketplace-home .about-art img{height:300px}.discovery-banner{grid-template-columns:1fr}.discovery-banner>img{min-height:0;height:240px}.discovery-banner-copy{padding:28px}.discovery-banner h2{font-size:42px}.marketplace-home .contact form{padding:25px 21px}.marketplace-home .seo-intro h2{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal-ready{opacity:1;transform:none;transition:none}.market-slide,.quick-categories img,.marketplace-home .featured-card{animation:none;transition:none}}
+
+@media(max-width:650px){.marketplace-home .header-actions .cart-button{font-size:0;padding:0;border:0;width:23px}}
+
+/* ==========================================================================
+   AUTHENTIC INDIAN JHAROKHA ARCH CATEGORY CUTOUT SYSTEM
+   ========================================================================== */
+.marketplace-home .collections-section {
+  position: relative;
+  overflow: visible;
+}
+
+.marketplace-home .collection-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.collection-card.jharokha-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-decoration: none !important;
+  color: inherit !important;
+  position: relative !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  min-height: auto !important;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+
+.collection-card.jharokha-card:hover {
+  transform: translateY(-8px) !important;
+}
+
+/* Arch Image Frame & Aura */
+.arch-frame-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1.32;
+  position: relative;
+  filter: drop-shadow(0 0 16px rgba(218, 165, 62, 0.42)) drop-shadow(0 8px 18px rgba(18, 60, 43, 0.12));
+  transition: filter 0.35s ease;
+  transform: translateZ(0);
+}
+
+.collection-card.jharokha-card:hover .arch-frame-wrap {
+  filter: drop-shadow(0 0 26px rgba(235, 185, 75, 0.68)) drop-shadow(0 14px 24px rgba(18, 60, 43, 0.18));
+}
+
+.arch-mask {
+  width: 100%;
+  height: 100%;
+  clip-path: url(#jharokha-clip);
+  -webkit-clip-path: url(#jharokha-clip);
+  overflow: hidden;
+  background: #102e23;
+  position: relative;
+  transform: translateZ(0);
+}
+
+.arch-mask img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover !important;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.collection-card.jharokha-card:hover .arch-mask img {
+  transform: scale(1.08);
+}
+
+/* Atmospheric warm gold lighting over the photo */
+.arch-mask::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(235, 185, 75, 0.14) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.22) 100%);
+  pointer-events: none;
+}
+
+/* SVG Gold Border Overlay */
+.arch-svg-border {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Gold Sandstone Heritage Plaque */
+.gold-plaque {
+  margin-top: -12px;
+  z-index: 3;
+  width: 90%;
+  background: linear-gradient(180deg, #d8b471 0%, #c49d56 45%, #b2883d 100%);
+  color: #152219;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(16px, 1.35vw, 20px);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-align: center;
+  padding: 10px 12px;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+  border: 1px solid #9f7832;
+  transition: background 0.3s, box-shadow 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+}
+
+.collection-card.jharokha-card:hover .gold-plaque {
+  background: linear-gradient(180deg, #e4c485 0%, #d1ab64 45%, #be9449 100%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.75);
+}
+
+.gold-plaque .arrow {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 400;
+  opacity: 0.85;
+  transition: transform 0.25s ease;
+  display: inline-block;
+}
+
+.collection-card.jharokha-card:hover .gold-plaque .arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Card Metadata below Plaque */
+.collection-meta {
+  text-align: center;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 0 6px;
+  width: 100%;
+}
+
+.collection-meta p {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0;
+}
+
+.collection-meta .collection-link {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-top: 2px;
+  transition: color 0.2s;
+  display: inline-block;
+}
+
+.collection-card.jharokha-card:hover .collection-meta .collection-link {
+  color: #00a651;
+}
+
+@media(max-width: 1024px) {
+  .marketplace-home .collection-grid {
+    gap: 16px;
+  }
+  .gold-plaque {
+    font-size: 15px;
+    padding: 8px 10px;
+  }
+}
+
+@media(max-width: 768px) {
+  .marketplace-home .collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 28px 18px !important;
+  }
+  .collection-card.jharokha-card:last-child {
+    grid-column: 1 / -1;
+    max-width: 260px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .gold-plaque {
+    font-size: 17px;
+    padding: 9px 12px;
+  }
+}
+
+@media(max-width: 480px) {
+  .marketplace-home .collection-grid {
+    gap: 24px 14px !important;
+  }
+  .gold-plaque {
+    font-size: 14px;
+    padding: 7px 8px;
+  }
+}

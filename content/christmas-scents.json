@@ -1,0 +1,57 @@
+{
+  "C-003": {
+    "name": "Pumpkin Spice",
+    "image": "pumpkin",
+    "notes": [
+      "Cinnamon",
+      "Baked pumpkin",
+      "Nutmeg"
+    ],
+    "description": "Picture a pumpkin pie cooling beside the oven. Cinnamon gives the first impression a little heat, then the soft sweetness of baked pumpkin comes through. A dusting of nutmeg brings it back to earth. Try it beside Gingerbread to decide whether you want your Christmas candle to smell more of spices or of warm biscuits.",
+    "productName": "Pumpkin Spice Candle"
+  },
+  "C-032": {
+    "name": "Gingerbread",
+    "image": "gingerbread",
+    "notes": [
+      "Ginger",
+      "Brown sugar",
+      "Biscuit"
+    ],
+    "description": "The first impression is the snap of a ginger biscuit, with a peppery edge that cuts through the sweetness. Behind it, imagine brown sugar caramelising at the edges of the baking tray. A buttery crumb rounds out the scent. Compare it with Vanilla to see how much spice you want in a bakery candle.",
+    "productName": "Ginger Bread"
+  },
+  "C-042": {
+    "name": "Coffee",
+    "image": "coffee",
+    "notes": [
+      "Roasted beans",
+      "Cocoa",
+      "Toasted sugar"
+    ],
+    "description": "Think of opening a bag of freshly roasted beans on a cold morning. There’s a dark, almost bitter edge to the roast, softened by the impression of cocoa and a little burnt sugar. Smell it after the two bakery scents. The contrast makes it easier to pick out the dry, toasted character of the coffee.",
+    "productName": "Coffee"
+  },
+  "C-015": {
+    "name": "Cherry Blossom",
+    "image": "blossom",
+    "notes": [
+      "Fresh petals",
+      "Pink fruit",
+      "Soft musk"
+    ],
+    "description": "A window opens onto a tree in bloom. Delicate petals and a hint of pink fruit give this scent a lighter feel than the warm spices in the box. A soft, powdery musk suggests the quiet finish of a floral candle. Try this one first on a fresh day so the richer scents have time to fade.",
+    "productName": "Cherry Blossom"
+  },
+  "C-039": {
+    "name": "Vanilla",
+    "image": "vanilla",
+    "notes": [
+      "Vanilla pod",
+      "Sweet cream",
+      "Warm sugar"
+    ],
+    "description": "Imagine the tiny black seeds scraped from a vanilla pod into warm cream. The sweetness is mellow, with a faint woody edge that recalls the pod itself. Vanilla makes a useful starting point for a candle collection. Compare it with Coffee for depth, then Gingerbread for the warmth of a spiced dessert.",
+    "productName": "Vanilla Candle"
+  }
+}

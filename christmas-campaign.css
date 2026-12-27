@@ -1,0 +1,130 @@
+.marketplace-home .market-slide.winter-slide {
+  --paper: #fff5dd;
+  --accent: #f1ce92;
+  --velvet: #510917;
+  display: grid;
+  grid-template-columns: 46% 54%;
+  padding: 0;
+  min-height: clamp(470px, 43vw, 680px);
+  background: var(--velvet);
+  color: var(--paper);
+  overflow: hidden;
+  text-decoration: none;
+}
+.marketplace-home .winter-slide[hidden], .marketplace-home .winter-slide::after { display:none }
+.marketplace-home .market-slide.winter-box { --velvet: #10382e; --accent: #f1d8a9 }
+.winter-slide .winter-photo {
+  position:absolute; inset:0 0 0 auto; width:62%; height:100%; object-fit:cover;
+  mask-image: linear-gradient(to right, transparent, #000 28%);
+}
+.winter-box .winter-photo {width:56%; object-position:center 44%}
+.winter-copy {position:relative; text-align:center; padding:54px 0 54px 6%; justify-self:stretch; align-self:center}
+.winter-kicker {display:flex;align-items:center;justify-content:center;gap:14px;color:var(--accent);font:600 clamp(12px,1.1vw,17px)/1.5 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.18em}
+.winter-kicker::before,.winter-kicker::after {content:'✦';font-size:16px}
+.winter-slide .winter-copy h2 {margin:14px 0 20px;font:500 clamp(74px,9.4vw,154px)/.95 'Cormorant Garamond',Georgia,serif;letter-spacing:-.055em;color:inherit}
+.winter-slide .winter-copy em {font-style:italic;color:var(--accent)}
+.winter-box .winter-copy h2 {font-size:clamp(45px,5.25vw,88px);letter-spacing:-.045em}
+.winter-slide .winter-copy p {font:400 clamp(15px,1.25vw,20px)/1.55 'DM Sans',sans-serif;max-width:34ch;margin:0 auto 28px;text-wrap:balance;color:inherit}
+.winter-link {display:inline-flex;align-items:center;gap:14px;padding:15px 22px;background:var(--paper);color:var(--velvet);border-radius:4px;font:600 15px/1.4 'DM Sans',sans-serif}
+.winter-link span {font-size:21px;line-height:1;transition:transform .25s}
+.winter-slide:hover .winter-link span {transform:translateX(4px)}
+.marketplace-home .market-hero:has(.winter-sale.is-active) .market-hero-controls {background:#390712;color:#fff3d4}
+.marketplace-home .market-hero:has(.winter-slide.is-active) .hero-dot.active::after {background:#ffe2a6}
+.marketplace-home .winter-slide:focus-visible {outline-offset:-5px}
+@media(max-width:700px){
+  .marketplace-home .market-slide.winter-slide {grid-template-columns:100%;min-height:0;align-items:stretch}
+  .winter-slide .winter-photo {position:static;width:100%;height:clamp(218px,65vw,350px);mask-image:linear-gradient(black 72%,transparent)}
+  .winter-box .winter-photo {object-position:center 41%;height:clamp(240px,74vw,370px)}
+  .winter-slide .winter-copy {margin-top:-29px;padding:0 16px 26px}
+  .winter-slide .winter-copy h2 {font-size:clamp(74px,19vw,106px);margin:7px 0}
+  .winter-box .winter-copy h2 {font-size:clamp(40px,10vw,59px)}
+  .winter-slide .winter-copy p {font-size:15px;margin:8px auto 16px}
+  .winter-link {font-size:14px;gap:10px;padding:13px 16px}
+  .winter-kicker {font-size:11px}
+  .marketplace-home .market-hero-controls>div {gap:8px}
+  .marketplace-home .market-hero-controls {justify-content:center}
+  #hero-slide-label {display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  .winter-slide.is-active:not(.winter-sale) .winter-copy {animation:unwrap .65s ease-out both}
+  @keyframes unwrap {from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+.marketplace-home .market-slide.winter-discovery {--velvet:#452d26;--accent:#f8cf9d}
+.winter-discovery .winter-copy h2 {font-size:clamp(48px,6.2vw,92px)}
+.winter-slide .winter-kicker {font-size:clamp(11px,1vw,15px);letter-spacing:.14em}
+.winter-sale .winter-copy h2 {font-variant-numeric:lining-nums;font-size:clamp(94px,11vw,175px)}
+.winter-slide .winter-copy h2 em {font-weight:400}
+.winter-box .winter-copy h2 {font-size:clamp(51px,6.4vw,103px)}
+.winter-copy strong {display:inline-block;margin-bottom:5px;font-size:1.14em;font-weight:600}
+.winter-slide .winter-link {border-radius:50px;padding:16px 26px;box-shadow:0 3px 15px #27080828}
+.marketplace-home .market-slide.winter-slide::before {content:"";position:absolute;inset:15px;pointer-events:none;z-index:2;border:1px solid #f2cd8c69;outline:1px solid #ffedd329;outline-offset:4px}
+.marketplace-home .market-hero .market-hero-controls {justify-content:center;gap:26px}
+.marketplace-home .market-hero .market-hero-controls .hero-dot::before {display:none}
+.marketplace-home .market-hero .market-hero-controls .hero-dot {background:none}
+.marketplace-home .market-hero .market-hero-controls>div {gap:6px}
+.winter-box .winter-photo {object-position:50% 49%}
+@media(max-width:700px){
+  .marketplace-home .market-slide.winter-slide::before {inset:8px;outline-offset:2px}
+  .winter-box .winter-copy h2,.winter-discovery .winter-copy h2 {font-size:clamp(43px,12vw,62px)}
+  .winter-sale .winter-copy h2 {font-size:clamp(75px,21vw,95px)}
+  .winter-slide .winter-copy {padding:0 22px 30px}
+  .winter-slide .winter-link {padding:13px 22px}
+  .winter-slide .winter-kicker {font-size:10px;gap:8px;letter-spacing:.11em}
+  .marketplace-home .market-hero .market-hero-controls>div {gap:3px}
+}
+
+@font-face {
+  font-family: 'Great Vibes';
+  src: url('/assets/fonts/greatvibes-christmas.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+.marketplace-home .market-slide.winter-sale {--velvet:#370305;--accent:#ffdea0}
+.winter-sale > picture {display:contents}
+@media (min-width:701px) {
+  .winter-sale .winter-copy {grid-area:1 / 1; min-width:0}
+}
+.winter-sale .winter-photo {width:100%;mask-image:none;object-position:65% 50%}
+.marketplace-home .market-slide.winter-box {
+  --velvet:#0c3127;
+  background:radial-gradient(ellipse at 22% 45%,#205644,#0a2c23 56%);
+}
+.winter-box .winter-photo {width:55%;object-position:center 36%;mask-image:linear-gradient(90deg,transparent,#000 21%)}
+.winter-sale .winter-copy,.winter-box .winter-copy {padding:clamp(42px,4vw,68px) 0 clamp(42px,4vw,68px) 5%}
+.winter-sale .winter-kicker,.winter-box .winter-kicker {font-size:clamp(10px,.94vw,15px);letter-spacing:.16em;line-height:1.4}
+.winter-sale .winter-script,.winter-box .winter-script {
+  display:block;
+  font:400 clamp(56px,6.65vw,116px)/1.12 'Great Vibes','Cormorant Garamond',serif;
+  letter-spacing:0;
+  color:#ffdda0;
+  background:linear-gradient(165deg,#ffcf80 25%,#ffedbb 51%,#eeb467 83%);
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  padding:.1em .05em .04em;
+  margin-top:.17em;
+}
+.winter-sale .winter-copy h2 {font-size:clamp(90px,9.6vw,162px);line-height:.9;margin:-.06em 0 .17em;letter-spacing:-.055em}
+.winter-sale .winter-copy h2 em {font-size:.76em;color:inherit}
+.winter-box .winter-copy h2 {font-size:clamp(39px,4.1vw,74px);margin:22px 0 12px}
+.winter-box .winter-script {font-size:clamp(78px,9.1vw,155px);margin-top:-.03em}
+.winter-slide .winter-copy p {margin-bottom:22px}
+.winter-slide .winter-link {background:#fff4da;box-shadow:inset 0 0 0 3px #fff3da,inset 0 0 0 4px #bc975a82,0 3px 15px #27080828}
+.winter-link b {border-left:1px solid #b5a382;padding-left:14px;font-weight:600}
+@media(min-width:701px) and (max-width:980px){
+  .winter-sale .winter-photo {object-position:58% 50%;mask-image:linear-gradient(90deg,transparent 20%,#000 60%)}
+  .winter-box .winter-kicker {letter-spacing:.08em;gap:7px}
+  .winter-slide .winter-copy p {font-size:14px;max-width:30ch}
+}
+@media(max-width:700px){
+  .winter-sale .winter-photo {height:clamp(220px,66vw,340px);object-position:98% 50%;mask-image:linear-gradient(#000 72%,transparent)}
+  .winter-box .winter-photo {width:100%;object-position:50% 32%;mask-image:linear-gradient(#000 72%,transparent)}
+  .winter-sale .winter-copy,.winter-box .winter-copy {padding:0 20px 28px;margin-top:-20px}
+  .winter-sale .winter-script {font-size:clamp(52px,14.4vw,77px)}
+  .winter-sale .winter-copy h2 {font-size:clamp(68px,18vw,90px);margin:0 0 14px}
+  .winter-box .winter-copy h2 {font-size:clamp(30px,8vw,48px);margin:13px 0 0}
+  .winter-box .winter-script {font-size:clamp(67px,19vw,93px)}
+  .winter-slide .winter-copy p {font-size:14px;margin:5px auto 16px}
+  .winter-slide .winter-copy .winter-kicker {font-size:10px;letter-spacing:.09em;gap:7px}
+}
+@media(forced-colors:active){.winter-slide .winter-script {-webkit-text-fill-color:currentColor}}

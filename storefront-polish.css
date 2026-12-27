@@ -1,0 +1,94 @@
+/* Shared refinements for the public storefront. */
+:root { --store-ease: cubic-bezier(.22,.68,.25,1); }
+.spa-global-header { box-shadow: 0 3px 20px #15362606; }
+.spa-primary-nav a { transition: color .2s, background-color .2s; }
+.spa-primary-nav a:hover { color: #46704b; }
+:where(.button,.buy-now,.pill-btn,.product-button,.sample-primary) {
+ transition: background-color .2s, box-shadow .2s, transform .2s var(--store-ease);
+}
+:where(a,button,input,select,textarea):focus-visible {
+ outline: 2px solid #48784d; outline-offset: 4px;
+}
+:where(.checkout-line,.catalogue-total-line) { line-height: 1.8; }
+:where(.checkout-form,.sample-delivery-form) :is(input,textarea,select):focus {
+ border-color: #48784d; box-shadow: 0 0 0 3px #48784d14;
+}
+body.catalogue-page .pcard { border-color: #dfe4da; border-radius: 12px; }
+body.catalogue-page .pcard-body { padding: 20px; gap: 2px; }
+body.catalogue-page .pcard-description { font-size: 12px; color: #596853; line-height: 1.65; min-height: 40px; }
+body.catalogue-page .pcard-pack-note { color: #596853; font-size: 11px; }
+body.catalogue-page .pcard-price small { font-size: 11px; color: #596853; }
+body.catalogue-page .pcard .pill-btn { min-height: 44px; border-radius: 6px; }
+body.catalogue-page .pcard .pill-btn:hover { background: #214c35; border-color: #214c35; }
+body.catalogue-page .filters button { min-height: 40px; }
+body.catalogue-page .catalogue-search input { min-height: 48px; }
+:where(.journal-card,.featured-card) { border-radius: 12px; }
+:where(.journal-card,.featured-card,.sample-card) { transition: box-shadow .25s, transform .25s var(--store-ease); }
+body.marketplace-home .market-hero-copy .hero-actions { margin-top: 26px; }
+body.marketplace-home .market-slide.essential-oils-slide { min-height: 580px; padding: 64px 6%; background: #15251a; }
+body.marketplace-home .market-slide.essential-oils-slide .market-hero-picture { inset: 0; }
+body.marketplace-home .market-slide.essential-oils-slide .market-hero-picture > img { object-position: center; }
+body.marketplace-home .market-slide.essential-oils-slide:after { background: linear-gradient(90deg,#10231945,transparent 65%); }
+body.marketplace-home .market-slide.essential-oils-slide .market-hero-copy {
+ width: 43%; max-width: 560px; padding: 0; margin: 0; border: 0;
+ border-radius: 0; box-shadow: none; background: none; backdrop-filter: none;
+ -webkit-backdrop-filter: none;
+}
+body.marketplace-home .market-slide.essential-oils-slide .market-hero-copy h2 {
+ color: #fcf8e9; font-family: 'Cormorant Garamond',Georgia,serif;
+ font-size: clamp(48px,5.5vw,78px); font-weight: 500; line-height: .98; letter-spacing: -.035em;
+}
+body.marketplace-home .market-slide.essential-oils-slide .market-hero-copy .eyebrow { color: #d7ddbe; margin-bottom: 24px; }
+body.marketplace-home .market-slide.essential-oils-slide .market-hero-copy > p:not(.eyebrow) { color: #e2e7d8; max-width: 340px; }
+body.marketplace-home .market-slide.essential-oils-slide .button { background: #f0eccf; border-color: #f0eccf; border-radius: 6px; }
+body.marketplace-home .market-hero-controls .hero-dot {
+ position: relative; min-width: 26px; width: 26px; height: 40px; background: none;
+}
+body.marketplace-home .market-hero-controls .hero-dot::after {
+ content: ''; position: absolute; width: 6px; height: 6px; left: 50%; top: 50%;
+ border-radius: 20px; background: #96ab90; transform: translate(-50%,-50%);
+ transition: width .25s, background-color .25s;
+}
+body.marketplace-home .market-hero-controls .hero-dot.active { background: none; min-width: 26px; width: 26px; }
+body.marketplace-home .market-hero-controls .hero-dot.active::after { width: 22px; background: #e8edcd; }
+body.catalogue-page[data-catalogue="essential-oil"] .page-hero {
+ position: relative; overflow: hidden; background: #edf0e7;
+}
+.essential-collection-art { position: absolute; width: 38%; height: 100%; top: 0; right: 0; margin: 0; }
+.essential-collection-art img { height: 100%; width: 100%; object-fit: cover; object-position: 78% center; }
+body.catalogue-page[data-catalogue="essential-oil"] .catalogue-hero-copy { position: relative; width: 62%; padding-right: 32px; }
+@media (hover:hover) and (pointer:fine) {
+ :where(.journal-card,.featured-card):hover { transform: translateY(-4px); box-shadow: 0 16px 36px #183c2b10; }
+ :where(.button,.buy-now,.product-button,.sample-primary):hover { transform: translateY(-2px); box-shadow: 0 5px 14px #183c2b12; }
+}
+@keyframes store-enter { from { opacity: .3; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes store-image { from { opacity: .65; transform: scale(1.025); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion:no-preference) {
+ .market-slide.is-active .market-hero-copy { animation: store-enter .6s var(--store-ease) both; }
+ .market-slide.is-active .market-hero-picture > img { animation: store-image .9s var(--store-ease) both; }
+ .store-enter { animation: store-enter .55s var(--store-ease) both; }
+ dialog[open] { animation: store-enter .22s var(--store-ease) both; }
+}
+@media (max-width:700px) {
+ body.marketplace-home .market-slide.essential-oils-slide { min-height: 0; padding: 0; background: #15251a; }
+ body.marketplace-home .market-slide.essential-oils-slide .market-hero-picture {
+  position: relative; inset: auto; height: 290px; order: -1;
+ }
+ body.marketplace-home .market-slide.essential-oils-slide .market-hero-picture > img { object-position: 80% center; }
+ body.marketplace-home .market-slide.essential-oils-slide .market-hero-picture:after {
+  inset: 75% 0 0; background: linear-gradient(transparent,#15251a);
+ }
+ body.marketplace-home .market-slide.essential-oils-slide .market-hero-copy { width: 100%; max-width: none; padding: 22px 26px 34px; box-sizing: border-box; }
+ body.marketplace-home .market-slide.essential-oils-slide .market-hero-copy h2 { font-size: 49px; max-width: 320px; }
+ body.marketplace-home .market-slide.essential-oils-slide .market-hero-copy .eyebrow { margin-bottom: 18px; }
+ body.marketplace-home .market-hero-controls { flex-wrap: wrap; }
+ body.marketplace-home .market-hero-controls > div { gap: 5px; }
+ body.catalogue-page .pcard-body { padding: 15px 12px; }
+ body.catalogue-page .pcard-description { font-size: 12px; }
+ body.catalogue-page[data-catalogue="essential-oil"] .catalogue-hero-copy { width: 100%; padding-right: 0; }
+ .essential-collection-art { display: none; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .store-enter,dialog[open] { animation: none; }
+ :where(.button,.buy-now,.pill-btn,.product-button,.sample-primary,.journal-card,.featured-card,.sample-card) { transition: none; }
+}

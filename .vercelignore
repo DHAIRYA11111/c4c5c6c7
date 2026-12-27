@@ -1,0 +1,8 @@
+.git
+node_modules
+.env*
+shared_context
+__pycache__
+*.py
+CODEX_BRIDGE_GUIDE.md
+tests

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Allow: /api/merchant-feed$
+Disallow: /api/
+
+Sitemap: https://www.shivpremagencies.in/sitemap.xml

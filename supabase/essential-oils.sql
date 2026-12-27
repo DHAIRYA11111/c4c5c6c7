@@ -1,0 +1,40 @@
+with supplied(sku,name,price,description,image) as (values
+ ('EO-001','Lemongrass Oil',1650,'Explore the bright, grassy citrus profile associated with lemongrass. Compare small and bulk packs by weight.','/assets/catalogue-illustrations/lemongrass-oil.webp'),
+ ('EO-002','Citronella Oil',2000,'Citronella has a sharper grassy citrus character than many citrus peel oils. Choose a pack by weight for your project.','/assets/catalogue-illustrations/citronella-oil.webp'),
+ ('EO-003','Palmarosa Oil',4750,'Palmarosa is associated with a soft, rosy grass aroma. Compare it with rose oil if you are deciding between floral ingredients.','/assets/catalogue-illustrations/palmarosa-oil.webp'),
+ ('EO-004','Rosemary Oil',2800,'Rosemary is an herbal option with a fresh, green aromatic character. Compare pack weights for evaluation and bulk purchasing.','/assets/catalogue-illustrations/rosemary-oil.webp'),
+ ('EO-005','Lemon Oil',1800,'Lemon is the bright yellow citrus option in this collection. Use the product code to distinguish it from Lime and Bergamot Oil.','/assets/catalogue-illustrations/lemon-oil.webp'),
+ ('EO-006','Lime Oil',1800,'Lime brings a tart green citrus direction to the range. It is a separate listing from Lemon Oil at the same base rate.','/assets/catalogue-illustrations/lime-oil.webp'),
+ ('EO-007','Turmeric Oil',1450,'Turmeric is listed in oil form for buyers comparing spice ingredients. Use the product code when asking about its specification.','/assets/catalogue-illustrations/turmeric-oil.webp'),
+ ('EO-008','Rose Oil',3500,'Rose Oil is listed separately from Rosewater and the candle fragrance range. Compare its pack weights and request batch details if needed.','/assets/catalogue-illustrations/rose-oil.webp'),
+ ('EO-009','Neem Oil',1750,'Neem Oil belongs to the plant oil group. Compare its per kilogram price with the carrier oil options in this collection.','/assets/catalogue-illustrations/neem-oil.webp'),
+ ('EO-010','Clove Oil',1750,'Clove Oil is the standard clove listing in this catalogue. Clove Bud Oil has a separate product code and price.','/assets/catalogue-illustrations/clove-oil.webp'),
+ ('EO-011','Clove Bud Oil',3200,'Clove Bud Oil is separately listed from Clove Oil. Quote this code when requesting the bud oil for a formulation.','/assets/catalogue-illustrations/clove-bud-oil.webp'),
+ ('EO-012','Cinnamon Oil',2200,'Cinnamon Oil is the standard cinnamon entry in the range. Cinnamon Bark Oil has a separate specification and price.','/assets/catalogue-illustrations/cinnamon-oil.webp'),
+ ('EO-013','Cinnamon Bark Oil',3500,'Cinnamon Bark Oil is the named bark option in the catalogue. Check the product code before ordering alongside Cinnamon Oil.','/assets/catalogue-illustrations/cinnamon-bark-oil.webp'),
+ ('EO-014','Jojoba Oil',2500,'Jojoba Oil is grouped with carrier and plant oils. Compare its pack prices with almond and wheat germ oil.','/assets/catalogue-illustrations/jojoba-oil.webp'),
+ ('EO-015','Almond Oil',1700,'Almond Oil is a carrier oil option sold in packs from 500 g. Ask for the grade or batch specification if your formulation requires it.','/assets/catalogue-illustrations/almond-oil.webp'),
+ ('EO-016','Wheat Germ Oil',1680,'Wheat Germ Oil is listed with the carrier oils. Compare the per kilogram rate and pack total before ordering.','/assets/catalogue-illustrations/wheat-germ-oil.webp'),
+ ('EO-017','Rosewater',700,'Rosewater is supplied as a water based ingredient and priced by weight. It has a separate product code from Rose Oil.','/assets/catalogue-illustrations/rosewater.webp'),
+ ('EO-018','Juniper Berry Oil',6000,'Juniper Berry Oil is the berry named option in the collection, associated with a fresh evergreen aroma. Compare trial and bulk pack sizes.','/assets/catalogue-illustrations/juniper-berry-oil.webp'),
+ ('EO-019','Betel Leaf Oil',9000,'Betel Leaf Oil is the leaf named ingredient in the herb group. Ask for the batch specification when purchasing against a formulation brief.','/assets/catalogue-illustrations/betel-leaf-oil.webp'),
+ ('EO-020','Bergamot Oil',2200,'Bergamot adds a citrus direction with a green aromatic character. Compare it with Lemon, Lime and Orange Oil in the same collection.','/assets/catalogue-illustrations/bergamot-oil.webp'),
+ ('EO-021','Eucalyptus Oil',1700,'Eucalyptus is associated with a fresh, camphoraceous aroma. Use the product code to confirm the batch details if you need a specific grade.','/assets/catalogue-illustrations/eucalyptus-oil.webp'),
+ ('EO-022','Chamomile Oil',1500,'Chamomile Oil is part of the floral group. Request the species and grade if your formulation specifies a particular chamomile type.','/assets/catalogue-illustrations/chamomile-oil.webp'),
+ ('EO-023','Lavender Oil',1800,'Lavender Oil is listed in the floral group and has its own product code. Choose from the available weights for a trial or a bulk order.','/assets/catalogue-illustrations/lavender-oil.webp'),
+ ('EO-024','Cedarwood Oil',1800,'Cedarwood Oil is a wood scented option. Request the species or batch details if your brief calls for a specific cedarwood type.','/assets/catalogue-illustrations/cedarwood-oil.webp'),
+ ('EO-025','Nutmeg Oil',4200,'Nutmeg Oil is associated with a warm spice aroma. Compare it with the clove and cinnamon oils in the same collection.','/assets/catalogue-illustrations/nutmeg-oil.webp'),
+ ('EO-026','Patchouli Oil',4000,'Patchouli has an earthy, woody profile. Compare available weights before selecting a pack for your project.','/assets/catalogue-illustrations/patchouli-oil.webp'),
+ ('EO-027','Cassia Paste',4100,'Cassia Paste is a paste ingredient sold by weight. Its product code keeps it distinct from the cinnamon oils in the catalogue.','/assets/catalogue-illustrations/cassia-paste.webp'),
+ ('EO-028','Frankincense Oil',4200,'Frankincense Oil belongs to the wood and spice group and is associated with a resinous aroma. Ask for the source or grade if needed.','/assets/catalogue-illustrations/frankincense-oil.webp'),
+ ('EO-029','Camphor Oil',800,'Camphor Oil is the oil entry in the camphor range. Select a pack by weight and request the specification if your formulation needs a particular grade.','/assets/catalogue-illustrations/camphor-oil.webp'),
+ ('EO-030','Petitgrain Oil',3200,'Petitgrain is associated with a green citrus leaf aroma. Compare it with citrus peel options such as Orange or Bergamot Oil.','/assets/catalogue-illustrations/petitgrain-oil.webp'),
+ ('EO-031','Ylang Ylang Oil',3000,'Ylang Ylang Oil is the floral entry with this name in the essential oil range. Ask for the grade if your formulation specifies a fraction.','/assets/catalogue-illustrations/ylang-ylang-oil.webp'),
+ ('EO-032','Rosewood Oil',2800,'Rosewood Oil is listed separately from Rose Oil and Cedarwood Oil. Request the botanical source if it is part of your purchasing specification.','/assets/catalogue-illustrations/rosewood-oil.webp'),
+ ('EO-033','Orange Oil',3200,'Orange Oil is the sweet citrus direction in this collection. Compare its rate with the Lemon, Lime and Bergamot Oil listings.','/assets/catalogue-illustrations/orange-oil.webp'),
+ ('EO-034','Saffron Oil',8000,'Saffron Oil is sold by weight in trial and bulk packs. Request the batch specification before ordering against a particular formulation.','/assets/catalogue-illustrations/saffron-oil.webp')
+)
+insert into public.products(sku,name,description,category,collection,price_per_kg,original_price_per_kg,image_url,active)
+select sku,name,description,'essential-oil','standard',price,price,image,true from supplied
+on conflict (sku) do nothing
+returning sku, name, price_per_kg, active;

@@ -1,0 +1,138 @@
+import {merchantProductImage} from '../lib/merchant-feed.js';
+import {SAMPLE_PRICE} from '../js/sample-box-model.js';
+import {readFile, readdir, access, writeFile} from 'node:fs/promises';
+import path from 'node:path';
+import {PACK_SIZES_KG, packLandingPath, packPricing} from '../js/product-pricing.js';
+const root=path.resolve('dist'),base='https://www.shivpremagencies.in';
+const files=(await readdir(root)).filter(f=>f.endsWith('.html')&&!/^[0-9a-f-]{36}\.html$/.test(f));
+const snapshot=JSON.parse(await readFile('content/catalogue-snapshot.json','utf8'));
+const products=new Map(snapshot.products.map(p=>[p.sku,p]));
+const errors=[],titles=new Map(),descriptions=new Map(),productIds=new Set(),incoming=new Map();
+let links=0,schemas=0,variants=0;
+const missingPhotoSkus = new Set();
+const productImages = new Map();
+const htmlByFile=new Map(await Promise.all(files.map(async file=>[file,await readFile(path.join(root,file),'utf8')])));
+const indexable=files.filter(file=>!['admin.html','404.html'].includes(file));
+const dynamicAnchors=new Set(['account']);
+const decode=v=>v.replaceAll('&amp;','&').replaceAll('&quot;','"').replaceAll('&#39;',"'");
+const sitemap=await readFile(path.join(root,'sitemap.xml'),'utf8');
+const sitemapUrls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+if(new Set(sitemapUrls).size!==sitemapUrls.length)errors.push('sitemap: duplicate URL');
+const inventoryIds=new Set();for(const p of snapshot.products){if(inventoryIds.has(p.sku))errors.push('duplicate SKU '+p.sku);inventoryIds.add(p.sku);}
+const required=(file,condition,message)=>{if(!condition)errors.push(file+': '+message);};
+for(const [file,html]of htmlByFile){
+ const isIndexable=indexable.includes(file);
+ required(file,/<html[^>]*lang="en-IN"/.test(html),'language missing');
+ required(file,/<title>[^<]+<\/title>/.test(html),'title missing');
+ required(file,/<meta[^>]*name="description"/.test(html),'description missing');
+ if(isIndexable){
+  const title=html.match(/<title>([^<]+)<\/title>/)?.[1];
+  const description=html.match(/<meta[^>]*name="description"[^>]*content="([^"]+)"/)?.[1];
+  required(file,[...decode(title || '')].length <= 70,'title exceeds 70 characters');
+  required(file,[...decode(description || '')].length <= 160,'description exceeds 160 characters');
+  for(const[value,map,label]of[[title,titles,'title'],[description,descriptions,'description']]){if(map.has(value))errors.push(`${file}: duplicate ${label} with ${map.get(value)}`);else map.set(value,file);}
+  required(file,html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/)?.[1]===base+'/'+(file==='index.html'?'':file),'canonical mismatch');
+  required(file,(html.match(/<h1[\s>]/g)||[]).length===1,'expected one H1');
+  required(file,!/<meta[^>]*name="robots"[^>]*content="[^"]*(?:noindex|none)/.test(html),'unintended noindex');
+  required(file,!/Loading fragrances…|lorem ipsum|TODO:|yourdomain\.com/i.test(html),'placeholder content');
+ }
+ for(const match of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)){
+  try{
+   const data=JSON.parse(match[1]);schemas++;
+   required(file,data['@context']==='https://schema.org','invalid schema context');
+   const graph=data['@graph']||[data];
+   required(file,Array.isArray(graph)&&graph.every(item=>item&&typeof item==='object'&&item['@type']),'malformed schema graph');
+   for(const item of graph){
+    if(item['@type']==='ProductGroup'){
+     const p=products.get(item.productGroupID);
+     required(file,!!p,'unknown product group');
+     const photo = merchantProductImage(p);
+     if (!photo) missingPhotoSkus.add(p.sku);
+     else {
+      const image = item.image?.[0];
+      required(file,!!image && image===html.match(/property="og:image" content="([^"]+)"/)?.[1],'product photo and share image differ');
+      required(file,!productImages.has(image),'photo already used by '+productImages.get(image));
+      productImages.set(image,p.sku);
+     }
+     required(file,!productIds.has(item.productGroupID),'duplicate product group ID');productIds.add(item.productGroupID);
+     required(file,item.hasVariant?.length===PACK_SIZES_KG.length,'missing pack variants');
+     for(const variant of item.hasVariant||[]){
+      variants++;
+      required(file,variant.sku&&variant.brand?.name==='Shiv Prem Agencies'&&Boolean(variant.image?.length)===Boolean(merchantProductImage(p)),'incomplete variant');
+      if(photo) required(file,variant.image?.[0]===item.image?.[0],'pack photo differs from group');
+      const kg=variant.weight?.value;
+      required(file,PACK_SIZES_KG.includes(kg),'unexpected pack');
+      if(snapshot.live){
+       required(file,variant.offers?.priceCurrency==='INR'&&Number(variant.offers?.price)===packPricing(p.price_per_kg,kg).total,'variant price differs from checkout');
+       required(file,variant.offers?.url===base+packLandingPath('/'+file,kg),'variant URL mismatch');
+      }
+      required(file,html.includes(`data-price-row="${kg}"`),'variant missing from visible price table');
+      if (kg !== 0.5) {
+       const variantPath = packLandingPath('/'+file, kg).slice(1);
+       const landing = await readFile(path.join(root, variantPath), 'utf8');
+       const price = landing.match(/data-pack-total>₹([\d,.]+)/)?.[1];
+       required(variantPath, Number(price?.replaceAll(',', '')) === packPricing(p.price_per_kg, kg).total, 'initial price differs from checkout');
+       required(variantPath, landing.includes(`<option value="${kg}" selected>`) && landing.includes(`name="pack" value="${kg}"`), 'wrong pack selected in initial HTML');
+       required(variantPath, landing.includes(`rel="canonical" href="${base}/${file}"`), 'pack landing canonical mismatch');
+      }
+     }
+     required(file,graph.some(x=>x['@type']==='BreadcrumbList'),'missing product breadcrumbs');
+    }
+    if(item['@type']==='Product'&&item.offers){
+     required(file,item.sku&&item.image?.length&&Number.isFinite(Number(item.offers.price))&&item.offers.priceCurrency==='INR','incomplete product offer');
+     if(file==='sample-box.html')required(file,Number(item.offers.price)===SAMPLE_PRICE,'sample offer differs from checkout price');
+     const visible=html.match(/data-sample-total[^>]*>₹([\d,.]+)/)?.[1];
+     if(visible)required(file,Number(visible.replaceAll(',',''))===Number(item.offers.price),'offer differs from visible price');
+    }
+   }
+  }catch(error){errors.push(`${file}: invalid JSON-LD (${error.message})`);}
+ }
+ for(const match of html.matchAll(/<img\b([^>]+)>/g)){
+  required(file,/\balt="[^"]*"/.test(match[1]),'image missing alt');
+  if(file!=='admin.html')required(file,/\bwidth="\d+"/.test(match[1])&&/\bheight="\d+"/.test(match[1]),'image dimensions missing');
+ }
+ const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);required(file,new Set(ids).size===ids.length,'duplicate element IDs');
+ const socialImage=html.match(/<meta[^>]*property="og:image"[^>]*content="([^"]+)"/)?.[1];
+ if(socialImage?.startsWith(base))try{await access(path.join(root,new URL(socialImage).pathname));}catch{errors.push(`${file}: missing social image`);}
+ for(const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)){
+  const href=decode(match[1]);if(/^(tel:|mailto:|data:|blob:)/.test(href))continue;
+  const url=new URL(href,base+'/'+file);if(url.origin!==base)continue;
+  required(file,url.protocol==='https:','mixed-content asset');
+  const target=decodeURIComponent(url.pathname).slice(1)||'index.html';links++;
+  try{await access(path.join(root,target));}catch{errors.push(`${file}: missing ${href}`);continue;}
+  if(target.endsWith('.html')&&target!==file){if(!incoming.has(target))incoming.set(target,new Set());incoming.get(target).add(file);}
+  if(url.hash&&target.endsWith('.html')){const targetHTML=htmlByFile.get(target)??await readFile(path.join(root,target),'utf8');const anchor=decodeURIComponent(url.hash.slice(1));if(!dynamicAnchors.has(anchor)&&!targetHTML.includes(`id="${anchor}"`))errors.push(`${file}: missing anchor ${href}`);}
+ }
+}
+for(const file of indexable){const url=base+'/'+(file==='index.html'?'':file);required(file,sitemapUrls.includes(url),'missing from sitemap');if(file!=='index.html')required(file,incoming.has(file),'orphan page');}
+for(const url of sitemapUrls){const u=new URL(url),file=u.pathname.slice(1)||'index.html';required('sitemap',u.origin===base&&!u.search&&!u.hash&&indexable.includes(file),'noncanonical or nonindexable URL '+url);}
+for(const [filename,category]of[['candle-fragrances.html','candle'],['fragrance-oils.html','fragrance-oil'],['agarbatti-fragrances.html','agarbatti'],['essential-oils.html','essential-oil'],['all-products.html',null]]){
+ const html=htmlByFile.get(filename),list=snapshot.products.filter(p=>category===null||p.category===category);
+ required(filename,(html.match(/data-static-sku=/g)||[]).length===list.length,'initial HTML misses catalogue cards');
+ for(const p of list)required(filename,html.includes(`data-static-sku="${p.sku}"`),'missing static product '+p.sku);
+ const lower=html.match(/<input[^>]*id="price-min"[^>]*min="(\d+)"[^>]*max="(\d+)"[^>]*value="(\d+)"/);
+ const upper=html.match(/<input[^>]*id="price-max"[^>]*min="(\d+)"[^>]*max="(\d+)"[^>]*value="(\d+)"/);
+ const prices=list.map(p=>Number(p.price_per_kg));
+ required(filename,!!lower&&!!upper,'price filter is missing its server-rendered bounds');
+ if(lower&&upper&&prices.length)required(filename,Number(lower[2])>=Math.max(...prices)&&Number(lower[3])<=Math.min(...prices)&&Number(upper[2])>=Math.max(...prices),'static price filter excludes catalogue products');
+}
+for(const [file,html]of htmlByFile){
+ if(file!=='admin.html'){
+  required(file,!/href="\/?admin\.html"/.test(html),'public navigation exposes admin dashboard');
+  required(file,!/href="(?:\/?#collections)">Essential oils<\/a>/i.test(html),'essential oils link does not lead to its enquiry page');
+ }
+ required(file,!/shipping charges vary by destination and weight/i.test(html),'contradictory shipping charge remains');
+}
+const sample=htmlByFile.get('sample-box.html')||'';
+required('sample-box.html',(sample.match(/class="sample-shipping-note"/g)||[]).length===1,'sample shipping note missing or duplicated');
+required('checkout',[...htmlByFile.values()].some(html=>html.includes('Shipping within India costs ₹50 for the first 100 g, plus ₹30 for each additional 100 g or part thereof. The Discovery Box ships for ₹50.')),'checkout does not state the shipping rule');
+const feed=await readFile(path.join(root,'merchant-feed.xml'),'utf8');
+const feedIds=[...feed.matchAll(/<g:id>([^<]+)<\/g:id>/g)].map(m=>m[1]);
+required('feed',new Set(feedIds).size===feedIds.length,'duplicate pack ID');
+required('feed',feedIds.length===(snapshot.live?snapshot.products.filter(p=>merchantProductImage(p)).length*PACK_SIZES_KG.length+1:0),'incorrect offer count');
+const config=JSON.parse(await readFile('vercel.json','utf8'));
+required('redirect',config.redirects.some(r=>r.source==='/index.html'&&r.destination==='/'&&r.statusCode===301),'homepage must use 301');
+const robots=await readFile(path.join(root,'robots.txt'),'utf8');required('robots',!/^Disallow:\s*\/\s*$/m.test(robots)&&robots.includes('Sitemap: '+base+'/sitemap.xml'),'robots blocks public pages or omits sitemap');
+const report={time:new Date().toISOString(),pages:files.length,indexablePages:indexable.length,products:productIds.size,productsWithPhotos:productImages.size,productsAwaitingPhotos:missingPhotoSkus.size,variants,schemas,links,sitemapUrls:sitemapUrls.length,feedOffers:feedIds.length,errors:[...new Set(errors)]};
+await writeFile('content/technical-seo-audit.json',JSON.stringify(report,null,2)+'\n');
+if(errors.length){console.error(report.errors.join('\n'));process.exitCode=1;}else console.log(JSON.stringify(report));

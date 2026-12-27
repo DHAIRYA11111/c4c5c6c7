@@ -1,0 +1,1254 @@
+{
+  "fragrance-dh-001-amber-compound.html": {
+    "hash": "662202a2f7bde58cb2695ac824ede33946795df4334241ea9a71cb06609116f0",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-s-012-oak-barrel.html": {
+    "hash": "63a7180d13aadec6fa6af801a3a2cf9295751a44a6ffde9c98e56ada25936ce7",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-041-white-rose.html": {
+    "hash": "fbeae49ad3d462da43af5ccb337ea95701d77ce03d6d63a52b5e60c7e3700b5b",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-028-bleu-de-chanel.html": {
+    "hash": "a8671d17a717fed372707aa5ba8a632fb5b2a0e841b95d2a161a197d89eba987",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-dh-003-black-diamond.html": {
+    "hash": "dfcf1dde411c47f6d2db20749ed0894fae9abd6664c21b3f09cd61e363e5f19b",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-045-honey.html": {
+    "hash": "c84258f522083c28f8c5c5f8d55dce0e033a6975b4d5a6c58c6dd32fc987f1dc",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-009-dark-amber-and-charred-birch.html": {
+    "hash": "7466b436c9a9f2c247879702c50a505a1518c4b4a7a5a3977525eb5e5cb4e37d",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-059-oud-for-greatness.html": {
+    "hash": "63e49cf031171a2d29645d9b5bcc38d677afcc1503ede041b741242e53c40586",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-042-wood.html": {
+    "hash": "64186fec484c823a05d5e7befe06e2cff9cced2b04959123d820e83f94a668ce",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-050-bvlgari-tygar.html": {
+    "hash": "a72b5daf0878cc066786666e18224a7b86aa05a6d2400cce0a909623a536a61d",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-025-mango-guava.html": {
+    "hash": "999314f9afb0146c647c22f09d237005b4943a7171ad7d5f5c322cf9286b07d3",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-020-poshak.html": {
+    "hash": "a06a4d347b2dcc95fa29bc9993c10ed8ae33f66be6869fef6088d51889f8ce74",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-046-strawberry.html": {
+    "hash": "2f2e115c2582f6fd643ec90b6b4808d7cef7936e9c88a82eb2d32fff49ca9e21",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-027-lattafa-khamrah.html": {
+    "hash": "5747870d97bcf374bf24949c13b2999424c07ec9cf76f39e4c6cb305f034ded0",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-012-cannabis-jb.html": {
+    "hash": "86534abd09ea741e099eb3027f5e2d560b749d643e35ca0b5cb4920f7e86cc05",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-s-003-cognac-and-oak.html": {
+    "hash": "c5802352675e7659a6c8274ca090b6c0e655477e030a4402cdc9728ec3db6f9b",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-035-black-opium-over-red.html": {
+    "hash": "a297d28146e6da6ea0e32df731e4e8ba0a9a69b7f552b8db65040552bc9d65f2",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-019-matcha-tea.html": {
+    "hash": "789f562ea5c9632eb14685d346847f6f9a39045b5b48df893135035d40ab24ee",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-028-durga.html": {
+    "hash": "d783243c12ce1222d26dae7426aaa8579e50dda8887cf62400e4147340a88078",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-s-008-white-tea-and-patchouli.html": {
+    "hash": "e94fe67521592c46c8843cabdc769d4e89770528a4f2611b73d9d6b600c087b8",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-s-011-white-tea-and-vetiver.html": {
+    "hash": "d5e9ac7cca3bd7b80c39dca5554844a71e4f4b1da674e50a6f0f9286ed1281ec",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-035-kamna.html": {
+    "hash": "8bcf7fca6069424ce5b037bd73956095d0f192a9db8a7e097983e98f2dd1e1b1",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-015-cherry-blossom.html": {
+    "hash": "600dc82c84615702e107ad7810e3876d90c88c4a2c18768c67fc217765476e61",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-022-frooti-3399.html": {
+    "hash": "9622086f45e041206f51c1e5373474986468314a4531e1d875895ffb5e3de2fc",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-oils.html": {
+    "hash": "7001725955c99d78dbefa7192d91882a6ee483c97e554bddcb64cca14d851c2b",
+    "lastmod": "2026-12-14"
+  },
+  "guide-bulk-candle-fragrance-order.html": {
+    "hash": "7837dc5aa3363d34fda88584741a8dc7220acdb2f1cfe73fc3bdf1431cb5b83d",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-dh-007-guggal-p.html": {
+    "hash": "7d4b29075cf78282d8a5dd363c43aebf3fdd04fcd017f0de9563f56c3466e4e8",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-026-versace-dylan-blue.html": {
+    "hash": "77138d4d5b530ca9941a95b2fcc8e29190d7192ad9474abbb55ee340dd0a9c4b",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-008-sandal-202.html": {
+    "hash": "b80a7cb42b37a0da395c536891a3b30510855b14c45106faff05b544f50f7e8e",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-020-peach-bellini.html": {
+    "hash": "e538bc4add20379fe50d94adce673a4103f5d4662c068e0f4905666b052a4fd7",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-s-004-himalayan-vetiver.html": {
+    "hash": "88222647bfbde495a9137ae7176c6838e2e5849882a9cae2c306669ff4cad55e",
+    "lastmod": "2026-12-14"
+  },
+  "guide-fragrance-sample-testing.html": {
+    "hash": "e23a265dc54d455c16ab72552381c716cc4f427b0e51937db6629f78c77d3ead",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-024-green-bamboo.html": {
+    "hash": "1202ed564be0392626fccbd57bc095cf536eac64462543aa6f2af3cc05587566",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-063-jicky-eau-de-parfum.html": {
+    "hash": "30f71a0fb22b4d7f5fa634bd72d9ce139ff2add230da558e23e3708461f5c78c",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-013-spa-opium-jb.html": {
+    "hash": "7239a82364e5c00499b987f3d5b572bf8dc776402b220b2d9c1f85d70c302392",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-025-dior-sauvage-edt.html": {
+    "hash": "b92ab05b391d5b16c80cc2536357cb72225545fde432287004523658a23fd3ee",
+    "lastmod": "2026-12-14"
+  },
+  "index.html": {
+    "hash": "33dc27002b905de200b57ba75f717e23ee5ed5b9093bc70ffe32e6c23a6f7b8a",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-004-morgrra.html": {
+    "hash": "d6e2bbe7bb041fa51550032239a71f9157ef3aa166e5ef1cb19363b06c9034fc",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-s-007-leather-patchouli.html": {
+    "hash": "edd94adf7f807de5f4b2d38a43ed72e47a9652bdc0e7a069f23098a843749b06",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-026-champa-600.html": {
+    "hash": "2b2712ffda1bf5b3b229595cd8153003d9666c13d9e66a87292e4f6d50257d8e",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-054-side-effect.html": {
+    "hash": "02f64568487e2d0a3a108ecc3dec92841697ef45f53fcffc6203c0868a0c2976",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-055-delina-exclusif.html": {
+    "hash": "963d96fc6f1c3d68acc4424fdd179b2ea00970b1e83234dc7d540d64be86d07f",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-010-cool-water-men.html": {
+    "hash": "27f07de7dcde3691df4ca630c65f07bf46418e949ca751a321cdaf3220968cd1",
+    "lastmod": "2026-12-14"
+  },
+  "all-products.html": {
+    "hash": "bd8d53b2baa9e1750bb6c549384099aa20059b4e10f8a87a82ecd9eea04d2ab8",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-017-white-patchouli.html": {
+    "hash": "ff2448b0a116babfc43e5b4e3c43ed6e2a8c4567e1a95c7957429cc3471c554b",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-043-bharat-vasi.html": {
+    "hash": "581b73dff61cf64d241a9f0a6fea37c9f8cd796aece2945205c8b5e786627244",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-010-exp-sl-spicy-mountain.html": {
+    "hash": "efad390a1fa7dece52f1dc8f26c5bc546c49f2722dcf7e075391277184def397",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-032-valentino-uomo-born-in-roma.html": {
+    "hash": "a394c8cdd4d687bbfefe2bc6502dd2d25d4a00394740a1ff2b7e185593c9c6e4",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-039-poshak.html": {
+    "hash": "b6837288c6a21e9189a65584f9606c0af9a76e0d0d9578cbffcd7c4b6aaa48ec",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-003-pine-apple.html": {
+    "hash": "ccb339b870d2438a635f9db2ef33d81cc9e3b3d32d79586d008463001e727e64",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-014-bharat-darshan.html": {
+    "hash": "4d8037eb436d883859ec1720415bf415aa3500ca0b63ec2ff973c71205484a37",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-dh-008-kashmiri-guggal.html": {
+    "hash": "fbc407878168f64c756b0df34c48d1b8a9371d922f376d221fefe38d7d8e2f37",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-012-jaguar-classic-black.html": {
+    "hash": "22e44c23c9fac92feb9d67125a3f50bfa0afba49df308c563cd80838c07d5cdc",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-041-musk.html": {
+    "hash": "d8c22540ff3607637f4a1a928e2e675c1740e8e6dfb9f7ca050461d7404166ec",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-061-promise.html": {
+    "hash": "f5802cd2393fab4f45a810cae63ee48ac7dc0a6677eac440ecb2de26f693c340",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-010-jasmine-300.html": {
+    "hash": "3df903cdd216016812096250316ed8d2d4bf1d7e3eb0e7ce07f3e3bfbf982da8",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-018-goddess.html": {
+    "hash": "6cf6410fe01678087d19e5cb3b2f48467180597ff27dc27febbb883a126aa7da",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-038-libre-intense.html": {
+    "hash": "1baec528ea7f93305cd2d54a48347a09d7bd64a0114309a0d65ba91730bbc5ac",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-005-rose-saffron.html": {
+    "hash": "baa43ce032fba3b96a37bbe98e8c749265c92935e79bbd63f7d730a7868ed1e4",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-s-013-tobacco-patchouli.html": {
+    "hash": "72597995315605786310da820849a3a688941515ba8625c1200982b5a0b22b25",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-s-005-cashmere-oud.html": {
+    "hash": "a2265082e742d0c77421456e7f3186c15dbae4c1a0c2d296ddbbca9e9b70931e",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-021-good-night.html": {
+    "hash": "2a65e84711e93ad229990211dfb36091c45218a434f9bfb5cffa4efbd6a0a743",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-042-coffee.html": {
+    "hash": "3cf8ecb7191880ede3d5a5ce13c1c19d2db655d138f04fdb02e85791f3c59591",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-007-asma.html": {
+    "hash": "3e8fd3aa69b2c9a4573772724090ba2b0403fe5b2f6344b745a53562d5add43d",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-029-elegant.html": {
+    "hash": "b68c34be5c37b3e932de19b57907b680a3b6303fe53a2155890f8993c708f13a",
+    "lastmod": "2026-12-14"
+  },
+  "agarbatti-fragrances.html": {
+    "hash": "a09cd5c3cd3d6d0a1207a41560261f38f23448d8721280e02a3c34a2fca5350e",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-021-light-blue-summer-vibes.html": {
+    "hash": "3dc6157c71b31d8674a62bc26968a6a4f9b76b3d60c744aaf9b789bf8af8cc56",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-030-lavender-oil.html": {
+    "hash": "376dc8e997e9b02cf7ade238c4d52c065647e5a9a08836464bf2b22ee1d204b5",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-dh-005-dev-dhoop.html": {
+    "hash": "75897a83bc6304e649fa62f3abe73ce7258f8f0a3899900ea9dd780c5512d526",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-044-bharat-ratan.html": {
+    "hash": "d39e2c75020557ae252069e20b703bcc0cd83ac16431ed04edc2b7b63f59c139",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-007-rose-600.html": {
+    "hash": "882e80232a24aad4107dccc9fd64ef08889557ed5775c982b44bdb272ff04b46",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-004-rose-oil.html": {
+    "hash": "580417f0c1c2a575af8c9ecf0c92c304c5a08583625a402ea95c464dc7a2cb70",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-s-014-smoked-cedar.html": {
+    "hash": "439bec5623f67e6505c0541526aa099b530c2de19e2f1379be343133da4ba189",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-037-donna-born-in-roma-intense.html": {
+    "hash": "0b2020fcdaea5a32022d6828144e8a0a2c16ca1b5335b48b852a224397375a1e",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-044-gentle-fluidity-gold.html": {
+    "hash": "1d015ab09728eeec75fa67af688ac721573a493b67b9929cf91e71b695d32217",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-001-geranium-db.html": {
+    "hash": "9d814b02733c9465f140fa47d623fdbc2ce742bc72d506ff1475f2843246b175",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-033-firangi.html": {
+    "hash": "6ebfe1fe000137ee17e2084cf4e91b3e957f74595d54f19e41252f165aa8395a",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-048-burberry-her.html": {
+    "hash": "75e8f9fb11b9af912d81b24f5a13e86b3fe85ddb78f9c2acfa2fe6caba40044f",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-022-tonka-cola.html": {
+    "hash": "4cdffbb9e4ae7423cf443089e44dee984f62218a99e1b5dc2d841304ac7cfad3",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-027-lemongrass-oil.html": {
+    "hash": "78ddb726079521b5ce7c6de4bc607a64504cd8ba3fd5c0672daf606164b55dca",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-031-fresh-linen-candle.html": {
+    "hash": "7e705a6a0bf8f2f82d54a4280657f0522a9f44ff6dcd628d1f5424a73fa4dd1f",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-028-ylang-ylang-oil.html": {
+    "hash": "1e0d51a408396afd705c2b920e75ffc4794d6ed7a71f43b1a4c5d3e3359952cc",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-dh-002-anupam-dhoop.html": {
+    "hash": "a085f2b45d61826f476d180978689629121519b5f8751891c4970a784c266851",
+    "lastmod": "2026-12-14"
+  },
+  "candle-fragrances.html": {
+    "hash": "ef6f7140427183513e385b357f9ffe5f92b678f23985a1c6635a1786f307b1cf",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-002-aaa-fawak.html": {
+    "hash": "826f98f2d08e635420141ef1046c479cc91642d437ff9272bec8ac28c71dd9a1",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-033-good-girl-gone-bad.html": {
+    "hash": "4528c0af1b65d8a9c4b0e7d85941810c61af68ba79884787bbc852a15547d509",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-008-cristallo.html": {
+    "hash": "86614021ac07692209c56e6be424ac7cc7228d0796587044871f9b1f1fb0129e",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-062-good-girl-blush.html": {
+    "hash": "5e6923e38b393a6270aa115de8c903887ad51adeeb580b86d1c6396d4f4e4d36",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-011-talisman-oudh.html": {
+    "hash": "026b0d486d9447f495e603faa4adb817ebbcc4115b6076a90f43d6722c1959df",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-040-tom-ford-ombre-leather.html": {
+    "hash": "f8d0379dd7545829c3acd3e582b091e33da4cfd81698f494363b83bca5367d9f",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-023-gracious-oud.html": {
+    "hash": "89d23c5216219d4ee7606b2340bc99bb566c59f357e85dccdb66e2e81b55e1fc",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-011-ck-one.html": {
+    "hash": "a2112c02e93a4b2956c80cc2cefaf547973a75eb2d6e38b0cc5d6052db11c9c8",
+    "lastmod": "2026-12-14"
+  },
+  "guide-choosing-candle-fragrance-oils.html": {
+    "hash": "7b05feafcc0380050781f76e079d8b717ca390924a78253cbc3705bb9ccd3bde",
+    "lastmod": "2026-12-14"
+  },
+  "journal.html": {
+    "hash": "92d0fa760c3037d27da0da65372f6210460846e71e062dab9a875752031f0beb",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-s-018-masala-tea.html": {
+    "hash": "7ea3b886ad2b6b3c0382af4be3865a228a5a2dfd9eface9fc0862850bad539a9",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-004-eternity-2000.html": {
+    "hash": "64c47c531c06a02943d157a571f3a0a5a8ea902f0d54a77758bac6c765989309",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-047-coco-mademoiselle.html": {
+    "hash": "d87d79432089a136b8527f2ea2b8aa7954f1e303cd6766a8ab289e8b1021f8d1",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-001-pink-fairy-gumdrop.html": {
+    "hash": "0a7195d87eff8fb3a4e8af2313b662bd68cfd3aa2657f9261531a56610eec34d",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-057-pur-oud.html": {
+    "hash": "1fc8a3aa16ad6800f67cc947d0bfca891f969e67c72a64aabe80233d167c42de",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-064-ombre-nomade.html": {
+    "hash": "05fd554b349c5f66b8fe9bb023ba26f2014f9e7678b0297079a7d1d62fa3ed24",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-dh-004-chamel.html": {
+    "hash": "8ff10af9b63a6fd60f1f8329cf0d280233cf79a72b1e49ef3b56bddc3bb855b8",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-s-009-amber-and-myrrh.html": {
+    "hash": "581686abedf4503aeebf8e879951ec6473c12cf8407c27235b0022aea31af876",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-023-flora-bouquet.html": {
+    "hash": "ca9cdc9098bce971250be88f96bcb0ae666a64a69d36ef5add509dad59bbfe33",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-037-breeze.html": {
+    "hash": "397feb6e69f5abb0260dead54bbaee95431fcd6ca028d972944a996447156316",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-038-poison-2244.html": {
+    "hash": "69b2f2025e2937fea870d27bc0c01778a866da66aecd05cc130172e09dc34d7a",
+    "lastmod": "2026-12-14"
+  },
+  "sample-box.html": {
+    "hash": "cc8e43d1ea78c2d12e55d4c795ca0032b04b015970c2c3c1c1e71a9a48a44edc",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-012-geranium-and-lavender.html": {
+    "hash": "a18e7de426734db4ed1ffcb2938a5994fe05c6e3aa1ff877d081eb91b87b060f",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-029-ysl-y-edp.html": {
+    "hash": "e168fa774de8cfd09a2deec9c545558ba9b2f9d6108e910e7658a3bde0cf354f",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-006-hawaii.html": {
+    "hash": "139854d358eda35b9747903eaae9d8dfe3e7b80dd99eb3028ac222fba8c94c88",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-011-jasmine-600.html": {
+    "hash": "b6702f14a6f5ff1cd4d1429a1be1dddf1e0a1c4a48c9b2beb93c8e8a07571f58",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-006-rose-amber-oudh.html": {
+    "hash": "7c2e15e72781200120c73e89b90ea1fc78818ba71be45cb650b8e5ed3a2c87eb",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-031-fantasia-b.html": {
+    "hash": "cd020108df15712baf47c0150c492960389bd2967aadc01aecb7dce482e0db3e",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-003-pumpkin-spice-candle.html": {
+    "hash": "20b2a2def5a94e45818548e419d79e4d9e4b65eb4f3424366d589a9f29a58ab0",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-031-dior-homme-intense.html": {
+    "hash": "f886a7dd1464e390262ba11a217b9595024946566824d6997a566e26538fdcb1",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-045-erba-pura.html": {
+    "hash": "28d8ac6d18d682c57aed3f806453b892e2837f50da86a1d4b5c0f5a822ebb593",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-019-afnan-9pm.html": {
+    "hash": "8a9d6e710e4a7780c1ff227de5be4a637bb1a6bdd233fead53956ac920c5f21f",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-042-gucci-flora-gorgeous-gardenia.html": {
+    "hash": "c5f7fd61fbdf8d66820b7867f6e54fd385011f33ad8816881c27ac47156758ef",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-022-geranium-bergamot.html": {
+    "hash": "0f53ebf295e9d7f9b28e8bac248370052ada6bd2ff8b3b2bc8d840e0a57ed29d",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-dh-006-gulab-dhoop.html": {
+    "hash": "cbf0723ee3064d5c8ac1ac91d28b459be553de7fe120d69e8558025633a22d62",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-043-kiwi.html": {
+    "hash": "46b08a88860d0ee07044157b0697b67e55dbd26970f041a80435e82327ef7000",
+    "lastmod": "2026-12-14"
+  },
+  "guide-cold-throw-hot-throw.html": {
+    "hash": "2592450048568f67463444af7890228a3f14e67109976ddcbc0df290bb7c44cd",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-049-angel-elixir.html": {
+    "hash": "4e8c81e754d1c3bc18f7d80755e4ab5de6cf80aac873f44d8024c3491c9aeeb9",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-034-baccarat-rouge-540.html": {
+    "hash": "13d944b6ad95c9a1e37beb15a7c0011593aaaf64b616acf8233bbee9140ca1d4",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-005-drakkar-blue.html": {
+    "hash": "1b7980dd85d32a5900ac3ff6ea68b01b2d9e1ea166bad39684eeebdc8c871a15",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-009-chariot.html": {
+    "hash": "4867aecfb6080b219f6e54d833974bc66daf2e00a253405aa92922688533f4ff",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-013-cedar-and-balsam-candle.html": {
+    "hash": "0ceb3050181fb29501827a03fa7a7d12218b6f39c9e9f6d166c5669f7e54cd83",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-013-vanilla-sex.html": {
+    "hash": "a873d3fbae043a860c0e43ebec0b46ab18ca98958a9fce7c1dd75cba01fe23ba",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-053-nishane-hacivat.html": {
+    "hash": "d8718a47eb49f87bd5ce2773d9f0eb8b809262c386290bd3c007e224327da25f",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-024-1-million.html": {
+    "hash": "67c217013a543ff3638e3a84e2b4765299fe5310438628ebcdc0ba84d86bf861",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-019-denim.html": {
+    "hash": "91d1e68e131300360c815b97c35ab984d74ab747cfc2aaf7d1fed9926ab54e36",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-058-heaven-can-wait.html": {
+    "hash": "852c8778845e9b4e28d0a0ce3c32b01623f33de40d70204e8f6c357956ac1893",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-dh-010-havan-dhoop.html": {
+    "hash": "fcc8ceea600d86860e4296a9d314e525a91c2d8904dd0310c0db489339eab585",
+    "lastmod": "2026-12-14"
+  },
+  "guide-choosing-perfume-fragrance-oils.html": {
+    "hash": "f2e22a5c3c890a5b98bb36128a8c8d0510e76e2246a34ef282639ab8d3a107f6",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-s-019-amber-and-patchouli.html": {
+    "hash": "43b0338829a20c297594a61a9647c0d299679800cf20f7d6b8f72d9706eed2dc",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-s-010-blackberry-merlot.html": {
+    "hash": "10beba9a114a24d10dd2e752b744e3e2deaa1e69a6483a2b44f13ac28f95fdad",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-060-elysium.html": {
+    "hash": "f6682e349e9a65aac6d01e477560390283a756432525cb1ec0f1f40811d45a41",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-030-fancy-bouquet.html": {
+    "hash": "00f2823cd7672bf02ac58e143bfa5df5af12232ec1906a8d1c4cf90138224e71",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-044-peach.html": {
+    "hash": "eb117eacd0ca97c525712e36efda14c102b1989cd9fd207467f3d862379fbaf0",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-018-earl-grey-and-bergamot.html": {
+    "hash": "1f4eab06420ba5d24b9b85c1140054cf91b4309bab6ff01422909bf11cbcfe6b",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-040-apple.html": {
+    "hash": "3451db5ecc22265649a814987d95ba3aba916c9e1b70e20bee406c4c5bfa3887",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-032-fancy-flower.html": {
+    "hash": "dc12ccded36d8a3fac1ef34e608fcbff365c8f0e08a756d145d345b8a01ef7b7",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-029-golden-breeze.html": {
+    "hash": "f91d53016d1f0a307579f31a2bdee78ff4eec2f13b4a37c18202675f295d923b",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-039-mancera-cedrat-boise.html": {
+    "hash": "c60d192fdec30e0e3435f761537922be0d51cbdf18724447d8051e8db23852fb",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-056-baccarat-rouge-540-extrait.html": {
+    "hash": "faffaea8eabbbc62fcc68f3d279bedbf1588b103defcd9076c2d01a6b9170b70",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-015-opium.html": {
+    "hash": "84b3207ca6bab695476815a2b0dd60412e11e4c9c08e743ad1c70fb5cc0aa5ec",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-007-baccarat-ag.html": {
+    "hash": "6ec3e646fe69e48b5f4ac55548acbbb0ba55ab5998de11255bb4e4f219f88641",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-023-invictus.html": {
+    "hash": "d4596308fcccb148fdd1c39610acc436206f9cd9e36dbfbe5960679a80c1d191",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-s-015-patchouli-amber.html": {
+    "hash": "17b5bdd481bac7a66412705f342f48ee348937981c73c3629a5fbeef9569e07b",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-020-212-vip-men.html": {
+    "hash": "c6bbd5558a34f89fddc3d15e74442caf73a451ae50549519e2f4c523688edca5",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-005-mogra-jpc.html": {
+    "hash": "5b495a4dd20eb729af2025bfed2ab409fad2f0c19240cc927f770ad74a741e31",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-038-woodrize.html": {
+    "hash": "c76e93e8e95caffeb789e4fcbdbe70794e5b8577f9ff51f44453ded83b9477a2",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-030-stronger-with-you-amber.html": {
+    "hash": "2a0d7ffe98ea38065a1a5ce82329e56eb8ef0bd1bcfa4bc43d6880b19eed3cf2",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-015-carmina.html": {
+    "hash": "12880cc46deffbee24738b9acbd4f069cb4c6f4f9b0cff09419605292cf19937",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-016-gucci-guilty-men.html": {
+    "hash": "51e7d26c008a626bc8545a5b992b057250fa32b5a1f7f0229efb9e5404dcec9e",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-017-silver-rose.html": {
+    "hash": "86b1705fcbe80f864a6f18dbed4d65f2c19390e858dc874547f3ee43a3602eb4",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-041-jpg-le-male-le-parfum.html": {
+    "hash": "2964376acf799a5453b1eb9feebb1a5c395faa3429a467a4f421d67ac9746077",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-018-pineapple.html": {
+    "hash": "deb1b78e0b12140c37dd55034121c9a29ff163b98003161ddaa77341d462cae9",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-dh-009-kashmiri-loban.html": {
+    "hash": "69d5c2637cc7f561982ec1ad8bb7f5afe58e57e137c8184f8d9cd8e0bb745c93",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-s-006-whisky-reserve.html": {
+    "hash": "24abb9001414de26a3ca63d57aabae7608fbbcc7b9a568b5702df29de10a115f",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-026-litchi.html": {
+    "hash": "67c047c5eaea4cdcda880336eea3d6c64abd1dbc5fe995cdf25a1d9f7781952e",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-036-aqua.html": {
+    "hash": "3819c531d04fda3fe5a190652216c99de61315f88f57ea8d94b4b0044c75b6bd",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-003-musk-ktl.html": {
+    "hash": "7dcbb16493d731ddf6d0f762082da0e9ea1ff741927f8dc1463af4ecfe4172fd",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-006-rose-200.html": {
+    "hash": "4006dccbf352f7c8921827aca5f86df5ca70cafc1a96ca1b95c35d8ff22c6e99",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-034-chamomile.html": {
+    "hash": "aa0a1e4d2ecb2334d414c6a88d8b173e6458b045818dc3e7d67b1dd577c3cfc4",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-014-apple-cinnamon-candle.html": {
+    "hash": "90f9bc226e31ce8ae3b36eb199425d93cbd6642a789bc598a1c56b2ae9619b73",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-047-green-apple.html": {
+    "hash": "29947951be910fff27de285563a059f073b01a85ba444db86b331bf412e21a23",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-021-ylang-ylang-blossom.html": {
+    "hash": "e6543464fd16ec892f1bf31d5395da615f10ae6b637fb274446d0fc8ab20894a",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-024-gajra.html": {
+    "hash": "494e2e7c79e79858e8f55961c04a070b800088e939fb412bbc448ab77008f72d",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-046-delina.html": {
+    "hash": "5ca1d564165891b57cb17ee0a803a670a943280e265ec4a2ea6d0c7357d69c69",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-040-rajnigandha.html": {
+    "hash": "b86fd4a23d8daf3f0a84c67211f40a5671b8715a04eadcf63884564325b20a64",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-s-022-mulled-wine.html": {
+    "hash": "97324c514b33c7fefda80aa89ce3f2cb71d14ff76bb27883517c710e3ef946b5",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-032-ginger-bread.html": {
+    "hash": "5d1611af48c8c36f16b04f184edeae8b562e3c35722ede078b4669c8f6bdf265",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-052-l-immensit.html": {
+    "hash": "f112eb19074cbdbb0ca971e64b38e6ed3cd66b154ca1fbfd2288778c4fd87465",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-034-k-b-bouquet.html": {
+    "hash": "257c632bd4cd1a3f950d4e824507e6b551080814c529c418d16a3801debc47b5",
+    "lastmod": "2026-12-14"
+  },
+  "guide-fragrance-load-calculator.html": {
+    "hash": "a2fe6037222cebb83431c7496e14470fc9cd987d453039edb8a42a8b2575306e",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-035-pineapple.html": {
+    "hash": "c6ec49f4d57af5053fb00ab0614004585b63adbc1961c3adf5638337d69e6b7b",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-036-dioriviera.html": {
+    "hash": "b6cc34440098e034a6fe46ddb7b8aaf46c9f3900422fc480fc68af3ecd6b5184",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-033-peach-nectar.html": {
+    "hash": "5638c32eea189cbd29570b53d2511d039dca948c58b07335fa3ae9f31fd714b4",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-027-intimate-no-1.html": {
+    "hash": "509f07e9298b147e9b3c40ee79eef0808006431ae589c3c906002f13fc609537",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-036-mangla-champa.html": {
+    "hash": "9279fbaf5d465fb392b0073e317e1b02a05c9662c5986cd2d8e6c53dc5d34327",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-037-phulera.html": {
+    "hash": "554a61b2ba7eb76525d46dc517af56b8a11af3d21985e8909e428093b39f06b3",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-s-021-sandalwood-patchouli.html": {
+    "hash": "84435ee0fa2fc0d533edda4a7f1910abdb5003807311287611f9bc7cb9a11721",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-008-orange-cinnamon.html": {
+    "hash": "7794fcbe9c23f10621c1a3f3dd89d5be98e0aaecb1e9b9b488338301e688a0bf",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-039-vanilla-candle.html": {
+    "hash": "f361093c1447e2eafe879840c4340671b322b91bb37d2dc65edbaffdeb0f7739",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-014-dunhill-desire-red.html": {
+    "hash": "51e2caf66562fcff801f2a36c29a28932c1ecc119f75d150228d4985c80b0943",
+    "lastmod": "2026-12-14"
+  },
+  "guide-building-candle-collection.html": {
+    "hash": "61b8829e7192e54bb5eed07425a8d35abca53f018fce7d280395d69122595d90",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-001-brut.html": {
+    "hash": "ff5007c339d31f8d089231287713581490bc8ece7006541d516feb7d7454dd6b",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-dh-011-sandal-dlx.html": {
+    "hash": "f06588ed77e4f09f6e5efda1fa1e0e028231ac3037b4820eda94ea02f6d467e9",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-017-blueberry-weekend-man.html": {
+    "hash": "d144dfdd15150001f2694c400815b72c0c368e31931931945b36f935e2e0c788",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-043-grand-soir.html": {
+    "hash": "2f4cd001d36ae407d0c75fff390179b8b301dff85f9fb3950720d3986eaefd73",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-051-imagination.html": {
+    "hash": "3499ee2d187cffe3ab5120db4c4cfc73a37be63aaca434b50e80250888bd67c9",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-065-creed-aventus.html": {
+    "hash": "06588cd7ea3a90369fd5d61face1d3340f086a7bd1ee58e9ee306f892fb47a22",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-s-016-fig-and-vetiver.html": {
+    "hash": "429cccdafb09e5f0a94a1ba093cd09682efbfb4292f324a1f34809e7bf25fcb2",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-s-001-cardamom-and-saffron.html": {
+    "hash": "49e9975de25e682ea5b51011b22f6ac0cc3506d104fdf0749e127a1be01f4585",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-s-023-red-sangria.html": {
+    "hash": "0e7b153ed2803f01ba0c453af85bb87fe6a23d3c9bb4702e37dde6960540e6d4",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-025-ganpati.html": {
+    "hash": "cd726edc5c82407b578c547bfe1e7e19ffa3534aaac5b4b522e480bf344f9838",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-016-precious-chandan.html": {
+    "hash": "839b485ceb755a3e54a3f732d790e0876b61af338053e0d411393d467fdf5807",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-009-sandal-gold.html": {
+    "hash": "ebf896eb91d4f0bd1f002ed1ce5a4aa4db4240b3efa7b9a856165a48cd92b2cc",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-s-002-saffron-oud.html": {
+    "hash": "3adb725265152da114fefc9c0d3253bc37e0835e8fcb17e6bb2476f25d30386a",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-s-020-cranberry-wine.html": {
+    "hash": "4a09a576d535fbf3f5fcfe9c1366ef8acbd33f8142955785f1a11c11410c3f67",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-c-016-ylang-and-vanilla.html": {
+    "hash": "431013f79dc6b95ec51430bd4d458f98ad467278d60ff87037e0a2fdfaab3dfa",
+    "lastmod": "2026-12-14"
+  },
+  "privacy.html": {
+    "hash": "e5c625ddb3a409d945d8b2947e9ecd001034f138fbf3f20dc72715a45db29e61",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-fo-002-maxi-500.html": {
+    "hash": "c682218d74c88b7bc783d9e20761329d6f97f294b1b831a9850c5b41ac3d9fff",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-ag-002-geranium-green.html": {
+    "hash": "f78c7cf2b17f6cb9641d8a9f7b9d6136b3c77abfb6165aef17dd18927cdfded8",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-s-017-white-tea.html": {
+    "hash": "fac5408495422c36ababa15ebe516e08ea88e901636890c4b6ce674646319891",
+    "lastmod": "2026-12-14"
+  },
+  "returns-refunds.html": {
+    "hash": "3bd8e476b39f6cf713ead0aa800cf8b4e747bae48e28f7d120d2aa3d15f484ea",
+    "lastmod": "2026-12-08"
+  },
+  "shipping-delivery.html": {
+    "hash": "231186618aab4e0f523abb66797abb6e1f6434f305b36e263d5d888c585b261e",
+    "lastmod": "2026-12-14"
+  },
+  "terms-conditions.html": {
+    "hash": "15c0236bd46a68241afcd4f0139f3f9b83523e867685202988dee98875dd28d0",
+    "lastmod": "2026-12-08"
+  },
+  "essential-oils.html": {
+    "hash": "b6cdbc1970f4438a6b7be8fee8a0cabeea31f9b0a0fe077993b3ae782a9d275c",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-001-lemongrass-oil.html": {
+    "hash": "85fc3b2c3be49214285ee298448094ca1b1d1dfc93eddf28b2a52ae9240152d0",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-002-citronella-oil.html": {
+    "hash": "12bf015ac20b99b51dddbf7ec8b9602ec9ac7c1a802f7053014fce7ded9953a1",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-003-palmarosa-oil.html": {
+    "hash": "67113443c727380136c6407f79b38a9d074ee45618bf58e7eed993dec9a5321f",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-004-rosemary-oil.html": {
+    "hash": "6b28856a7871555f3c190a994a5d9ce030c522208064213929a4bb23fe5de078",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-005-lemon-oil.html": {
+    "hash": "f6fd8fddb2212c4343e31d1495d16ae1ca84abaffba9a341ec04c2e23edbc7ed",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-006-lime-oil.html": {
+    "hash": "3fb54f77120ba8dddffab10c112da9aba5cdc9a411de73e18324fef1d0919adb",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-007-turmeric-oil.html": {
+    "hash": "c72bccc4030d09ddee63528779c2a8b120a8f386bfcf1306b14b18a89419560e",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-008-rose-oil.html": {
+    "hash": "115b0323f2e87ef8ab92574ebb139678b530c71f2c0ecbc4138fb5f04335ef6e",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-009-neem-oil.html": {
+    "hash": "b855fe0f508da684a17afe8f821e54c603950d9a5a8564a7e6cf99ea83b7ca85",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-010-clove-oil.html": {
+    "hash": "b09d1c2d60e0011ed10a21dfd40dd22bed830c7c87e8e1df0d4c379255f2bfe1",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-011-clove-bud-oil.html": {
+    "hash": "c502e34f470ddeece08f439f9cdbd445d9ef1b73f49486d77d10ec796f5e2b27",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-012-cinnamon-oil.html": {
+    "hash": "97435f9bafdb0be72331b8a6221917b509595de695dd0d466fe23b4605f0f863",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-013-cinnamon-bark-oil.html": {
+    "hash": "8299e2fc876e6efde60a90d35dd94d45c6075d9f51f500a05f49525610449937",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-014-jojoba-oil.html": {
+    "hash": "e1f904e02b0df0d7df52168f36a599beb0b5ce93b4972ea6e9c7aab6554f738c",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-015-almond-oil.html": {
+    "hash": "9898e61ae7d1b89b6f8059bcb16a3376f48393acc6f6e6725c9eece002eec121",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-016-wheat-germ-oil.html": {
+    "hash": "672259db59b20dea72735fc45a6dd6e39e03a7021b21568e0664ff860deaae8a",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-017-rosewater.html": {
+    "hash": "91c01116fa679116b6900354045e7099fde4dc20021bfd6279ecefbb3175c904",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-018-juniper-berry-oil.html": {
+    "hash": "edea53d8aa4b4f8585699c5270c060c2985029c1d3bf61c462aaa3644ff21ebf",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-019-betel-leaf-oil.html": {
+    "hash": "98e8f1c839c6469788292e59d5a5dfd51da83f01e02e95c858ebaf945d7e5868",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-020-bergamot-oil.html": {
+    "hash": "95eb0f4f799574e4243c87c6c24b825f875d12ca38f620c40c8cc6a57d8eaa01",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-021-eucalyptus-oil.html": {
+    "hash": "8d75730d16a9d3c63c863148c234a43c21c50fbc8cddd6138c94b2b0fbe421ba",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-022-chamomile-oil.html": {
+    "hash": "cf4b87f052dabd320cbb5eb97759c3ffb6b7e344ec669514f93ef09c050e0ecf",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-023-lavender-oil.html": {
+    "hash": "b73ede13376d45f599916ea62b5321f13e13899e70f09c48026e099f281229cc",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-024-cedarwood-oil.html": {
+    "hash": "a8f97211222f500ea02d23364d0265905a32fc0edcc9671975b64dd59ed7bb38",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-025-nutmeg-oil.html": {
+    "hash": "96000fbec02c1762fb80d916382bbf5eb6d12898db5713fd4d6ec9eca26eb701",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-026-patchouli-oil.html": {
+    "hash": "9a93fdf8e528a206db0f9a1f3cc7d3d0602782ea91e8073b73c108892300eb0b",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-027-cassia-paste.html": {
+    "hash": "68657a1f0ced61954d45e8e61ad36db2fec8b744efc81a5320d1398e38cfb13c",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-028-frankincense-oil.html": {
+    "hash": "255309f7774a2382e0079561f53e9a53a2befcc1a3446276828d75b317dfd952",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-029-camphor-oil.html": {
+    "hash": "9596140819a23a9bdcc03f4c998115d3944ddbadecaf67659c03a7857ebb9bbb",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-030-petitgrain-oil.html": {
+    "hash": "0a5929bcd2e14aaa9ceac6e6cc09fd2b6acf3e928dd3b5142a12f64ddd73d4c7",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-031-ylang-ylang-oil.html": {
+    "hash": "663cab05a417affca4a79f48342f0877be12a9d59a6088df76f05387eabc9818",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-032-rosewood-oil.html": {
+    "hash": "c64b20105d418a3a8bac13e1171d684910c5c06fa19d22119ba4113d69ee7d80",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-033-orange-oil.html": {
+    "hash": "c5191c9dd244152220f90eb41e3fd1fa39e52b0527ea3796c21f16eaf4b91926",
+    "lastmod": "2026-12-14"
+  },
+  "fragrance-eo-034-saffron-oil.html": {
+    "hash": "9678a0dd04732882b879c25cfc02b68f2a44dfcd880de424a3b3689fcb02f438",
+    "lastmod": "2026-12-14"
+  },
+  "guide-candle-fragrance-oils-vs-essential-oils.html": {
+    "hash": "879a76c11ab081f053f373b2f5e4686eca6ec9fee1efeb9a33dd9702fea2f16b",
+    "lastmod": "2026-12-14"
+  },
+  "wholesale-fragrance-oils.html": {
+    "hash": "c36fa210f781a2fde000044be7530de528d3f1e5dacc096753ebeb8b67cb7d71",
+    "lastmod": "2026-12-14"
+  },
+  "christmas-candle-fragrance-kit.html": {
+    "hash": "7b1eec921abcc6831ec2a43c34c43f6fc58542652c407fef3209687cd30b1e8a",
+    "lastmod": "2026-12-14"
+  },
+  "soap-detergent-cosmetic-fragrances.html": {
+    "hash": "ad301b85a37793b498b954bfe3c87571c94f11ebc2710282bc1c5f101ac9e816",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-al-arabia-oudh.html": {
+    "hash": "062b6d5de4916fe7e3b283aa4625a0978c3218bdf623559819bc63aca86f8aaa",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-aloe-vera.html": {
+    "hash": "2d21a307b9333b973fcfbefdbab11a72548c66338a09a3a7747acb90755bb3e9",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-amber-oudh.html": {
+    "hash": "71b86ad3915f20cbd908a4855b091db39cfee65d5876e44ee28bf46a9b9aab0c",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-aqua.html": {
+    "hash": "56675e0cb96fbc9a5b87c405d11426bc37ef0a1217bc0ad9600b26fc04b021e9",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-ariel.html": {
+    "hash": "ad6ee4eaea881d1d5d39338b2d62ce6979c600b07df7458ca4c7e1c4a6569fb9",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-bergamot.html": {
+    "hash": "f9408bb4c388175ad5c0de55fcea47cce94dc53932248dfe1fd5337fcfc113af",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-blueberry.html": {
+    "hash": "c278bc1bf7f1bd25a338cdb98ed67b0007f60b7c140e192501ab706ccff2d143",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-bouquet.html": {
+    "hash": "f7faf556311fdadba37eb3f333e4d3d165a112a164e756cbc261d03a5407110e",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-camay.html": {
+    "hash": "b319b66b25d2c5041f1f1792396159427381feb9d5cbcffdb6675449dd363336",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-cedar-and-balsam.html": {
+    "hash": "51de058dd032cb85ff0e5495adfafa5ecdff956a77e027538638fc45bc979580",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-chamomile.html": {
+    "hash": "a41f6746acd106de6e26f5a845632218a1fe599d5f90396845f59f6526cf5e2d",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-cherry.html": {
+    "hash": "83d0295923a40f87224c09bd11970edea244725c6ea14719a6a97d5e7b1dda6e",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-cinthol.html": {
+    "hash": "5fa94a4565ad6db8bae4710ee5d9d16ccf95bdade90401773b76df45a9310787",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-cologne.html": {
+    "hash": "300637437190823b0edd6bc79dc3495b9e35ec586522ec7bb90726b0d2629b5a",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-comfort.html": {
+    "hash": "6120e6b01202e95451b7e3a60294524629cd675b634894f8ea89f59ad4929826",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-cucumber.html": {
+    "hash": "8be6148bcfdd57ffac1bc1beea6ae1fefec02ce8b803e86a32556f9fb1fb4857",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-denim.html": {
+    "hash": "5c94d9b4e3eb4217d755f6fda0243832b866d9d8d5ea15d3df53f70487a6a17c",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-dettol.html": {
+    "hash": "a0aeb5cc220be07a62f42dd64925154eac931f2c4de8129e30f182beae1bb664",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-dove.html": {
+    "hash": "49a80e49993950f54159db02018ce97603e244e7cb62be94d5615b90a5c63559",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-fair-n-lovely.html": {
+    "hash": "c54b68819252b5a00161b13c216a0b4095be908d51704e065f9caa9041be85dc",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-fresh-linen.html": {
+    "hash": "541a53840f3a09bfd78ad2b6cd5caf0dbb2c8c84cf7123e69b19db37e1f3dbef",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-frutella.html": {
+    "hash": "aed105134ff3ac30a9bdcfd38a624160a71e42c9bafdbd87db035e75077f156e",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-grape.html": {
+    "hash": "fcd155d652f163bcc1b14c0c8c868da109df5bd2b0365dd402cdd3891c9f39ed",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-hamam.html": {
+    "hash": "aafc6629bdae4a34d06c990446e256adfb2ff8bf983aa28505697ff62418f06a",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-jasmine.html": {
+    "hash": "f0b18df0fdc01de2447e9315377f06cdb67315e50d596a90f4cb3d2e20f48865",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-kesar-chandan.html": {
+    "hash": "ed3a669c833ad5e4c1683bd29915c55f96da38086756d87c77ad3d2a4321ef3e",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-lavender.html": {
+    "hash": "0ea3650465556d822f2c5e65a3e20375d7cc0c03b1a4a799896976c108a68a59",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-lemon.html": {
+    "hash": "d2005264799ebacb83863bde214c9590eb29b3cfc825f7d7ec3e4201db4b67c9",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-lemon-bru.html": {
+    "hash": "56bcf63fab47b46e74237e5d11accbda605e0f2e791dde457c5efd1f2e8dbaf2",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-lemon-lg.html": {
+    "hash": "4301ae1b45cea36078d3aaa6bbe3dab1260db5060364ae073d6e879d49d5f2e3",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-lemongrass.html": {
+    "hash": "2126d89fbc7f264a70755ce0471ab5746fc0e40aefe70edda534c8370c0ee21e",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-lifebuoy.html": {
+    "hash": "1ba4d12818806ed5387fa1cd13cf4af98e32199c706890d8ff4350456a0c8690",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-lily.html": {
+    "hash": "c6c1898375af78a17f9a94cc8c958965e4454fdfa5e7f701ad7b959919bf1b48",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-lime.html": {
+    "hash": "102b317e7571c40aa11499696cb5f875c663617982b8a03e7136b8d082c13f3e",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-lime-squash.html": {
+    "hash": "b76bc18193905bfd22781ff073ca334435d9628df5b7d467d7ee02eb721f729a",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-liril.html": {
+    "hash": "9b46f77d55ac0fdd108e75c12eb9a07bbccd7da023a8fc0faba6616984c9f314",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-lux.html": {
+    "hash": "ed35960fa146268bf9bb65c9592d2828e9b9830c6b7278f0d353f9abfa9a5437",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-maxi.html": {
+    "hash": "fb9a2e80c4343c174ddfb76c62699f16a39381e5f6abb2f605c81f128dfb29de",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-mogra.html": {
+    "hash": "c274bf9edf38868451a5b71da8eb45da1141291c20b7d712cf576a654dfc5bf5",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-musk.html": {
+    "hash": "29cc818dfc450b1316c5988fca0e1ede3d095e4ea5fec4b8d1f00d18bc6c7ba0",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-neem.html": {
+    "hash": "94525aa2fa03d9b3a74c7c0160ef981f5ef58d06048d28370646e9bac10fa045",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-nivea.html": {
+    "hash": "a566f781e489e22b9f7bff4a34fe4de9909611111df69943c27e6cc58fa7572a",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-orange.html": {
+    "hash": "7b741a0d9042486bafc1ed0eaf62e5ac6052f466cf7417b79cb1a87193546918",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-orange-cinnamon.html": {
+    "hash": "a48539e834f2b8e1006751cac0f470fec33d71c8fef26a6ab4a2d45738de7a76",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-orchid.html": {
+    "hash": "3e6beb3bfd052d411fab56077458e06b168493c45c65e5a4185982a772c1bdd8",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-papaya.html": {
+    "hash": "86027f54c201d2e8174d4ec2974cb007d9b9f6f26292d9683461c6764159eb02",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-park-avenue.html": {
+    "hash": "63288e702ba24251b4b29ef445679ce14c37a8509315709aee783a4190a68f44",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-peach.html": {
+    "hash": "95947be5e9dee6a84986ffa5e30b844af460bb1450bb6bdf5622864c5d58183d",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-pineapple.html": {
+    "hash": "3365e5f0463137c76b356ab51162844d12f75f74e6a85cbbc7d66f9576c90402",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-ponds.html": {
+    "hash": "3ad94d29681c6df71de451eea7c9cf412d364e1adb8a07840be167e324b16483",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-raat-ki-rani.html": {
+    "hash": "ba6afb9af1d5e4cc2da4535bc3c6339fefe36c502fe180519fceca16f27868b7",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-rajnigandha.html": {
+    "hash": "5c5d49134a8a3e3fe5f25391f2b10521d3ecdd4a4ba963aa8a68dac96200976f",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-red-apple.html": {
+    "hash": "5ca8fd85f0c3ca4064c60bc6d84da482cc1ee7e33d943039cbe1ac34baebef49",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-rose.html": {
+    "hash": "2bb4bdc513428cea0ca6b7d98d8dd193cbe2b2b647685110a1a3eff6c4914a0d",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-sandal-mysore.html": {
+    "hash": "bb1a8a96e32031279b262c249e561d5b682ff42b0b6f3c0c19b48aab9f05fb4e",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-savlon.html": {
+    "hash": "c037d1a1992367217a1d6f32f16850ac5e2d0fd4ee52a570b604e3ebaec3fa69",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-strawberry.html": {
+    "hash": "a649bb16762e1e1ca96f398f7112b4dbe0696f20916c8534fb3f0098151df6cd",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-surf.html": {
+    "hash": "e07a318563340ef0deac38447673a98703b41353dcb46e2bbc8b1e8b9be236a6",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-tagetes.html": {
+    "hash": "5fa935e11f4514836f17747e49fb8704413cb6d6ef038300d3696b07e3e8958e",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-tuberose.html": {
+    "hash": "66e360eab4e6b57f7c1a4ffb5b00fb8928ce911d1e1ec8cd8c86262ccba5cfb3",
+    "lastmod": "2026-12-14"
+  },
+  "soap-fragrance-watermelon.html": {
+    "hash": "59246b592a404345d8b5face4e4cbcd3186a04e05a9d1ba9b4f849b84f9041da",
+    "lastmod": "2026-12-14"
+  },
+  "guide-christmas-candle-fragrance-oils.html": {
+    "hash": "d40265df9495db6c1079de4d02c04b93559e4c7557a972687bc24d6f410f99db",
+    "lastmod": "2026-12-14"
+  },
+  "guide-candle-fragrance-oil-pack-sizes.html": {
+    "hash": "b5e8627fd2c1e06548c2f3d0ddf90e5243228d0cffd9f83a9a8532a382a069cc",
+    "lastmod": "2026-12-14"
+  },
+  "guide-choosing-soap-detergent-fragrance-oils.html": {
+    "hash": "f1a09f6a6c6fd21a7162ebb65f204736c1794c772672b730b352bf98f77cb821",
+    "lastmod": "2026-12-14"
+  },
+  "guide-fragrance-oil-ifra-sds-coa.html": {
+    "hash": "68881cee7288ecdab267353c34b9f6e0bb13a5166e8980b0451230e1c6b2936a",
+    "lastmod": "2026-12-14"
+  },
+  "500g-candle-fragrance-oils.html": {
+    "hash": "8eccd5931ee4f834188e20de82f72467a763507648025edbe6ce21cdd3f0e9ea",
+    "lastmod": "2026-12-14"
+  }
+}

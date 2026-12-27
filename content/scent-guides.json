@@ -1,0 +1,2583 @@
+{
+  "AG-001": {
+    "productName": "Geranium DB",
+    "notes": [
+      "Geranium",
+      "Rose petal",
+      "Dry leaf"
+    ],
+    "description": "A rosy floral impression carries the faintly bitter edge of a geranium stem snapped by hand."
+  },
+  "AG-002": {
+    "productName": "Geranium Green",
+    "notes": [
+      "Crushed leaf",
+      "Green geranium",
+      "Fresh herbs"
+    ],
+    "description": "The leafy side of geranium comes to mind first, with a trace of rose behind the greenery."
+  },
+  "AG-003": {
+    "productName": "Musk KTL",
+    "notes": [
+      "Cotton",
+      "Soft powder",
+      "Musk"
+    ],
+    "description": "A rounded, powdery softness recalls the quiet scent left on a piece of freshly washed cloth."
+  },
+  "AG-004": {
+    "productName": "Morgrra",
+    "notes": [
+      "Jasmine bud",
+      "Mogra",
+      "Green vine"
+    ],
+    "description": "A cool green bud gives way to the sweetness of white flowers opening on a vine."
+  },
+  "AG-005": {
+    "productName": "Mogra JPC",
+    "notes": [
+      "Mogra petals",
+      "Sweet nectar",
+      "Soft musk"
+    ],
+    "description": "Think of a jasmine garland at the end of the evening, its white petals rich with sweetness."
+  },
+  "AG-006": {
+    "productName": "Rose 200",
+    "notes": [
+      "Rosebud",
+      "Rosewater",
+      "Soft green leaf"
+    ],
+    "description": "The first reference is a bowl of rose petals in water with a little green leaf still attached."
+  },
+  "AG-007": {
+    "productName": "Rose 600",
+    "notes": [
+      "Red petals",
+      "Damask rose",
+      "Petal powder"
+    ],
+    "description": "Imagine a densely folded red bloom, with a soft, slightly powdery sweetness deep in the centre."
+  },
+  "AG-008": {
+    "productName": "Sandal 202",
+    "notes": [
+      "Dry sandal",
+      "Sandalwood cream",
+      "Soft balsam"
+    ],
+    "description": "Fresh sandalwood shavings suggest a milky warmth beneath a fine layer of dry dust."
+  },
+  "AG-009": {
+    "productName": "Sandal Gold",
+    "notes": [
+      "Sandalwood",
+      "Amber",
+      "Warm resin"
+    ],
+    "description": "A golden resin impression gives the creaminess of sandalwood a warmer, more enveloping feel."
+  },
+  "AG-010": {
+    "productName": "Jasmine 300",
+    "notes": [
+      "Jasmine buds",
+      "Fresh petals",
+      "Green stems"
+    ],
+    "description": "A cluster of tightly closed buds suggests a cool freshness beneath the sweetness of jasmine."
+  },
+  "AG-011": {
+    "productName": "Jasmine 600",
+    "notes": [
+      "White jasmine",
+      "Nectar",
+      "Creamy petals"
+    ],
+    "description": "The scent idea is a white flower at full bloom with an almost honeyed richness."
+  },
+  "AG-012": {
+    "productName": "Cannabis (JB)",
+    "notes": [
+      "Green herbs",
+      "Crushed leaves",
+      "Earth"
+    ],
+    "description": "A pungent green impression brings to mind freshly bruised herbs and damp garden soil."
+  },
+  "AG-013": {
+    "productName": "Spa Opium (JB)",
+    "notes": [
+      "Aromatic spice",
+      "Dark flowers",
+      "Balsam"
+    ],
+    "description": "A spiced floral haze suggests low light and the soft warmth of resin near a window."
+  },
+  "AG-014": {
+    "productName": "Bharat Darshan",
+    "notes": [
+      "Marigold",
+      "Sandalwood",
+      "Incense resin"
+    ],
+    "description": "Picture a temple courtyard with fresh marigold garlands and sandalwood in the air."
+  },
+  "AG-015": {
+    "productName": "Opium",
+    "notes": [
+      "Clove",
+      "Warm amber",
+      "Dark woods"
+    ],
+    "description": "A dark spice impression gives way to resinous warmth with an almost smoky edge."
+  },
+  "AG-016": {
+    "productName": "Precious Chandan",
+    "notes": [
+      "Sandal paste",
+      "Creamy wood",
+      "Balsam"
+    ],
+    "description": "A drop of water on freshly rubbed sandalwood suggests a smooth, almost buttery softness."
+  },
+  "AG-017": {
+    "productName": "Silver Rose",
+    "notes": [
+      "Cool rose",
+      "Green petals",
+      "Pale musk"
+    ],
+    "description": "Morning dew gives this rose impression a lighter, almost silvery quality."
+  },
+  "AG-018": {
+    "productName": "Pineapple",
+    "notes": [
+      "Pineapple peel",
+      "Golden fruit",
+      "Fruit sugar"
+    ],
+    "description": "The tang of freshly sliced pineapple offers a lively edge to a sweet tropical centre."
+  },
+  "AG-019": {
+    "productName": "Denim",
+    "notes": [
+      "Bergamot",
+      "Lavender",
+      "Cedarwood"
+    ],
+    "description": "An aromatic citrus lift recalls a classic cologne with a dry, clean wood finish."
+  },
+  "AG-020": {
+    "productName": "Poshak",
+    "notes": [
+      "Rose",
+      "Silky musk",
+      "Sandalwood"
+    ],
+    "description": "A soft floral impression recalls rose petals folded inside a piece of fine fabric."
+  },
+  "AG-021": {
+    "productName": "Good Night",
+    "notes": [
+      "Lavender",
+      "Quiet florals",
+      "Powdery musk"
+    ],
+    "description": "Imagine the scent of an evening breeze passing through a room with freshly laundered linen."
+  },
+  "AG-022": {
+    "productName": "Frooti 3399",
+    "notes": [
+      "Mango",
+      "Fruit nectar",
+      "Citrus peel"
+    ],
+    "description": "A thick, ripe fruit sweetness has the bright edge of a squeeze of fresh citrus."
+  },
+  "AG-023": {
+    "productName": "Flora Bouquet",
+    "notes": [
+      "Rose",
+      "Jasmine",
+      "Garden leaves"
+    ],
+    "description": "A mixed garden bouquet brings together the coolness of rose and a richer white floral sweetness."
+  },
+  "AG-024": {
+    "productName": "Gajra",
+    "notes": [
+      "Jasmine buds",
+      "Fresh mogra",
+      "Green stems"
+    ],
+    "description": "Think of white jasmine threaded into a garland, with the bright green scent of the freshly cut ends."
+  },
+  "AG-025": {
+    "productName": "Ganpati",
+    "notes": [
+      "Marigold",
+      "Sandal paste",
+      "Sweet resin"
+    ],
+    "description": "Warm yellow flowers and fresh sandal paste suggest the scent of a newly decorated shrine."
+  },
+  "AG-026": {
+    "productName": "Champa 600",
+    "notes": [
+      "Champa",
+      "Yellow petals",
+      "Soft woods"
+    ],
+    "description": "A creamy yellow blossom recalls sun-warmed petals and a faintly fruity sweetness."
+  },
+  "AG-027": {
+    "productName": "Intimate No.1",
+    "notes": [
+      "Rosewater",
+      "Skin musk",
+      "Soft amber"
+    ],
+    "description": "A close floral scent has the softness of fabric carrying the last trace of perfume."
+  },
+  "AG-028": {
+    "productName": "Durga",
+    "notes": [
+      "Hibiscus",
+      "Warm spice",
+      "Sandalwood"
+    ],
+    "description": "Imagine a fresh floral offering set beside a small wooden box of fragrant spices."
+  },
+  "AG-029": {
+    "productName": "Elegant",
+    "notes": [
+      "Bergamot",
+      "Rose",
+      "Pale woods"
+    ],
+    "description": "A thin ribbon of bright citrus gives a delicate floral impression a clean, polished edge."
+  },
+  "AG-030": {
+    "productName": "Fancy Bouquet",
+    "notes": [
+      "Fresh petals",
+      "Lily",
+      "Soft powder"
+    ],
+    "description": "A full vase of mixed blooms suggests a soft powdery impression under the brighter petals."
+  },
+  "AG-031": {
+    "productName": "Fantasia B",
+    "notes": [
+      "Citrus peel",
+      "Orchid",
+      "Sweet amber"
+    ],
+    "description": "A bright curl of citrus lifts a richly sweet, almost tropical floral idea."
+  },
+  "AG-032": {
+    "productName": "Fancy Flower",
+    "notes": [
+      "Flower buds",
+      "Rose petals",
+      "Jasmine"
+    ],
+    "description": "Dewy buds and newly opened flowers suggest a fresh, lightly sweet garden scent."
+  },
+  "AG-033": {
+    "productName": "Firangi",
+    "notes": [
+      "Citrus",
+      "Aromatic herbs",
+      "Cedar"
+    ],
+    "description": "The first impression recalls a brisk cologne, with cool leaves above freshly cut wood."
+  },
+  "AG-034": {
+    "productName": "K.B. Bouquet",
+    "notes": [
+      "Jasmine",
+      "Rose",
+      "Balsamic woods"
+    ],
+    "description": "A bridal bouquet comes to mind, with full white flowers beside roses and warm wood."
+  },
+  "AG-035": {
+    "productName": "Kamna",
+    "notes": [
+      "Sweet petals",
+      "Golden amber",
+      "Musk"
+    ],
+    "description": "A soft floral warmth suggests petals resting on a sunlit windowsill."
+  },
+  "AG-036": {
+    "productName": "Mangla Champa",
+    "notes": [
+      "Champa buds",
+      "Nectar",
+      "Sandalwood"
+    ],
+    "description": "A honeyed yellow blossom gives a creamy wood impression a rich floral centre."
+  },
+  "AG-037": {
+    "productName": "Phulera",
+    "notes": [
+      "Marigold",
+      "Rose",
+      "Leafy greens"
+    ],
+    "description": "Picture handfuls of mixed petals scattered over a courtyard, with crushed stems underfoot."
+  },
+  "AG-038": {
+    "productName": "Poison 2244",
+    "notes": [
+      "Plum",
+      "Dark flowers",
+      "Warm spice"
+    ],
+    "description": "Ripe purple fruit suggests a deep sweetness beneath a dense and slightly spicy floral impression."
+  },
+  "AG-039": {
+    "productName": "Poshak",
+    "notes": [
+      "Flower garland",
+      "Soft spice",
+      "Amber"
+    ],
+    "description": "Imagine a folded festive shawl carrying a little spice and the perfume of a garland."
+  },
+  "AG-040": {
+    "productName": "Rajnigandha",
+    "notes": [
+      "Green buds",
+      "Tuberose",
+      "Creamy nectar"
+    ],
+    "description": "A fresh garland of tuberose suggests a lush, milky sweetness surrounded by tightly closed buds."
+  },
+  "AG-041": {
+    "productName": "White Rose",
+    "notes": [
+      "Rosewater",
+      "Pale petals",
+      "Clean musk"
+    ],
+    "description": "A pale rose floating in clear water captures the cool delicacy of this floral idea."
+  },
+  "AG-042": {
+    "productName": "Wood",
+    "notes": [
+      "Cedar shavings",
+      "Dry timber",
+      "Sandalwood"
+    ],
+    "description": "Imagine walking into a wood workshop with fine shavings scattered over polished boards."
+  },
+  "AG-043": {
+    "productName": "Bharat Vasi",
+    "notes": [
+      "Rose",
+      "Chandan",
+      "Balsamic resin"
+    ],
+    "description": "Petals and smooth sandalwood recall a quiet moment after the flowers have been arranged."
+  },
+  "AG-044": {
+    "productName": "Bharat Ratan",
+    "notes": [
+      "Saffron",
+      "Golden flowers",
+      "Amber resin"
+    ],
+    "description": "A jewel-like warmth comes to mind, with a fine line of dry spice around rich yellow flowers."
+  },
+  "C-001": {
+    "productName": "Pink Fairy Gumdrop",
+    "notes": [
+      "Pink grapefruit",
+      "Berry jelly",
+      "Icing sugar"
+    ],
+    "description": "The tart sparkle of a fruit sweet gives way to the powdery sugar left at the bottom of the bag."
+  },
+  "C-002": {
+    "productName": "AAA Fawak",
+    "notes": [
+      "Apricot",
+      "Golden dates",
+      "Amber"
+    ],
+    "description": "Imagine a plate of ripe orchard fruit beside a bowl of soft, honeyed dates in a sunlit courtyard."
+  },
+  "C-004": {
+    "productName": "Rose Oil",
+    "notes": [
+      "Rosebud",
+      "Damask rose",
+      "Stem"
+    ],
+    "description": "The scent of a rose changes as you move from the green outer petals to the densely folded centre."
+  },
+  "C-005": {
+    "productName": "Rose Saffron",
+    "notes": [
+      "Rosewater",
+      "Saffron",
+      "Sandalwood"
+    ],
+    "description": "A fine thread of dry spice offsets the cool, almost translucent sweetness of rosewater."
+  },
+  "C-006": {
+    "productName": "Rose Amber Oudh",
+    "notes": [
+      "Red rose",
+      "Amber",
+      "Oud"
+    ],
+    "description": "Velvety petals sit against dark, resinous wood, like a single rose pressed between polished cedar covers."
+  },
+  "C-007": {
+    "productName": "Baccarat AG",
+    "notes": [
+      "Jasmine",
+      "Saffron",
+      "Amberwood"
+    ],
+    "description": "There is an almost glassy quality to the sweetness here, with a warm mineral edge beneath the flowers."
+  },
+  "C-008": {
+    "productName": "Orange Cinnamon",
+    "notes": [
+      "Orange zest",
+      "Cinnamon",
+      "Clove"
+    ],
+    "description": "Picture peeling an orange over a pan of simmering spice and catching the first spray of fragrant oil."
+  },
+  "C-009": {
+    "productName": "Dark Amber & Charred Birch",
+    "notes": [
+      "Birch bark",
+      "Woodsmoke",
+      "Dark amber"
+    ],
+    "description": "Charred wood lends the impression of a fire just banked, with a glow of resin beneath the ash."
+  },
+  "C-010": {
+    "productName": "EXP SL Spicy Mountain",
+    "notes": [
+      "Juniper",
+      "Black pepper",
+      "Fir balsam"
+    ],
+    "description": "A cool mountain trail comes to mind, with crushed evergreen needles and a sudden prickle of spice."
+  },
+  "C-011": {
+    "productName": "Talisman Oudh",
+    "notes": [
+      "Cardamom",
+      "Oud",
+      "Balsamic resin"
+    ],
+    "description": "A green flash of spice opens a path into a much denser, almost lacquered wood scent."
+  },
+  "C-012": {
+    "productName": "Geranium & Lavender",
+    "notes": [
+      "Geranium leaf",
+      "Lavender",
+      "Soft herbs"
+    ],
+    "description": "Rub a geranium leaf between your fingers and imagine its rosy edge mingling with freshly cut lavender."
+  },
+  "C-013": {
+    "productName": "Cedar & Balsam Candle",
+    "notes": [
+      "Fir needles",
+      "Cedar shavings",
+      "Balsam"
+    ],
+    "description": "Think of the difference between cutting a fresh evergreen branch and opening a dry cedar chest."
+  },
+  "C-014": {
+    "productName": "Apple Cinnamon Candle",
+    "notes": [
+      "Apple peel",
+      "Baked apple",
+      "Cinnamon"
+    ],
+    "description": "Tart skin and soft cooked fruit meet at the edges of a cinnamon-dusted apple tart."
+  },
+  "C-016": {
+    "productName": "Ylang & Vanilla",
+    "notes": [
+      "Yellow petals",
+      "Ylang ylang",
+      "Vanilla cream"
+    ],
+    "description": "Ripe yellow flowers lend a fruity richness to vanilla, a little like custard beneath fresh tropical fruit."
+  },
+  "C-017": {
+    "productName": "White Patchouli",
+    "notes": [
+      "Bergamot",
+      "Patchouli leaf",
+      "White musk"
+    ],
+    "description": "A clean, airy veil softens the darker earthiness you might associate with a freshly turned garden bed."
+  },
+  "C-018": {
+    "productName": "Earl Grey & Bergamot",
+    "notes": [
+      "Bergamot zest",
+      "Black tea",
+      "Dry leaves"
+    ],
+    "description": "The perfume rising from a hot cup gives way to the faintly tannic smell of the leaves in the strainer."
+  },
+  "C-019": {
+    "productName": "Matcha Tea",
+    "notes": [
+      "Green leaf",
+      "Matcha powder",
+      "Soft cream"
+    ],
+    "description": "Think of the grassy steam above a freshly whisked bowl of tea and the rounded foam on its surface."
+  },
+  "C-020": {
+    "productName": "Peach Bellini",
+    "notes": [
+      "Sparkling citrus",
+      "White peach",
+      "Fruit nectar"
+    ],
+    "description": "Bubbles seem to lift the soft sweetness of peach, keeping the impression bright and light on its feet."
+  },
+  "C-021": {
+    "productName": "Ylang Ylang Blossom",
+    "notes": [
+      "Pear",
+      "Ylang petals",
+      "Creamy woods"
+    ],
+    "description": "A yellow blossom at full bloom suggests ripe pear, with the lushness of petals warming in the sun."
+  },
+  "C-022": {
+    "productName": "Geranium Bergamot",
+    "notes": [
+      "Bergamot peel",
+      "Geranium",
+      "Green stems"
+    ],
+    "description": "The bitter pith of citrus mirrors the sharp green edge of a geranium stem, leaving space for the flower."
+  },
+  "C-023": {
+    "productName": "Gracious Oud",
+    "notes": [
+      "Rosewood",
+      "Oud",
+      "Amber resin"
+    ],
+    "description": "Smooth, polished wood is the central idea, with a fine line of sweetness following the grain."
+  },
+  "C-024": {
+    "productName": "Green Bamboo",
+    "notes": [
+      "Bamboo leaf",
+      "Rainwater",
+      "Pale woods"
+    ],
+    "description": "Imagine a shaded garden just after rain, with droplets slipping down cool, newly cut bamboo."
+  },
+  "C-025": {
+    "productName": "Mango Guava",
+    "notes": [
+      "Guava skin",
+      "Mango pulp",
+      "Fruit sugar"
+    ],
+    "description": "The slightly grainy tang of guava gives the thick golden sweetness of mango a lively edge."
+  },
+  "C-026": {
+    "productName": "Litchi",
+    "notes": [
+      "Lychee juice",
+      "Rose petals",
+      "White musk"
+    ],
+    "description": "A freshly peeled lychee has a delicate, almost floral perfume beneath its juicy brightness."
+  },
+  "C-027": {
+    "productName": "Lemongrass Oil",
+    "notes": [
+      "Lemon zest",
+      "Lemongrass",
+      "Cut grass"
+    ],
+    "description": "The citrus impression here has a green stalk running through it, like a blade of grass snapped in two."
+  },
+  "C-028": {
+    "productName": "Ylang Ylang Oil",
+    "notes": [
+      "Banana blossom",
+      "Ylang ylang",
+      "Balsamic sweetness"
+    ],
+    "description": "A rich flower with a ripe fruit quality brings to mind tropical petals in warm evening air."
+  },
+  "C-029": {
+    "productName": "Golden Breeze",
+    "notes": [
+      "Mandarin",
+      "Sunlit florals",
+      "Golden amber"
+    ],
+    "description": "Imagine the last light of the day falling on a warm windowsill beside an open vase of flowers."
+  },
+  "C-030": {
+    "productName": "Lavender Oil",
+    "notes": [
+      "Lavender buds",
+      "Herbal stems",
+      "Powdery musk"
+    ],
+    "description": "A bundle of dried lavender holds both the cool perfume of the buds and the drier scent of the stalks."
+  },
+  "C-031": {
+    "productName": "Fresh Linen Candle",
+    "notes": [
+      "Fresh air",
+      "Cotton",
+      "White musk"
+    ],
+    "description": "Think of the first unfolding of sun-dried sheets, with a light soapy trace caught between the folds."
+  },
+  "C-033": {
+    "productName": "Peach Nectar",
+    "notes": [
+      "Peach juice",
+      "Golden peach",
+      "Honey"
+    ],
+    "description": "A spoonful of thick peach nectar suggests the sweetness closest to the stone of a very ripe fruit."
+  },
+  "C-034": {
+    "productName": "Chamomile",
+    "notes": [
+      "Apple skin",
+      "Chamomile flowers",
+      "Dry hay"
+    ],
+    "description": "Small white blossoms suggest warm hay and the green apple scent that rises from a pot of herbal tea."
+  },
+  "C-035": {
+    "productName": "Pineapple",
+    "notes": [
+      "Pineapple rind",
+      "Golden pineapple",
+      "Juice"
+    ],
+    "description": "A sharp tropical tang gives way to the syrupy sweetness of the golden centre of a pineapple ring."
+  },
+  "C-036": {
+    "productName": "Aqua",
+    "notes": [
+      "Sea spray",
+      "Water lily",
+      "Driftwood"
+    ],
+    "description": "A cool, clear impression recalls light moving across water and the faint salt left on sun-dried wood."
+  },
+  "C-037": {
+    "productName": "Breeze",
+    "notes": [
+      "Citrus air",
+      "Sheer petals",
+      "Clean musk"
+    ],
+    "description": "Picture curtains billowing through an open window, carrying just a trace of flowers from outside."
+  },
+  "C-038": {
+    "productName": "Woodrize",
+    "notes": [
+      "Cedar",
+      "Dry timber",
+      "Amberwood"
+    ],
+    "description": "Pencil shavings and sun-warmed timber suggest two sides of the same wood, one crisp and one mellow."
+  },
+  "C-040": {
+    "productName": "Apple",
+    "notes": [
+      "Red apple skin",
+      "Apple flesh",
+      "Soft juice"
+    ],
+    "description": "The first bite of a red apple gives a little sharpness before the sweeter juice comes through."
+  },
+  "C-041": {
+    "productName": "Musk",
+    "notes": [
+      "Cotton",
+      "Powder",
+      "Skin musk"
+    ],
+    "description": "A soft, close impression recalls the inside of a clean cotton collar after a few hours of wear."
+  },
+  "C-043": {
+    "productName": "Kiwi",
+    "notes": [
+      "Lime peel",
+      "Kiwi flesh",
+      "Green fruit"
+    ],
+    "description": "A sharp green sparkle gives way to the almost floral sweetness around the white centre of a kiwi."
+  },
+  "C-044": {
+    "productName": "Peach",
+    "notes": [
+      "Peach skin",
+      "Peach flesh",
+      "Soft musk"
+    ],
+    "description": "The downy skin of a peach suggests a soft powdery quality before the juicier fruit opens up."
+  },
+  "C-045": {
+    "productName": "Honey",
+    "notes": [
+      "Wildflowers",
+      "Honeycomb",
+      "Beeswax"
+    ],
+    "description": "Warm honey has a trace of the meadow behind it, with a mellow waxy edge around the sweetness."
+  },
+  "C-046": {
+    "productName": "Strawberry",
+    "notes": [
+      "Berry leaf",
+      "Strawberry",
+      "Sugar"
+    ],
+    "description": "Freshly cut strawberries suggest a little green leaf at first, then the sweetness of juice on a plate."
+  },
+  "C-047": {
+    "productName": "Green Apple",
+    "notes": [
+      "Green peel",
+      "Tart apple",
+      "Green leaves"
+    ],
+    "description": "Think of the bright, mouthwatering snap of a green apple and the clean, slightly sour scent of its skin."
+  },
+  "DH-001": {
+    "productName": "Amber Compound",
+    "notes": [
+      "Sweet resin",
+      "Golden amber",
+      "Vanilla warmth"
+    ],
+    "description": "Warm resin suggests a drop of honey held up to the light, with a soft, almost creamy edge."
+  },
+  "DH-002": {
+    "productName": "Anupam Dhoop",
+    "notes": [
+      "Mixed flowers",
+      "Soft woods",
+      "Balsam"
+    ],
+    "description": "The idea is a gentle floral trail threaded through the warmth of a wooden incense chest."
+  },
+  "DH-003": {
+    "productName": "Black Diamond",
+    "notes": [
+      "Black pepper",
+      "Dark wood",
+      "Smoky amber"
+    ],
+    "description": "A bright prickle of pepper sits above a deep polished wood impression with a smoky edge."
+  },
+  "DH-004": {
+    "productName": "Chamel",
+    "notes": [
+      "Jasmine buds",
+      "White petals",
+      "Green stems"
+    ],
+    "description": "Imagine a handful of freshly picked jasmine with cool green stems and an intensely sweet centre."
+  },
+  "DH-005": {
+    "productName": "Dev Dhoop",
+    "notes": [
+      "Sandalwood",
+      "Temple flowers",
+      "Resin"
+    ],
+    "description": "Fresh petals beside a carved sandalwood box suggest the mingling of warm wood and soft blossom."
+  },
+  "DH-006": {
+    "productName": "Gulab Dhoop",
+    "notes": [
+      "Rosewater",
+      "Red rose",
+      "Petal powder"
+    ],
+    "description": "A little cool rosewater draws out the softer, powdery scent inside a full red bloom."
+  },
+  "DH-007": {
+    "productName": "Guggal P",
+    "notes": [
+      "Guggul resin",
+      "Warm earth",
+      "Balsam"
+    ],
+    "description": "A dark resinous scent suggests the earthy warmth of a piece of gum softened in the hand."
+  },
+  "DH-008": {
+    "productName": "Kashmiri Guggal",
+    "notes": [
+      "Pine resin",
+      "Guggul",
+      "Soft smoke"
+    ],
+    "description": "A cool forest edge surrounds the darker, rounder impression of fragrant gum and woodsmoke."
+  },
+  "DH-009": {
+    "productName": "Kashmiri Loban",
+    "notes": [
+      "Bright resin",
+      "Loban",
+      "Balsamic wood"
+    ],
+    "description": "A clean, almost citrus glint over fragrant resin suggests the first wisp from a piece of loban."
+  },
+  "DH-010": {
+    "productName": "Havan Dhoop",
+    "notes": [
+      "Herbal spice",
+      "Dry woods",
+      "Temple smoke"
+    ],
+    "description": "Picture a bowl of dry herbs and fragrant wood with a fine thread of smoke rising above it."
+  },
+  "DH-011": {
+    "productName": "Sandal DLX",
+    "notes": [
+      "Sandalwood paste",
+      "Creamy woods",
+      "Amber"
+    ],
+    "description": "Freshly ground sandal paste suggests a gentle, rounded wood scent with a lingering golden warmth."
+  },
+  "EO-001": {
+    "productName": "Lemongrass Oil",
+    "notes": [
+      "Lemon peel",
+      "Green stalk",
+      "Cut grass"
+    ],
+    "description": "A crushed stalk gives a lemon-bright impression with the sharp, green smell of freshly cut grass underneath."
+  },
+  "EO-002": {
+    "productName": "Citronella Oil",
+    "notes": [
+      "Lemony grass",
+      "Herbal leaf",
+      "Wood"
+    ],
+    "description": "A forceful grassy note has a citrus edge and a slightly woody dryness that sets it apart from lemon peel."
+  },
+  "EO-003": {
+    "productName": "Palmarosa Oil",
+    "notes": [
+      "Rose petals",
+      "Green grass",
+      "Soft citrus"
+    ],
+    "description": "A rosy sweetness comes through a grassy scent, like a flower tucked into a handful of fresh leaves."
+  },
+  "EO-004": {
+    "productName": "Rosemary Oil",
+    "notes": [
+      "Pine needle",
+      "Camphor",
+      "Herbal stem"
+    ],
+    "description": "A sprig rubbed between the fingers suggests cooling herbs and the resinous prickle of a pine needle."
+  },
+  "EO-005": {
+    "productName": "Lemon Oil",
+    "notes": [
+      "Fresh zest",
+      "Lemon peel",
+      "White pith"
+    ],
+    "description": "Picture the fine spray released by twisting a yellow lemon peel, with a hint of bitter pith beneath it."
+  },
+  "EO-006": {
+    "productName": "Lime Oil",
+    "notes": [
+      "Green zest",
+      "Lime peel",
+      "Sharp citrus"
+    ],
+    "description": "The bright scent of green rind catches the nose first, followed by the tart impression of fresh lime."
+  },
+  "EO-007": {
+    "productName": "Turmeric Oil",
+    "notes": [
+      "Fresh root",
+      "Earth",
+      "Dry spice"
+    ],
+    "description": "A broken piece of turmeric root suggests a damp earthy scent with a drier, peppery edge."
+  },
+  "EO-008": {
+    "productName": "Rose Oil",
+    "notes": [
+      "Rose petals",
+      "Honey",
+      "Green stem"
+    ],
+    "description": "A full rose impression holds both the honeyed depth of the centre and the cool greenness of the stem."
+  },
+  "EO-009": {
+    "productName": "Neem Oil",
+    "notes": [
+      "Bitter leaf",
+      "Earth",
+      "Pungent seed"
+    ],
+    "description": "A strongly savoury, slightly sulphurous impression recalls crushed seeds against a background of bitter greens."
+  },
+  "EO-010": {
+    "productName": "Clove Oil",
+    "notes": [
+      "Clove spice",
+      "Dry wood",
+      "Warm sweetness"
+    ],
+    "description": "The familiar sharp scent of a whole clove has a darker woody side and a hint of sweetness."
+  },
+  "EO-011": {
+    "productName": "Clove Bud Oil",
+    "notes": [
+      "Clove bud",
+      "Sweet spice",
+      "Balsam"
+    ],
+    "description": "Crush a dried clove bud in your imagination and follow the warm sweetness beneath the initial bite."
+  },
+  "EO-012": {
+    "productName": "Cinnamon Oil",
+    "notes": [
+      "Cinnamon",
+      "Dry spice",
+      "Wood"
+    ],
+    "description": "Imagine a cinnamon stick snapped across the middle, exposing a warm woody scent inside the curled spice."
+  },
+  "EO-013": {
+    "productName": "Cinnamon Bark Oil",
+    "notes": [
+      "Bark",
+      "Sweet cinnamon",
+      "Warm spice"
+    ],
+    "description": "The layered bark suggests concentrated spice, with a distinctly sweet edge to the woody warmth."
+  },
+  "EO-014": {
+    "productName": "Jojoba Oil",
+    "notes": [
+      "Faint wax",
+      "Mild seed",
+      "Subtle nuttiness"
+    ],
+    "description": "The reference here is a very quiet waxy scent, easiest to notice beside an unscented comparison."
+  },
+  "EO-015": {
+    "productName": "Almond Oil",
+    "notes": [
+      "Light nut",
+      "Soft seed",
+      "Mild oil"
+    ],
+    "description": "A gentle seed-like character may be barely perceptible, particularly in a well-refined grade."
+  },
+  "EO-016": {
+    "productName": "Wheat Germ Oil",
+    "notes": [
+      "Cereal grain",
+      "Wheat bran",
+      "Nutty oil"
+    ],
+    "description": "The aroma of freshly milled grain suggests a fuller, slightly nutty scent than a neutral carrier."
+  },
+  "EO-017": {
+    "productName": "Rosewater",
+    "notes": [
+      "Rose petals",
+      "Fresh water",
+      "Green bud"
+    ],
+    "description": "Imagine petals steeped in cool water, leaving a light floral trace and the fresh scent of a rosebud."
+  },
+  "EO-018": {
+    "productName": "Juniper Berry Oil",
+    "notes": [
+      "Pine",
+      "Crushed berry",
+      "Dry wood"
+    ],
+    "description": "A freshly crushed berry suggests evergreen needles with a peppery, faintly fruity edge."
+  },
+  "EO-019": {
+    "productName": "Betel Leaf Oil",
+    "notes": [
+      "Green leaf",
+      "Pepper",
+      "Clove"
+    ],
+    "description": "A folded betel leaf has a lively aromatic bite with a trace of the warmth found in clove."
+  },
+  "EO-020": {
+    "productName": "Bergamot Oil",
+    "notes": [
+      "Citrus rind",
+      "Bitter orange",
+      "Soft flowers"
+    ],
+    "description": "Bitter peel carries a subtle floral quality that recalls the fragrant steam of Earl Grey tea."
+  },
+  "EO-021": {
+    "productName": "Eucalyptus Oil",
+    "notes": [
+      "Cool air",
+      "Camphor",
+      "Green leaf"
+    ],
+    "description": "A clear, penetrating scent recalls the cool vapour released by bruised eucalyptus leaves."
+  },
+  "EO-022": {
+    "productName": "Chamomile Oil",
+    "notes": [
+      "Apple peel",
+      "Dry flowers",
+      "Hay"
+    ],
+    "description": "Imagine a cup of herbal tea with a faint apple scent and the warm, dry impression of a meadow."
+  },
+  "EO-023": {
+    "productName": "Lavender Oil",
+    "notes": [
+      "Lavender flowers",
+      "Fresh herbs",
+      "Dry stems"
+    ],
+    "description": "A handful of purple buds suggests soft flowers over a cooler, more aromatic herbal stem."
+  },
+  "EO-024": {
+    "productName": "Cedarwood Oil",
+    "notes": [
+      "Cedar shavings",
+      "Dry timber",
+      "Resin"
+    ],
+    "description": "The scent of a sharpened pencil recalls the clean, dry grain of a newly cut piece of cedar."
+  },
+  "EO-025": {
+    "productName": "Nutmeg Oil",
+    "notes": [
+      "Nutmeg",
+      "Warm wood",
+      "Sweet spice"
+    ],
+    "description": "A pinch of freshly grated nutmeg carries a dry woody warmth beneath its round sweetness."
+  },
+  "EO-026": {
+    "productName": "Patchouli Oil",
+    "notes": [
+      "Damp earth",
+      "Dry leaves",
+      "Dark wood"
+    ],
+    "description": "Picture fallen leaves on damp earth, with a richer woody scent underneath the first green impression."
+  },
+  "EO-027": {
+    "productName": "Cassia Paste",
+    "notes": [
+      "Cassia bark",
+      "Cinnamon spice",
+      "Sweet wood"
+    ],
+    "description": "A dense cinnamon-like warmth suggests bark ground down to reveal its sweeter woody centre."
+  },
+  "EO-028": {
+    "productName": "Frankincense Oil",
+    "notes": [
+      "Lemon rind",
+      "Pine resin",
+      "Balsam"
+    ],
+    "description": "A surprisingly bright citrus impression lifts a rounded resin scent with a dry evergreen edge."
+  },
+  "EO-029": {
+    "productName": "Camphor Oil",
+    "notes": [
+      "Camphor",
+      "Cool herbs",
+      "Penetrating woods"
+    ],
+    "description": "A sharp, airy aroma carries a distinctly cooling impression with a trace of dry wood behind it."
+  },
+  "EO-030": {
+    "productName": "Petitgrain Oil",
+    "notes": [
+      "Orange leaf",
+      "Green twig",
+      "Bitter citrus"
+    ],
+    "description": "The scent of a snapped citrus twig combines green sap with a trace of the fruit and blossom."
+  },
+  "EO-031": {
+    "productName": "Ylang Ylang Oil",
+    "notes": [
+      "Yellow petals",
+      "Ripe fruit",
+      "Creamy flowers"
+    ],
+    "description": "A rich tropical bloom suggests soft ripe fruit and a creamy sweetness that fills the space around it."
+  },
+  "EO-032": {
+    "productName": "Rosewood Oil",
+    "notes": [
+      "Fresh wood",
+      "Rose petals",
+      "Light spice"
+    ],
+    "description": "Imagine newly shaved pale wood with a delicate rosy perfume and a little aromatic warmth."
+  },
+  "EO-033": {
+    "productName": "Orange Oil",
+    "notes": [
+      "Sweet peel",
+      "Juicy orange",
+      "Soft pith"
+    ],
+    "description": "A bright burst of orange zest recalls the sweetness that lingers on your fingers after peeling the fruit."
+  },
+  "EO-034": {
+    "productName": "Saffron Oil",
+    "notes": [
+      "Dry saffron",
+      "Hay",
+      "Soft leather"
+    ],
+    "description": "Dry red threads suggest a faintly metallic warmth, like sun-dried hay beside a soft leather pouch."
+  },
+  "FO-001": {
+    "productName": "Brut",
+    "notes": [
+      "Lavender",
+      "Anise",
+      "Oakmoss"
+    ],
+    "description": "A barbershop towel carries a trace of sweet anise and cooling herbs above a distinctly mossy finish."
+  },
+  "FO-002": {
+    "productName": "Maxi 500",
+    "notes": [
+      "Bergamot",
+      "Pepper",
+      "Dry cedar"
+    ],
+    "description": "A flicker of spice gives the bright citrus a crisp, almost freshly ironed quality."
+  },
+  "FO-003": {
+    "productName": "Pine Apple",
+    "notes": [
+      "Pineapple rind",
+      "Golden fruit",
+      "Soft musk"
+    ],
+    "description": "A juicy tropical opening has a sharp green rim, like the first slice taken from a ripe pineapple."
+  },
+  "FO-004": {
+    "productName": "Eternity 2000",
+    "notes": [
+      "Green citrus",
+      "Lavender",
+      "Sandalwood"
+    ],
+    "description": "A clear, cool herbal impression softens as the smooth warmth of pale wood comes through."
+  },
+  "FO-005": {
+    "productName": "Drakkar Blue",
+    "notes": [
+      "Mint",
+      "Lavender",
+      "Moss"
+    ],
+    "description": "Picture a cool breeze through a stand of trees, with crushed aromatic leaves underfoot."
+  },
+  "FO-006": {
+    "productName": "Hawaii",
+    "notes": [
+      "Tropical citrus",
+      "Island flowers",
+      "Coconut"
+    ],
+    "description": "Sunny fruit and a creamy floral sweetness recall the scent of a warm coastal garden."
+  },
+  "FO-007": {
+    "productName": "Asma",
+    "notes": [
+      "Rose petals",
+      "Jasmine",
+      "Soft musk"
+    ],
+    "description": "A close bouquet of rose and jasmine leaves a soft, lightly powdered impression."
+  },
+  "FO-008": {
+    "productName": "Cristallo",
+    "notes": [
+      "Pear",
+      "Peony",
+      "Sheer musk"
+    ],
+    "description": "Cool pear and translucent pink petals suggest a bright scent with the clarity of cut glass."
+  },
+  "FO-009": {
+    "productName": "Chariot",
+    "notes": [
+      "Bergamot",
+      "Warm spice",
+      "Cedarwood"
+    ],
+    "description": "A brisk citrus start gives way to the warmth of a spice box lined with fragrant cedar."
+  },
+  "FO-010": {
+    "productName": "Cool Water Men",
+    "notes": [
+      "Sea spray",
+      "Mint",
+      "Driftwood"
+    ],
+    "description": "A splash of cool water and crushed mint is followed by the drier scent of wood left on a beach."
+  },
+  "FO-011": {
+    "productName": "CK One",
+    "notes": [
+      "Lemon",
+      "Green tea",
+      "White musk"
+    ],
+    "description": "A thin slice of lemon in chilled tea captures the bright, easy freshness of this scent idea."
+  },
+  "FO-012": {
+    "productName": "Jaguar Classic Black",
+    "notes": [
+      "Green apple",
+      "Aromatic herbs",
+      "Sandalwood"
+    ],
+    "description": "A crisp bite of fruit sits over smooth, polished woods and a shadow of green herbs."
+  },
+  "FO-013": {
+    "productName": "Vanilla Sex",
+    "notes": [
+      "Bitter almond",
+      "Vanilla pod",
+      "Tonka"
+    ],
+    "description": "A marzipan-like edge gives the creamy sweetness of vanilla a darker, toasted quality."
+  },
+  "FO-014": {
+    "productName": "Dunhill Desire Red",
+    "notes": [
+      "Red apple",
+      "Rose",
+      "Amber"
+    ],
+    "description": "Fresh red fruit and deep rose soften into an amber warmth like light through coloured glass."
+  },
+  "FO-015": {
+    "productName": "Carmina",
+    "notes": [
+      "Black cherry",
+      "Rose",
+      "Cashmere woods"
+    ],
+    "description": "Dark fruit gives a velvety rose impression the depth of petals pressed against warm wood."
+  },
+  "FO-016": {
+    "productName": "Gucci Guilty Men",
+    "notes": [
+      "Lemon peel",
+      "Lavender",
+      "Cedar"
+    ],
+    "description": "A twist of bright peel sharpens the clean herbal scent before dry wood comes into focus."
+  },
+  "FO-017": {
+    "productName": "Blueberry Weekend Man",
+    "notes": [
+      "Blueberry",
+      "Green citrus",
+      "Light woods"
+    ],
+    "description": "A trace of tart berry sits above crisp citrus, like fruit picked early on a cool morning."
+  },
+  "FO-018": {
+    "productName": "Goddess",
+    "notes": [
+      "Lavender",
+      "Vanilla bean",
+      "Cacao"
+    ],
+    "description": "Aromatic lavender cuts through a rounded vanilla sweetness with a suggestion of dark cocoa."
+  },
+  "FO-019": {
+    "productName": "Afnan 9PM",
+    "notes": [
+      "Apple",
+      "Cinnamon",
+      "Vanilla amber"
+    ],
+    "description": "Imagine apple warmed with spice, softened by a creamy sweetness that recalls a late dessert."
+  },
+  "FO-020": {
+    "productName": "212 VIP Men",
+    "notes": [
+      "Lime",
+      "Aromatic mint",
+      "Amber woods"
+    ],
+    "description": "A sharp lime and mint impression has the effervescence of a drink poured over ice."
+  },
+  "FO-021": {
+    "productName": "Light Blue Summer Vibes",
+    "notes": [
+      "Lemon rind",
+      "Peach",
+      "Cedar"
+    ],
+    "description": "Peach flesh softens a generous twist of lemon and adds the warmth of a sunny terrace."
+  },
+  "FO-022": {
+    "productName": "Tonka Cola",
+    "notes": [
+      "Cola fizz",
+      "Cherry spice",
+      "Tonka bean"
+    ],
+    "description": "The sparkle of a freshly opened cola gives way to cherry syrup and a toasted almond sweetness."
+  },
+  "FO-023": {
+    "productName": "Invictus",
+    "notes": [
+      "Grapefruit",
+      "Sea air",
+      "Amberwood"
+    ],
+    "description": "Bitter grapefruit and salt spray make a brisk pairing over the warmth of sun-dried wood."
+  },
+  "FO-024": {
+    "productName": "1 Million",
+    "notes": [
+      "Blood orange",
+      "Cinnamon",
+      "Leather"
+    ],
+    "description": "A sweet flash of orange deepens into warm spice with a smooth leather edge."
+  },
+  "FO-025": {
+    "productName": "Dior Sauvage EDT",
+    "notes": [
+      "Bergamot",
+      "Black pepper",
+      "Amberwood"
+    ],
+    "description": "An expansive citrus impression has the dry, prickling quality of freshly cracked pepper."
+  },
+  "FO-026": {
+    "productName": "Versace Dylan Blue",
+    "notes": [
+      "Grapefruit",
+      "Incense",
+      "Dark woods"
+    ],
+    "description": "A thread of smoke adds shadow to a cool citrus impression and connects it to dark wood."
+  },
+  "FO-027": {
+    "productName": "Lattafa Khamrah",
+    "notes": [
+      "Cinnamon",
+      "Dates",
+      "Vanilla"
+    ],
+    "description": "A sticky date dessert dusted with cinnamon suggests a dense sweetness with a warm spiced crust."
+  },
+  "FO-028": {
+    "productName": "Bleu de Chanel",
+    "notes": [
+      "Grapefruit peel",
+      "Incense",
+      "Sandalwood"
+    ],
+    "description": "Dry citrus zest floats above a fine haze of incense and the smoother grain of pale wood."
+  },
+  "FO-029": {
+    "productName": "YSL Y EDP",
+    "notes": [
+      "Apple",
+      "Sage",
+      "Amberwood"
+    ],
+    "description": "A clean green apple scent is sharpened by the savoury, almost silvery edge of sage leaf."
+  },
+  "FO-030": {
+    "productName": "Stronger With You Amber",
+    "notes": [
+      "Lavender",
+      "Golden amber",
+      "Vanilla"
+    ],
+    "description": "Cool aromatic flowers sit above a pool of soft amber, with a faintly toasted sweetness."
+  },
+  "FO-031": {
+    "productName": "Dior Homme Intense",
+    "notes": [
+      "Iris",
+      "Ambrette",
+      "Cedar"
+    ],
+    "description": "The powdery impression of iris suggests fine suede with the dry edge of a cedar pencil."
+  },
+  "FO-032": {
+    "productName": "Valentino Uomo Born In Roma",
+    "notes": [
+      "Violet leaf",
+      "Mineral accord",
+      "Vetiver"
+    ],
+    "description": "A green metallic glint catches the softer scent of violet leaf and dry grass roots."
+  },
+  "FO-033": {
+    "productName": "Good Girl Gone Bad",
+    "notes": [
+      "Osmanthus",
+      "Tuberose",
+      "Jasmine"
+    ],
+    "description": "Imagine apricot-coloured blossoms folded into an abundant bunch of creamy white flowers."
+  },
+  "FO-034": {
+    "productName": "Baccarat Rouge 540",
+    "notes": [
+      "Saffron",
+      "Jasmine",
+      "Amberwood"
+    ],
+    "description": "The airy sweetness of spun sugar hangs above a dry, almost mineral wood impression."
+  },
+  "FO-035": {
+    "productName": "Black Opium Over Red",
+    "notes": [
+      "Cherry",
+      "Coffee",
+      "Vanilla"
+    ],
+    "description": "Tart red fruit draws out the contrast between dark roasted coffee and soft vanilla cream."
+  },
+  "FO-036": {
+    "productName": "Dioriviera",
+    "notes": [
+      "Green fig",
+      "Rose",
+      "Pale woods"
+    ],
+    "description": "The milky scent of a broken fig stem sits beside a rose blooming in the afternoon sun."
+  },
+  "FO-037": {
+    "productName": "Donna Born In Roma Intense",
+    "notes": [
+      "Jasmine",
+      "Vanilla",
+      "Amber"
+    ],
+    "description": "Night-blooming flowers suggest an enveloping sweetness with a warm amber centre."
+  },
+  "FO-038": {
+    "productName": "Libre Intense",
+    "notes": [
+      "Lavender",
+      "Orange blossom",
+      "Vanilla"
+    ],
+    "description": "A cool herbal streak runs through the warmer, honeyed impression of orange blossom."
+  },
+  "FO-039": {
+    "productName": "Mancera Cedrat Boise",
+    "notes": [
+      "Citron peel",
+      "Dark fruit",
+      "Cedarwood"
+    ],
+    "description": "A sharp citrus rind frames richer dark fruit and the dry scent of newly cut timber."
+  },
+  "FO-040": {
+    "productName": "Tom Ford Ombre Leather",
+    "notes": [
+      "Cardamom",
+      "Jasmine",
+      "Leather"
+    ],
+    "description": "A small floral detail softens the distinctly dark impression of well-worn leather."
+  },
+  "FO-041": {
+    "productName": "JPG Le Male Le Parfum",
+    "notes": [
+      "Cardamom",
+      "Lavender",
+      "Amber vanilla"
+    ],
+    "description": "Cool spice and aromatic flowers make the creamy warmth underneath feel particularly rich."
+  },
+  "FO-042": {
+    "productName": "Gucci Flora Gorgeous Gardenia",
+    "notes": [
+      "Pear blossom",
+      "Gardenia",
+      "Brown sugar"
+    ],
+    "description": "A bright pear impression melts into white flowers with a little sugar at the edges."
+  },
+  "FO-043": {
+    "productName": "Grand Soir",
+    "notes": [
+      "Labdanum",
+      "Benzoin",
+      "Golden amber"
+    ],
+    "description": "Warm resins suggest the glow of polished amber and a faint sweetness like vanilla on paper."
+  },
+  "FO-044": {
+    "productName": "Gentle Fluidity Gold",
+    "notes": [
+      "Juniper",
+      "Nutmeg",
+      "Vanilla musk"
+    ],
+    "description": "A cool, pine-like glimmer and a dusting of spice sit over a soft vanilla haze."
+  },
+  "FO-045": {
+    "productName": "Erba Pura",
+    "notes": [
+      "Orange zest",
+      "Tropical fruit",
+      "White musk"
+    ],
+    "description": "A crowded bowl of juicy fruit gives way to the clean softness of freshly washed cotton."
+  },
+  "FO-046": {
+    "productName": "Delina",
+    "notes": [
+      "Lychee",
+      "Rose",
+      "Peony"
+    ],
+    "description": "A tart, juicy lychee impression lights up the green edges of a pink rose bouquet."
+  },
+  "FO-047": {
+    "productName": "Coco Mademoiselle",
+    "notes": [
+      "Orange peel",
+      "Rose",
+      "Patchouli"
+    ],
+    "description": "Sparkling orange and a polished floral centre lead towards the darker earthiness of patchouli."
+  },
+  "FO-048": {
+    "productName": "Burberry Her",
+    "notes": [
+      "Mixed berries",
+      "Violet",
+      "Soft musk"
+    ],
+    "description": "Crushed summer berries take on the soft powdery quality of violet sweets."
+  },
+  "FO-049": {
+    "productName": "Angel Elixir",
+    "notes": [
+      "Pink pepper",
+      "White flowers",
+      "Vanilla"
+    ],
+    "description": "A peppery sparkle draws a bright line across creamy flowers and a warm dessert-like sweetness."
+  },
+  "FO-050": {
+    "productName": "Bvlgari Tygar",
+    "notes": [
+      "Grapefruit",
+      "Ginger",
+      "Amberwood"
+    ],
+    "description": "A bite of grapefruit pith and fresh ginger gives the dry wood underneath a striking clarity."
+  },
+  "FO-051": {
+    "productName": "Imagination",
+    "notes": [
+      "Citron",
+      "Black tea",
+      "Ginger"
+    ],
+    "description": "Steam from a cup of black tea carries the bright scent of lemon and freshly sliced ginger."
+  },
+  "FO-052": {
+    "productName": "L'Immensité",
+    "notes": [
+      "Grapefruit zest",
+      "Ginger",
+      "Aromatic herbs"
+    ],
+    "description": "A sharp citrus breeze has the cool, almost watery quality of ginger steeped with green herbs."
+  },
+  "FO-053": {
+    "productName": "Nishane Hacivat",
+    "notes": [
+      "Pineapple",
+      "Bergamot",
+      "Oakmoss"
+    ],
+    "description": "Tart pineapple and citrus give the deep, shaded scent of moss a bright opening."
+  },
+  "FO-054": {
+    "productName": "Side Effect",
+    "notes": [
+      "Rum",
+      "Cinnamon",
+      "Tobacco"
+    ],
+    "description": "Spiced rum suggests the sweet warmth of a wooden cask beside a pouch of dried tobacco."
+  },
+  "FO-055": {
+    "productName": "Delina Exclusif",
+    "notes": [
+      "Lychee",
+      "Turkish rose",
+      "Amber"
+    ],
+    "description": "A rounded rose impression feels almost candied against the warm, resinous sweetness of amber."
+  },
+  "FO-056": {
+    "productName": "Baccarat Rouge 540 Extrait",
+    "notes": [
+      "Bitter almond",
+      "Saffron",
+      "Amberwood"
+    ],
+    "description": "A faint almond bitterness offsets airy sweetness and brings the darker wood into sharper focus."
+  },
+  "FO-057": {
+    "productName": "Pur Oud",
+    "notes": [
+      "Dark oud",
+      "Resin",
+      "Musk"
+    ],
+    "description": "Imagine a dense piece of resinous wood, almost smoky at its core and softer at the edges."
+  },
+  "FO-058": {
+    "productName": "Heaven Can Wait",
+    "notes": [
+      "Clove",
+      "Iris",
+      "Vetiver"
+    ],
+    "description": "Dry spice settles into a powdery iris impression with the earthy grain of vetiver beneath it."
+  },
+  "FO-059": {
+    "productName": "Oud For Greatness",
+    "notes": [
+      "Saffron",
+      "Oud",
+      "Patchouli"
+    ],
+    "description": "Saffron lends a dry, leathery outline to a bold impression of dark wood and earth."
+  },
+  "FO-060": {
+    "productName": "Elysium",
+    "notes": [
+      "Grapefruit",
+      "Aromatic herbs",
+      "Vetiver"
+    ],
+    "description": "A citrus grove on a breezy morning suggests bright peel, crushed herbs and a trace of dry grass."
+  },
+  "FO-061": {
+    "productName": "Promise",
+    "notes": [
+      "Apple",
+      "Rose",
+      "Labdanum"
+    ],
+    "description": "A glint of crisp apple offsets a weighty rose impression and a dark balsamic warmth."
+  },
+  "FO-062": {
+    "productName": "Good Girl Blush",
+    "notes": [
+      "Bergamot",
+      "Peony",
+      "Vanilla"
+    ],
+    "description": "A pale floral sweetness has the soft feel of a blush brush dusted with fine powder."
+  },
+  "FO-063": {
+    "productName": "Jicky Eau De Parfum",
+    "notes": [
+      "Lavender",
+      "Herbal citrus",
+      "Vanilla amber"
+    ],
+    "description": "A traditional aromatic contrast pairs lavender and citrus with a warmer, softly sweet undertone."
+  },
+  "FO-064": {
+    "productName": "Ombre Nomade",
+    "notes": [
+      "Raspberry",
+      "Oud",
+      "Incense"
+    ],
+    "description": "A dark red thread of fruit winds through smoky incense and deeply resinous wood."
+  },
+  "FO-065": {
+    "productName": "Creed Aventus",
+    "notes": [
+      "Pineapple",
+      "Blackcurrant",
+      "Smoky birch"
+    ],
+    "description": "Fresh pineapple and tart blackcurrant stand out against the drier scent of charred bark."
+  },
+  "S-001": {
+    "productName": "Cardamom & Saffron",
+    "notes": [
+      "Green cardamom",
+      "Saffron",
+      "Blond woods"
+    ],
+    "description": "Cracking open a cardamom pod releases a cool green scent that makes the dry warmth of saffron stand out."
+  },
+  "S-002": {
+    "productName": "Saffron Oud",
+    "notes": [
+      "Saffron",
+      "Dark oud",
+      "Resin"
+    ],
+    "description": "Imagine dry saffron threads in a polished wooden box, with a lingering leathery warmth beneath the spice."
+  },
+  "S-003": {
+    "productName": "Cognac & Oak",
+    "notes": [
+      "Dried apricot",
+      "Cognac",
+      "Oak"
+    ],
+    "description": "A rounded dried-fruit sweetness sits against the dry staves of an oak cask."
+  },
+  "S-004": {
+    "productName": "Himalayan Vetiver",
+    "notes": [
+      "Green grass",
+      "Vetiver root",
+      "Damp earth"
+    ],
+    "description": "The contrast is between the cool green blades above ground and the deep, earthy roots below."
+  },
+  "S-005": {
+    "productName": "Cashmere Oud",
+    "notes": [
+      "Soft spice",
+      "Cashmere woods",
+      "Oud"
+    ],
+    "description": "A warm, fuzzy texture softens the darker grain of oud, like wool brushed against a wooden chair."
+  },
+  "S-006": {
+    "productName": "Whisky Reserve",
+    "notes": [
+      "Malted grain",
+      "Toasted oak",
+      "Smoky vanilla"
+    ],
+    "description": "Toasted grain and a little woodsmoke suggest a mellow cask aged in a quiet cellar."
+  },
+  "S-007": {
+    "productName": "Leather Patchouli",
+    "notes": [
+      "Black pepper",
+      "Suede",
+      "Patchouli"
+    ],
+    "description": "The dry touch of a leather jacket meets the earthy scent of leaves on a forest floor."
+  },
+  "S-008": {
+    "productName": "White Tea & Patchouli",
+    "notes": [
+      "Tea buds",
+      "White tea",
+      "Patchouli"
+    ],
+    "description": "Light steam and pale leaves set up a quiet contrast with darker, earthier patchouli."
+  },
+  "S-009": {
+    "productName": "Amber & Myrrh",
+    "notes": [
+      "Golden amber",
+      "Myrrh",
+      "Balsam"
+    ],
+    "description": "A thread of bitter resin runs through the honeyed warmth of amber and gives the sweetness shape."
+  },
+  "S-010": {
+    "productName": "Blackberry Merlot",
+    "notes": [
+      "Blackberry",
+      "Dark grape",
+      "Oak"
+    ],
+    "description": "Crushed blackberries recall both the sweet juice of ripe fruit and the drying edge of the skins."
+  },
+  "S-011": {
+    "productName": "White Tea & Vetiver",
+    "notes": [
+      "White tea",
+      "Soft grass",
+      "Vetiver"
+    ],
+    "description": "The scent of pale tea meets a clean, root-like dryness that recalls straw warmed by the sun."
+  },
+  "S-012": {
+    "productName": "Oak Barrel",
+    "notes": [
+      "Oak shavings",
+      "Toasted wood",
+      "Soft vanilla"
+    ],
+    "description": "Imagine the sweet toasted interior of a barrel beside the drier, rougher grain of its outside."
+  },
+  "S-013": {
+    "productName": "Tobacco Patchouli",
+    "notes": [
+      "Cured leaf",
+      "Patchouli",
+      "Dry woods"
+    ],
+    "description": "A pouch of dried leaves suggests a faint honeyed sweetness under a layer of earthy wood."
+  },
+  "S-014": {
+    "productName": "Smoked Cedar",
+    "notes": [
+      "Cedar bark",
+      "Woodsmoke",
+      "Embers"
+    ],
+    "description": "Crisp cedar shavings suggest a bright start before the quieter scent of last night’s fire."
+  },
+  "S-015": {
+    "productName": "Patchouli Amber",
+    "notes": [
+      "Earthy leaves",
+      "Patchouli",
+      "Warm amber"
+    ],
+    "description": "A dark patchouli impression gradually takes on the softness of resin warmed between the palms."
+  },
+  "S-016": {
+    "productName": "Fig & Vetiver",
+    "notes": [
+      "Fig leaf",
+      "Ripe fig",
+      "Vetiver"
+    ],
+    "description": "The green milkiness of a snapped fig leaf contrasts with sweet fruit and a dry, grassy root."
+  },
+  "S-017": {
+    "productName": "White Tea",
+    "notes": [
+      "Tea leaf",
+      "White petals",
+      "Pale musk"
+    ],
+    "description": "Think of pale tea in fine porcelain, with just a breath of flower and a clean, dry edge."
+  },
+  "S-018": {
+    "productName": "Masala Tea",
+    "notes": [
+      "Cardamom",
+      "Black tea",
+      "Ginger"
+    ],
+    "description": "A freshly crushed spice mixture rises above a strong cup of tea with a distinctly peppery warmth."
+  },
+  "S-019": {
+    "productName": "Amber & Patchouli",
+    "notes": [
+      "Amber resin",
+      "Sweet balsam",
+      "Patchouli"
+    ],
+    "description": "A soft amber glow comes first, with a deeper earthy impression visible through the sweetness."
+  },
+  "S-020": {
+    "productName": "Cranberry Wine",
+    "notes": [
+      "Cranberry",
+      "Red grape",
+      "Dry tannin"
+    ],
+    "description": "Imagine the sour brightness of cranberries folded into the rounder sweetness of dark red grapes."
+  },
+  "S-021": {
+    "productName": "Sandalwood Patchouli",
+    "notes": [
+      "Sandalwood",
+      "Patchouli",
+      "Soft earth"
+    ],
+    "description": "Creamy sandalwood smooths the rugged scent of damp leaves, like polished wood beside a shaded garden."
+  },
+  "S-022": {
+    "productName": "Mulled Wine",
+    "notes": [
+      "Orange peel",
+      "Clove",
+      "Spiced grape"
+    ],
+    "description": "Steam from a winter punch carries citrus peel first, followed by clove and the sweetness of dark fruit."
+  },
+  "S-023": {
+    "productName": "Red Sangria",
+    "notes": [
+      "Orange slices",
+      "Red berries",
+      "Wine accord"
+    ],
+    "description": "Fresh orange wheels and crushed berries give the impression of a chilled pitcher of fruit punch."
+  },
+  "SD-001": {
+    "productName": "Al Arabia Oudh",
+    "notes": [
+      "Saffron",
+      "Dark oud",
+      "Sweet resin"
+    ],
+    "description": "Picture a richly carved wooden box with a trace of warm spice caught in the grain.",
+    "family": "Woody"
+  },
+  "SD-002": {
+    "productName": "Aloe Vera",
+    "notes": [
+      "Aloe leaf",
+      "Cucumber water",
+      "Dewy greens"
+    ],
+    "description": "Think of breaking a fleshy leaf in two and catching the cool, watery scent of the green skin.",
+    "family": "Fresh"
+  },
+  "SD-003": {
+    "productName": "Amber Oudh",
+    "notes": [
+      "Golden amber",
+      "Oud",
+      "Balsam"
+    ],
+    "description": "A smooth, honeyed warmth takes the edge off the dry, almost smoky impression of dark wood.",
+    "family": "Woody"
+  },
+  "SD-004": {
+    "productName": "Aqua",
+    "notes": [
+      "Sea breeze",
+      "Water lily",
+      "Pale musk"
+    ],
+    "description": "Imagine the freshness of a sea breeze passing over cool water and leaving a faint trace of salt.",
+    "family": "Fresh"
+  },
+  "SD-005": {
+    "productName": "Ariel",
+    "notes": [
+      "Lemon peel",
+      "White flowers",
+      "Laundry musk"
+    ],
+    "description": "Bright citrus recalls a fresh wash, while a soft floral impression suggests fabric drying outdoors.",
+    "family": "Fresh"
+  },
+  "SD-006": {
+    "productName": "Bergamot",
+    "notes": [
+      "Bergamot peel",
+      "Green tea",
+      "Bitter pith"
+    ],
+    "description": "The bright spray from a twisted citrus peel has a delicate floral side and a pleasantly bitter edge.",
+    "family": "Citrus"
+  },
+  "SD-007": {
+    "productName": "Blueberry",
+    "notes": [
+      "Blueberry skin",
+      "Berry juice",
+      "Soft sugar"
+    ],
+    "description": "Crushed blueberries suggest a deep, jammy sweetness lifted by the tang of the tiny blue skins.",
+    "family": "Fruity"
+  },
+  "SD-008": {
+    "productName": "Bouquet",
+    "notes": [
+      "Rose petals",
+      "Jasmine",
+      "Green stems"
+    ],
+    "description": "Picture a mixed bunch of flowers just lifted from a vase, with wet stems beneath the sweeter petals.",
+    "family": "Floral"
+  },
+  "SD-009": {
+    "productName": "Camay",
+    "notes": [
+      "Rosewater",
+      "Powdery petals",
+      "Creamy musk"
+    ],
+    "description": "Soft rose and face powder recall the scent of a freshly unwrapped bar from a linen cupboard.",
+    "family": "Floral"
+  },
+  "SD-010": {
+    "productName": "Cedar and Balsam",
+    "notes": [
+      "Fir needles",
+      "Cedarwood",
+      "Balsam resin"
+    ],
+    "description": "Picture a freshly cut branch, with the sharp green scent of needles above the mellow wood and sticky resin.",
+    "family": "Woody"
+  },
+  "SD-011": {
+    "productName": "Chamomile",
+    "notes": [
+      "Apple blossom",
+      "Chamomile",
+      "Hay"
+    ],
+    "description": "The scent of a warm herbal infusion carries a trace of apple and the dry softness of summer grass.",
+    "family": "Floral"
+  },
+  "SD-012": {
+    "productName": "Cherry",
+    "notes": [
+      "Red cherry",
+      "Cherry stone",
+      "Sweet almond"
+    ],
+    "description": "A burst of tart red juice gives way to a rounded, almond-like impression close to the stone.",
+    "family": "Fruity"
+  },
+  "SD-013": {
+    "productName": "Cinthol",
+    "notes": [
+      "Lime peel",
+      "Cooling herbs",
+      "Clean woods"
+    ],
+    "description": "Zesty green citrus and a brisk herbal edge suggest the sharp freshness of a morning shower.",
+    "family": "Fresh"
+  },
+  "SD-014": {
+    "productName": "Cologne",
+    "notes": [
+      "Lemon",
+      "Orange blossom",
+      "Lavender"
+    ],
+    "description": "An airy splash of citrus softens into a faint trail of herbs and pale blossom.",
+    "family": "Fresh"
+  },
+  "SD-015": {
+    "productName": "Comfort",
+    "notes": [
+      "Soft petals",
+      "Cotton",
+      "White musk"
+    ],
+    "description": "The gentle perfume of folded towels suggests a little flower tucked into layers of warm cotton.",
+    "family": "Fresh"
+  },
+  "SD-016": {
+    "productName": "Cucumber",
+    "notes": [
+      "Green rind",
+      "Cucumber flesh",
+      "Water droplets"
+    ],
+    "description": "A thin slice of cucumber captures the contrast between cool watery flesh and a sharper strip of green skin.",
+    "family": "Fresh"
+  },
+  "SD-017": {
+    "productName": "Denim",
+    "notes": [
+      "Lavender",
+      "Aromatic herbs",
+      "Dry cedar"
+    ],
+    "description": "Picture a classic grooming soap, with a bright herbal lather and the drier scent of a wooden shaving bowl.",
+    "family": "Woody"
+  },
+  "SD-018": {
+    "productName": "Dettol",
+    "notes": [
+      "Pine needle",
+      "Herbal spice",
+      "Dry woods"
+    ],
+    "description": "A sharp, medicinal scent impression recalls freshly crushed pine needles and the dry warmth of bark.",
+    "family": "Herbal"
+  },
+  "SD-019": {
+    "productName": "Dove",
+    "notes": [
+      "Cotton flower",
+      "Soft cream",
+      "Powdery musk"
+    ],
+    "description": "A fine layer of powder over a smooth, creamy centre gives the impression of a freshly washed towel.",
+    "family": "Fresh"
+  },
+  "SD-020": {
+    "productName": "Fair N Lovely",
+    "notes": [
+      "White flowers",
+      "Fine powder",
+      "Soft woods"
+    ],
+    "description": "A light floral scent drifts over a soft cosmetic powder impression with a little warmth underneath.",
+    "family": "Fresh"
+  },
+  "SD-021": {
+    "productName": "Fresh Linen",
+    "notes": [
+      "Fresh air",
+      "Cotton sheets",
+      "White musk"
+    ],
+    "description": "Think of snapping open a cotton sheet that has spent the afternoon drying in the sun.",
+    "family": "Fresh"
+  },
+  "SD-022": {
+    "productName": "Frutella",
+    "notes": [
+      "Mixed citrus",
+      "Fruit chews",
+      "Sugar"
+    ],
+    "description": "A bright assortment of sweets comes to mind, with tangy fruit centres under a light sugar coating.",
+    "family": "Fruity"
+  },
+  "SD-023": {
+    "productName": "Grape",
+    "notes": [
+      "Purple grape",
+      "Juicy berries",
+      "Fruit syrup"
+    ],
+    "description": "Imagine a grape just split open, with a tart skin surrounding thick, sweet juice.",
+    "family": "Fruity"
+  },
+  "SD-024": {
+    "productName": "Hamam",
+    "notes": [
+      "Green leaves",
+      "Herbal stems",
+      "Earthy woods"
+    ],
+    "description": "The smell of bruised garden leaves carries a hint of bitterness beneath the fresh green surface.",
+    "family": "Herbal"
+  },
+  "SD-025": {
+    "productName": "Jasmine",
+    "notes": [
+      "Green buds",
+      "Jasmine petals",
+      "Sweet musk"
+    ],
+    "description": "A newly opened jasmine bud brings together the greenness of the stem and a rich white flower.",
+    "family": "Floral"
+  },
+  "SD-026": {
+    "productName": "Kesar Chandan",
+    "notes": [
+      "Saffron",
+      "Sandalwood",
+      "Warm cream"
+    ],
+    "description": "Fine strands of saffron add a dry spiced edge to the round, milky scent of sandalwood.",
+    "family": "Woody"
+  },
+  "SD-027": {
+    "productName": "Lavender",
+    "notes": [
+      "Lavender flowers",
+      "Aromatic herbs",
+      "Soft powder"
+    ],
+    "description": "Imagine cool purple buds pressed inside a linen sachet, with a gentle powdery scent on the fabric.",
+    "family": "Floral"
+  },
+  "SD-028": {
+    "productName": "Lemon",
+    "notes": [
+      "Lemon zest",
+      "Lemon juice",
+      "White pith"
+    ],
+    "description": "A bright flash of zest gives way to the sharper impression of squeezed lemon and a trace of pith.",
+    "family": "Citrus"
+  },
+  "SD-029": {
+    "productName": "Lemon Bru",
+    "notes": [
+      "Lemon peel",
+      "Sparkling citrus",
+      "Fresh herbs"
+    ],
+    "description": "Think of the lively fizz that rises above a glass of lemon soda with a twist of rind.",
+    "family": "Citrus"
+  },
+  "SD-030": {
+    "productName": "Lemon LG",
+    "notes": [
+      "Lemon zest",
+      "Green stalk",
+      "Cut grass"
+    ],
+    "description": "A grassy accent draws the lemon impression towards the fresh scent of crushed green stems.",
+    "family": "Citrus"
+  },
+  "SD-031": {
+    "productName": "Lemongrass",
+    "notes": [
+      "Citrus leaf",
+      "Lemongrass",
+      "Herbal stems"
+    ],
+    "description": "The sharpness of a crushed lemongrass stalk carries a bright lemon scent right down to its fibrous base.",
+    "family": "Citrus"
+  },
+  "SD-032": {
+    "productName": "Lifebuoy",
+    "notes": [
+      "Herbal spice",
+      "Pine",
+      "Clean woods"
+    ],
+    "description": "Brisk herbs and dry spice suggest the familiar smell of a traditional red family soap.",
+    "family": "Herbal"
+  },
+  "SD-033": {
+    "productName": "Lily",
+    "notes": [
+      "Dew",
+      "Lily petals",
+      "Pollen"
+    ],
+    "description": "A cool, nearly watery floral impression gives way to the sweeter dusting of pollen inside a lily.",
+    "family": "Floral"
+  },
+  "SD-034": {
+    "productName": "Lime",
+    "notes": [
+      "Lime rind",
+      "Tart juice",
+      "Green leaves"
+    ],
+    "description": "The sharp green scent on your fingers after cutting a lime is the clearest reference here.",
+    "family": "Citrus"
+  },
+  "SD-035": {
+    "productName": "Lime Squash",
+    "notes": [
+      "Pressed lime",
+      "Sweet citrus",
+      "Zest"
+    ],
+    "description": "Picture fresh lime squeezed into a glass of sweet cordial, with curls of peel floating on top.",
+    "family": "Citrus"
+  },
+  "SD-036": {
+    "productName": "Liril",
+    "notes": [
+      "Lime leaf",
+      "Fresh citrus",
+      "Green herbs"
+    ],
+    "description": "The cool scent of a citrus grove after rain gives this idea a leafy, refreshing edge.",
+    "family": "Fresh"
+  },
+  "SD-037": {
+    "productName": "Lux",
+    "notes": [
+      "Rose",
+      "White florals",
+      "Silky musk"
+    ],
+    "description": "A full bouquet of rose and pale flowers sits against the soft, smooth impression of a classic beauty bar.",
+    "family": "Floral"
+  },
+  "SD-038": {
+    "productName": "Maxi",
+    "notes": [
+      "Citrus",
+      "Aromatic spice",
+      "Pale wood"
+    ],
+    "description": "A spark of spice gives a familiar fresh citrus scent a warmer, more aromatic edge.",
+    "family": "Woody"
+  },
+  "SD-039": {
+    "productName": "Mogra",
+    "notes": [
+      "Jasmine buds",
+      "Mogra",
+      "Green stems"
+    ],
+    "description": "Picture a string of white buds beginning to open in the evening, rich and sweet against their green stems.",
+    "family": "Floral"
+  },
+  "SD-040": {
+    "productName": "Musk",
+    "notes": [
+      "Clean cotton",
+      "Soft powder",
+      "Skin musk"
+    ],
+    "description": "A delicate, close scent suggests the powdery softness of clean fabric warmed against the skin.",
+    "family": "Fresh"
+  },
+  "SD-041": {
+    "productName": "Neem",
+    "notes": [
+      "Neem leaf",
+      "Crushed herbs",
+      "Bitter greens"
+    ],
+    "description": "Imagine dark green leaves crushed in the palm, with a distinct bitter edge and an earthy trace.",
+    "family": "Herbal"
+  },
+  "SD-042": {
+    "productName": "Nivea",
+    "notes": [
+      "Orange flower",
+      "Cream",
+      "Powdery musk"
+    ],
+    "description": "A soft citrus flower sits over the slightly powdery scent of a familiar tin of cold cream.",
+    "family": "Fresh"
+  },
+  "SD-043": {
+    "productName": "Orange",
+    "notes": [
+      "Orange zest",
+      "Sweet pulp",
+      "Peel"
+    ],
+    "description": "A freshly peeled orange sends up a bright spray of oil before the sweeter fruit comes through.",
+    "family": "Citrus"
+  },
+  "SD-044": {
+    "productName": "Orange Cinnamon",
+    "notes": [
+      "Orange peel",
+      "Cinnamon",
+      "Clove"
+    ],
+    "description": "A curl of orange peel adds a lively citrus edge to the slower warmth of ground spice.",
+    "family": "Citrus"
+  },
+  "SD-045": {
+    "productName": "Orchid",
+    "notes": [
+      "Orchid petals",
+      "Pear",
+      "Vanilla musk"
+    ],
+    "description": "Imagine a waxy orchid blossom with soft fruit in the background and just a hint of vanilla sweetness.",
+    "family": "Floral"
+  },
+  "SD-046": {
+    "productName": "Papaya",
+    "notes": [
+      "Papaya flesh",
+      "Melon",
+      "Tropical nectar"
+    ],
+    "description": "Ripe orange fruit suggests a rounded, almost creamy sweetness with the freshness of sliced melon.",
+    "family": "Fruity"
+  },
+  "SD-047": {
+    "productName": "Park Avenue",
+    "notes": [
+      "Bergamot",
+      "Lavender",
+      "Dry woods"
+    ],
+    "description": "Crisp citrus and a touch of lavender suggest the clean finish of a traditional grooming routine.",
+    "family": "Fresh"
+  },
+  "SD-048": {
+    "productName": "Peach",
+    "notes": [
+      "Peach skin",
+      "Ripe peach",
+      "Powder"
+    ],
+    "description": "The velvet surface of a peach gives a soft edge to the impression of sweet, freshly cut fruit.",
+    "family": "Fruity"
+  },
+  "SD-049": {
+    "productName": "Pineapple",
+    "notes": [
+      "Pineapple juice",
+      "Tropical fruit",
+      "Tangy rind"
+    ],
+    "description": "The bright acidity of fresh pineapple lifts the deeper sweetness of golden fruit.",
+    "family": "Fruity"
+  },
+  "SD-050": {
+    "productName": "Ponds",
+    "notes": [
+      "Rosewater",
+      "Violet powder",
+      "Soft musk"
+    ],
+    "description": "Picture the puff of a powder compact, carrying a faint trace of rose and delicate violet.",
+    "family": "Fresh"
+  },
+  "SD-051": {
+    "productName": "Raat Ki Rani",
+    "notes": [
+      "Night jasmine",
+      "Sweet nectar",
+      "Green vine"
+    ],
+    "description": "A rich white-flower scent drifts from a flowering vine as the air cools after sunset.",
+    "family": "Floral"
+  },
+  "SD-052": {
+    "productName": "Rajnigandha",
+    "notes": [
+      "Tuberose buds",
+      "White petals",
+      "Creamy musk"
+    ],
+    "description": "A garland of tightly packed tuberose flowers suggests a milky sweetness and a green bud underneath.",
+    "family": "Floral"
+  },
+  "SD-053": {
+    "productName": "Red Apple",
+    "notes": [
+      "Red peel",
+      "Apple juice",
+      "Soft fruit"
+    ],
+    "description": "Sweet red apple comes to mind a moment after the crisp smell of a freshly pared skin.",
+    "family": "Fruity"
+  },
+  "SD-054": {
+    "productName": "Rose",
+    "notes": [
+      "Rosebud",
+      "Rosewater",
+      "Petal powder"
+    ],
+    "description": "A handful of petals floating in cool water gives a softer impression than the heady centre of a bloom.",
+    "family": "Floral"
+  },
+  "SD-055": {
+    "productName": "Sandal Mysore",
+    "notes": [
+      "Sandalwood",
+      "Milky woods",
+      "Balsam"
+    ],
+    "description": "Picture freshly rubbed sandalwood, with a warm creamy scent beneath the fine dry dust.",
+    "family": "Woody"
+  },
+  "SD-056": {
+    "productName": "Savlon",
+    "notes": [
+      "Herbal leaf",
+      "Cool pine",
+      "Light spice"
+    ],
+    "description": "A distinctly sharp herbal impression brings to mind the fresh, resinous scent of a pine twig.",
+    "family": "Herbal"
+  },
+  "SD-057": {
+    "productName": "Strawberry",
+    "notes": [
+      "Strawberry",
+      "Red berries",
+      "Sugar"
+    ],
+    "description": "Sweet strawberries suggest freshly sliced fruit, with a touch of green near the leafy tops.",
+    "family": "Fruity"
+  },
+  "SD-058": {
+    "productName": "Surf",
+    "notes": [
+      "Fresh citrus",
+      "White floral",
+      "Clean cotton"
+    ],
+    "description": "The scent of laundry lifted from the line combines a bright citrus sparkle with a soft floral trace.",
+    "family": "Fresh"
+  },
+  "SD-059": {
+    "productName": "Tagetes",
+    "notes": [
+      "Marigold leaf",
+      "Tagetes flower",
+      "Bitter herbs"
+    ],
+    "description": "Crushing a marigold leaf releases a pungent green aroma beneath the vivid, slightly fruity flower.",
+    "family": "Floral"
+  },
+  "SD-060": {
+    "productName": "Tuberose",
+    "notes": [
+      "Green bud",
+      "Tuberose",
+      "Waxy petals"
+    ],
+    "description": "A rich white bloom suggests the creamy scent of petals opening, with a waxy green edge at the stem.",
+    "family": "Floral"
+  },
+  "SD-061": {
+    "productName": "Watermelon",
+    "notes": [
+      "Melon rind",
+      "Watermelon juice",
+      "Soft sugar"
+    ],
+    "description": "Picture a chilled wedge of melon, with cool green rind along the edge of the sweet pink flesh.",
+    "family": "Fruity"
+  }
+}
