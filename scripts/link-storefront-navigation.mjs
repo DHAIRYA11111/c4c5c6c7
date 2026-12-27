@@ -30,6 +30,22 @@ const legacyWrapper = /<div class="header-center" id="(?:main-navigation|catalog
 const legacyToggle = /<button\b[^>]*id="(?:mobile-menu-toggle|catalogue-menu-toggle)"[^>]*>[\s\S]*?<\/button>/;
 const topStart = '<!-- SPA_HEADER_TOP_START --><div class="spa-header-top">';
 const topEnd = '</div><!-- SPA_HEADER_TOP_END -->';
+const brandLink = /<a\b[^>]*\bclass="(?:brand|product-brand)(?=[\s"])[^"]*"[^>]*>[\s\S]*?<\/a>/;
+const headerIdentity = new RegExp('<!-- SPA_HEADER_IDENTITY_START -->[\\s\\S]*?(' + brandLink.source + ')</div><!-- SPA_HEADER_IDENTITY_END -->');
+const notifications = `<details class="spa-notifications">
+  <summary class="spa-notifications-toggle" aria-label="Notifications">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2.2 2.2 0 0 0 4 0"/>
+    </svg>
+  </summary>
+  <div class="spa-notifications-panel">
+    <p class="spa-notifications-title">Notifications</p>
+    <ul>
+      <li><a href="/shipping-delivery.html">Shipping and delivery</a><span>Orders usually dispatch in 3–4 business days.</span></li>
+      <li><a href="/sample-box.html">Fragrance Discovery Box</a><span>Choose seven 10 ml fragrance samples.</span></li>
+    </ul>
+  </div>
+</details>`;
 const style = '<link rel="stylesheet" href="/storefront-navigation.css">';
 // Set the compact menu layout before the first paint. With scripting disabled,
 // the stylesheet leaves the crawlable links visible.
@@ -43,7 +59,9 @@ for (const file of (await readdir(root)).filter(file => file.endsWith('.html') &
   let next = html.replace(/(<header\b[^>]*>)([\s\S]*?)(<\/header>)/, (header, opening, contents, closing) => {
     if (!oldNav.test(contents) && !sharedNav.test(contents)) return header;
     const top = contents.replace(sharedNav, '').replace(oldNav, '').replace(legacyWrapper, '')
-      .replace(legacyToggle, '').replace(topStart, '').replace(topEnd, '').trim();
+      .replace(legacyToggle, '').replace(topStart, '').replace(topEnd, '').trim()
+      .replace(headerIdentity, '$1')
+      .replace(brandLink, brand => `<!-- SPA_HEADER_IDENTITY_START --><div class="spa-header-identity">${notifications}${brand}</div><!-- SPA_HEADER_IDENTITY_END -->`);
     const tagged = opening.includes('spa-global-header') ? opening : opening.replace('class="', 'class="spa-global-header ');
     return tagged + topStart + top + topEnd + renderNav(file) + closing;
   });

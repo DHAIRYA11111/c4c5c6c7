@@ -24,3 +24,21 @@ if (navigation && button && links) {
   });
   compact.addEventListener('change', () => setOpen(false));
 }
+
+const notifications = document.querySelector('.spa-notifications');
+const bell = notifications?.querySelector('summary');
+
+if (notifications && bell) {
+  const closeOutside = event => {
+    if (notifications.open && !notifications.contains(event.target)) notifications.open = false;
+  };
+
+  document.addEventListener('pointerdown', closeOutside);
+  document.addEventListener('focusin', closeOutside);
+  notifications.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && notifications.open) {
+      notifications.open = false;
+      bell.focus();
+    }
+  });
+}
