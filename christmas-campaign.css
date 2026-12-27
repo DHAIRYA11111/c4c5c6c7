@@ -128,3 +128,16 @@
   .winter-slide .winter-copy .winter-kicker {font-size:10px;letter-spacing:.09em;gap:7px}
 }
 @media(forced-colors:active){.winter-slide .winter-script {-webkit-text-fill-color:currentColor}}
+
+/* New Year 2027 campaign (homepage only). */
+.marketplace-home .market-slide.winter-sale.new-year-sale {--velvet:#0b2822;--accent:#f1d49c;background:radial-gradient(ellipse at 16% 40%,#244c3d,#0b2822 65%);}
+.new-year-sale .winter-photo {width:60%;object-position:center 48%;mask-image:linear-gradient(90deg,transparent,#000 27%);}
+.new-year-sale .winter-copy {z-index:1;}
+.new-year-sale .new-year-edition {display:block;font:600 11px/1.5 'DM Sans',sans-serif;letter-spacing:.28em;color:var(--accent);margin-top:14px;}
+.new-year-sale .winter-script {font-size:clamp(49px,5.9vw,101px);}
+.marketplace-home .market-hero:has(.new-year-sale.is-active) .market-hero-controls {background:#0b2822;color:#fff3d4;}
+@media(max-width:700px){
+  .new-year-sale .winter-photo {width:100%;height:clamp(210px,65vw,335px);object-position:center 45%;mask-image:linear-gradient(#000 65%,transparent);}
+  .new-year-sale .winter-script {font-size:clamp(48px,13vw,75px);}
+  .new-year-sale .new-year-edition {margin-top:8px;}
+}
