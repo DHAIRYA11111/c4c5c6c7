@@ -6,12 +6,13 @@ import handler from '../api/merchant-corrections.js';
 const products = ['C-013','C-017','DH-008','AG-023'].map(sku => ({sku, price_per_kg:1800}));
 const item = (feed, id) => [...feed.matchAll(/<item>(.*?)<\/item>/gs)].map(match => match[1]).find(value => value.includes(`<g:id>${id}</g:id>`));
 
-test('exported existing IDs receive only five current GST prices and twenty checkout shipping overrides', () => {
+test('exported existing IDs receive only five current GST prices and checkout shipping for all 25 offers', () => {
   const feed = merchantCorrections(products);
   assert.equal([...feed.matchAll(/<item>/g)].length, 25);
-  assert.equal([...feed.matchAll(/<g:shipping>/g)].length, 20);
+  assert.equal([...feed.matchAll(/<g:shipping>/g)].length, 25);
   assert.match(item(feed,'AG-023_ag-023-2kg'), /<g:price>4248.00 INR<\/g:price>/);
   assert.match(item(feed,'AG-023_ag-023-10kg'), /<g:price>21240.00 INR<\/g:price>/);
+  assert.match(item(feed,'AG-023_ag-023-9kg'), /<g:shipping><g:country>IN<\/g:country><g:price>2720.00 INR<\/g:price>/);
   assert.match(item(feed,'C-013_c-013-5kg'), /<g:price>1520.00 INR<\/g:price>/);
   assert.match(item(feed,'DH-008_dh-008-500g'), /<g:price>170.00 INR<\/g:price>/);
   assert.match(item(feed,'christmas-candle-fragrance-kit'), /<g:price>50.00 INR<\/g:price>/);
