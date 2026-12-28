@@ -1,0 +1,151 @@
+[
+  {
+    "id": "AG-023_ag-023-2kg",
+    "sku": "AG-023",
+    "kg": 2.0,
+    "attribute": "price"
+  },
+  {
+    "id": "christmas-candle-fragrance-kit",
+    "kind": "christmas-kit",
+    "attribute": "shipping"
+  },
+  {
+    "id": "C-013_c-013-5kg",
+    "sku": "C-013",
+    "kg": 5.0,
+    "attribute": "shipping"
+  },
+  {
+    "id": "C-013_c-013-8kg",
+    "sku": "C-013",
+    "kg": 8.0,
+    "attribute": "shipping"
+  },
+  {
+    "id": "AG-023_ag-023-3kg",
+    "sku": "AG-023",
+    "kg": 3.0,
+    "attribute": "price"
+  },
+  {
+    "id": "C-013_c-013-4kg",
+    "sku": "C-013",
+    "kg": 4.0,
+    "attribute": "shipping"
+  },
+  {
+    "id": "C-013_c-013-2kg",
+    "sku": "C-013",
+    "kg": 2.0,
+    "attribute": "shipping"
+  },
+  {
+    "id": "C-013_c-013-3kg",
+    "sku": "C-013",
+    "kg": 3.0,
+    "attribute": "shipping"
+  },
+  {
+    "id": "AG-023_ag-023-9kg",
+    "sku": "AG-023",
+    "kg": 9.0,
+    "attribute": "price"
+  },
+  {
+    "id": "C-017_c-017-9kg",
+    "sku": "C-017",
+    "kg": 9.0,
+    "attribute": "shipping"
+  },
+  {
+    "id": "C-013_c-013-6kg",
+    "sku": "C-013",
+    "kg": 6.0,
+    "attribute": "shipping"
+  },
+  {
+    "id": "C-017_c-017-1kg",
+    "sku": "C-017",
+    "kg": 1.0,
+    "attribute": "shipping"
+  },
+  {
+    "id": "C-013_c-013-7kg",
+    "sku": "C-013",
+    "kg": 7.0,
+    "attribute": "shipping"
+  },
+  {
+    "id": "DH-008_dh-008-500g",
+    "sku": "DH-008",
+    "kg": 0.5,
+    "attribute": "shipping"
+  },
+  {
+    "id": "C-017_c-017-10kg",
+    "sku": "C-017",
+    "kg": 10.0,
+    "attribute": "shipping"
+  },
+  {
+    "id": "C-017_c-017-500g",
+    "sku": "C-017",
+    "kg": 0.5,
+    "attribute": "shipping"
+  },
+  {
+    "id": "C-013_c-013-1kg",
+    "sku": "C-013",
+    "kg": 1.0,
+    "attribute": "shipping"
+  },
+  {
+    "id": "AG-023_ag-023-8kg",
+    "sku": "AG-023",
+    "kg": 8.0,
+    "attribute": "price"
+  },
+  {
+    "id": "C-017_c-017-4kg",
+    "sku": "C-017",
+    "kg": 4.0,
+    "attribute": "shipping"
+  },
+  {
+    "id": "AG-023_ag-023-1kg",
+    "sku": "AG-023",
+    "kg": 1.0,
+    "attribute": "shipping"
+  },
+  {
+    "id": "C-017_c-017-7kg",
+    "sku": "C-017",
+    "kg": 7.0,
+    "attribute": "shipping"
+  },
+  {
+    "id": "AG-023_ag-023-10kg",
+    "sku": "AG-023",
+    "kg": 10.0,
+    "attribute": "price"
+  },
+  {
+    "id": "C-017_c-017-5kg",
+    "sku": "C-017",
+    "kg": 5.0,
+    "attribute": "shipping"
+  },
+  {
+    "id": "C-013_c-013-10kg",
+    "sku": "C-013",
+    "kg": 10.0,
+    "attribute": "shipping"
+  },
+  {
+    "id": "AG-023_ag-023-500g",
+    "sku": "AG-023",
+    "kg": 0.5,
+    "attribute": "shipping"
+  }
+]

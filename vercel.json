@@ -658,6 +658,10 @@
     {
       "source": "/merchant-feed.xml",
       "destination": "/api/merchant-feed"
+    },
+    {
+      "source": "/merchant-corrections.xml",
+      "destination": "/api/merchant-corrections"
     }
   ]
 }
