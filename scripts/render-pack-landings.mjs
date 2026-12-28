@@ -30,6 +30,7 @@ for (const product of products) {
       .replace(/(data-pack-base>)[^<]+/, '$1' + currency.format(price.base))
       .replace(/(data-pack-label>)[^<]+/, '$1' + label)
       .replace(/(data-pack-shipping>)[^<]+/, '$1' + currency.format(shippingCharge(kg * 1000)))
+      .replaceAll('quantity=0.5#quote', `quantity=${kg}#quote`)
       .replaceAll('name="pack" value="0.5"', `name="pack" value="${kg}"`)
       .replace(/(data-buy-label>)Buy now · 500 g/, '$1Buy now · ' + label);
     if (christmasPrice(product)) {

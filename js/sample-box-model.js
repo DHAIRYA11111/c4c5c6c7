@@ -49,3 +49,18 @@ export function sampleTotals() {
   const subtotal = Math.round((SAMPLE_PRICE / 1.18) * 100) / 100;
   return { subtotal, gst: Math.round((SAMPLE_PRICE - subtotal) * 100) / 100, total: SAMPLE_PRICE, volumeMl: SAMPLE_COUNT * SAMPLE_VOLUME_ML };
 }
+
+// Only an exact code match can take a buyer from a trial to the same oil.
+export function sampleByCode(code, products) {
+  const key = String(code ?? '').trim().toUpperCase().replace(/[\s-]/g, '');
+  if (!key) return;
+  return products.find(p => isSampleProduct(p) && p.sku.replace(/-/g, '').toUpperCase() === key);
+}
+
+export function sampleLinkState(code, selection, products) {
+  const product = sampleByCode(code, products);
+  if (!product) return { state: 'unavailable' };
+  if (selection.includes(product.sku)) return { state: 'selected', product };
+  if (selection.length >= SAMPLE_COUNT) return { state: 'full', product };
+  return { state: 'add', product };
+}

@@ -1,3 +1,5 @@
+import { matchesCatalogueQuery, searchPack } from './catalogue-search.js';
+import { soapProducts } from './soap-products.js';
 import { PACK_SIZES_KG, packLabel, packPricing } from './product-pricing.js';
 
 const money = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' });
@@ -13,6 +15,7 @@ function initSoapGrid(grid) {
   const count = grid.querySelector('[data-soap-count]');
   const cards = grid.querySelector('.soap-product-grid');
   const families = [...grid.querySelectorAll('button[data-family]')];
+  const descriptions = new Map(soapProducts.map(product => [product.sku, product.description]));
   const products = [...cards.querySelectorAll('[data-soap-product]')].map(card => {
     const name = card.querySelector('h3').textContent;
     const link = card.querySelector('a');
@@ -24,7 +27,7 @@ function initSoapGrid(grid) {
       family: card.dataset.family,
       rate: Number(card.dataset.rate),
       regular: Number(card.dataset.regular),
-      searchText: [name, card.dataset.soapProduct, card.dataset.family, card.querySelector('.soap-notes').textContent].join(' ').toLowerCase()
+      sku: card.dataset.soapProduct, category: 'soap-detergent', description: [card.querySelector('.soap-notes').textContent, descriptions.get(card.dataset.soapProduct)].join(' ')
     };
   });
 
@@ -34,7 +37,7 @@ function initSoapGrid(grid) {
     const params = new URLSearchParams(location.search);
     search.value = params.get('search') || '';
     family = families.find(button => button.dataset.family === params.get('family'))?.dataset.family || '';
-    const requestedPack = Number(params.get('pack'));
+    const requestedPack = Number(params.get('pack')) || searchPack(search.value);
     if (PACK_SIZES_KG.includes(requestedPack)) pack.value = String(requestedPack);
     const requestedSort = params.get('sort');
     if (['low', 'high'].includes(requestedSort)) sort.value = requestedSort;
@@ -61,11 +64,10 @@ function initSoapGrid(grid) {
 
   function filterCards() {
     const query = search.value.trim().toLowerCase();
-    const words = query.split(/\s+/).filter(Boolean);
     let matches = 0;
     for (const product of products) {
       const matchesFamily = !family || product.family === family;
-      product.card.hidden = !(matchesFamily && words.every(word => product.searchText.includes(word)));
+      product.card.hidden = !(matchesFamily && matchesCatalogueQuery(product, query));
       if (!product.card.hidden) matches++;
     }
     for (const button of families) button.setAttribute('aria-pressed', String(button.dataset.family === family));
@@ -94,7 +96,11 @@ function initSoapGrid(grid) {
     syncUrl();
   }
 
-  search.addEventListener('input', refreshResults);
+  search.addEventListener('input', () => {
+    const kg = searchPack(search.value);
+    if (kg) { pack.value = String(kg); updatePrices(); }
+    refreshResults();
+  });
   pack.addEventListener('change', () => {
     updatePrices();
     refreshResults();

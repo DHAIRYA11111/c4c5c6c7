@@ -34,6 +34,11 @@ function updatePack() {
   if (weight === kg) pack.setAttribute('aria-current', 'true');
   else pack.removeAttribute('aria-current');
  }
+ for (const quote of document.querySelectorAll('[data-pack-quote]')) {
+  const destination = new URL(quote.href);
+  destination.searchParams.set('quantity', String(kg));
+  quote.href = destination.href;
+ }
  if (!unavailable) {
   for (const buy of document.querySelectorAll('[data-product-buy]')) {
    buy.querySelector('[name=pack]').value = String(kg);
@@ -78,7 +83,7 @@ async function refreshProduct(){
  if(!data||!data.active){
   unavailable = true;
   document.querySelector('#product-stock').textContent='This fragrance is currently unavailable. Contact our team for alternatives.';
-  document.querySelectorAll('[data-product-buy]').forEach(form=>{ const link=document.createElement('a'); link.href='/#contact'; link.textContent='Ask about availability'; form.replaceWith(link); });
+  document.querySelectorAll('[data-product-buy]').forEach(form=>{ const link=document.createElement('a'); link.href='/wholesale-fragrance-oils.html?sku='+encodeURIComponent(document.body.dataset.productSku)+'&quantity='+selector.value+'#quote'; link.textContent='Ask about availability'; form.replaceWith(link); });
   for (const variant of group.hasVariant) if(variant.offers)variant.offers.availability='https://schema.org/OutOfStock';
  }else{
   rate = Number(data.price_per_kg);
@@ -102,7 +107,8 @@ const shareButton = document.querySelector('[data-product-share]');
 shareButton?.addEventListener('click', async () => {
   const status = document.querySelector('[data-share-status]');
   const linkField = document.querySelector('[data-share-link]');
-  const url = document.querySelector('link[rel="canonical"]')?.href || location.origin + location.pathname;
+  const kg = Number(selector.value);
+  const url = new URL(kg === 0.5 ? canonicalPath : packLandingPath(canonicalPath, kg), location.origin).href;
   const name = document.querySelector('h1')?.textContent.trim() || 'Shiv Prem Agencies';
   status.textContent = '';
   linkField.hidden = true;
@@ -131,7 +137,51 @@ shareButton?.addEventListener('click', async () => {
   }
 });
 
-const sticky=document.querySelector('[data-sticky-buy]');
-const purchase=document.querySelector('.product-purchase');
-const stickyAllowed=()=>!unavailable&&!document.querySelector('dialog[open], [data-analytics-consent]')&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'');
-if(sticky&&purchase){const observer=new IntersectionObserver(([entry])=>{sticky.hidden=entry.isIntersecting||entry.boundingClientRect.top>0||!stickyAllowed();});observer.observe(purchase);document.addEventListener('focusin',()=>{sticky.hidden=true;});new MutationObserver(()=>{if(!stickyAllowed())sticky.hidden=true;}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});document.querySelector('[data-sticky-action]').onclick=()=>{document.querySelector('[data-product-buy]')?.requestSubmit();};}
+
+const sticky = document.querySelector('[data-sticky-buy]');
+const primaryBuy = document.querySelector('[data-product-buy] .product-button');
+if (sticky && primaryBuy && 'IntersectionObserver' in window) {
+ let pastBuy = false;
+ const renderSticky = () => {
+  const blocked = unavailable || document.querySelector('dialog[open], [data-analytics-consent], .drawer.open, [aria-modal="true"]:not([hidden],[inert],dialog:not([open])), .spa-shop[open], .spa-notifications[open]')
+   || document.activeElement?.matches('input, select, textarea, [contenteditable="true"]');
+  sticky.hidden = !pastBuy || Boolean(blocked) || !primaryBuy.isConnected;
+ };
+ const observer = new IntersectionObserver(([entry]) => {
+  pastBuy = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
+  renderSticky();
+ });
+ observer.observe(primaryBuy);
+ document.addEventListener('focusin', renderSticky);
+ document.addEventListener('focusout', () => requestAnimationFrame(renderSticky));
+ new MutationObserver(renderSticky).observe(document.body, {
+  childList: true, subtree: true, attributes: true, attributeFilter: ['open', 'class','aria-modal']
+ });
+ sticky.querySelector('[data-sticky-action]').addEventListener('click', () => {
+  if (primaryBuy.isConnected && !unavailable) primaryBuy.click();
+ });
+}
+
+const enlarge = document.querySelector('[data-enlarge]');
+const art = document.querySelector('.product-portrait .product-art');
+if (art && enlarge && typeof HTMLDialogElement !== 'undefined') {
+  enlarge.hidden = false;
+  function showImage() {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'product-image-view';
+    dialog.setAttribute('aria-label', 'Image for ' + document.body.dataset.productSku);
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = 'Close image';
+    close.onclick = () => dialog.close();
+    const caption = document.createElement('p');
+    caption.textContent = enlarge.parentElement.firstChild.textContent;
+    dialog.append(close, art.cloneNode(true), caption);
+    dialog.addEventListener('close', () => { dialog.remove(); enlarge.focus(); }, {once:true});
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    document.body.append(dialog);
+    dialog.showModal();
+  }
+  enlarge.onclick = showImage;
+  art.addEventListener('click', showImage);
+}

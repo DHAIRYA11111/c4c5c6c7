@@ -343,3 +343,16 @@ body[data-catalogue] :focus-visible{outline:2px solid #008742;outline-offset:5px
   text-decoration: underline;
   text-underline-offset: .15em;
 }
+
+.catalogue-page .pp-line-total { color:#234634; font-size:.9375rem; line-height:1.5; }
+#search { scroll-margin-top:150px; }
+#checkout-dialog .checkout-preview:not([hidden]) { display:grid; justify-items:start; gap:4px; color:#123c2b; margin-top:14px; padding:12px 14px 0; background:#e7eee2; border-radius:6px; font-size:1rem; line-height:1.45; overflow-wrap:anywhere; }
+.checkout-preview button { border:0; padding:0; background:none; text-decoration:underline; text-underline-offset:3px; color:inherit; min-height:44px; font-size:.9375rem; }
+@media (max-width:600px) {
+  #checkout-dialog .checkout-head { padding:26px 20px 0; }
+  #checkout-dialog .checkout-head .eyebrow { display:none; }
+  #checkout-dialog .checkout-head h2 { font-size:1.85rem; margin:0 44px 8px 0; }
+  #checkout-dialog .address-form { padding:18px 20px 24px; gap:14px; grid-template-columns:minmax(0,1fr); }
+  #checkout-dialog .address-form > * { grid-column:1 / -1; min-width:0; }
+  #checkout-dialog .address-form input:not([type=checkbox]) { width:100%; font-size:1rem; }
+}

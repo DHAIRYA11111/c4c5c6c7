@@ -1,11 +1,11 @@
 import {isSampleProduct} from './sample-box-model.js';
-import { matchesCatalogueQuery } from './catalogue-search.js';
+import { searchCatalogue, searchPack, searchProductUrl } from './catalogue-search.js';
 import {productDisplayName} from './product-identity.js';
-import {cartShipping,CHECKOUT_PRICING_VERSION} from './shipping.js';
+import {shippingCharge,cartShipping,CHECKOUT_PRICING_VERSION} from './shipping.js';
 import {promoTotals} from './promo-totals.js';
 import {recordBag} from './store-activity.js';
 import {trackEcommerce, trackCart, trackPurchase, ecommerceItem, cartItems} from './ecommerce.js';
-import {PACK_SIZES_KG, packPricing, christmasPrice, refreshBagPrices} from './product-pricing.js';
+import {PACK_SIZES_KG, packLabel, packPricing, christmasPrice, refreshBagPrices} from './product-pricing.js';
 import essentialOils from '../content/essential-oils.json';
 import snapshot from '../content/catalogue-snapshot.json';
 import { productDetailUrl } from './product-links.js';
@@ -37,7 +37,7 @@ const escape = value => String(value ?? '').replace(/[&<>'"]/g, char => ({'&':'&
 const PACK_SIZES = PACK_SIZES_KG;   // Catalogue rates are per kg; volume is not assumed to equal weight.
 const DEFAULT_PACK = 1;                          // kg added when "Add to cart" is pressed on a card
 const TRUST_STRIP = ['EST. 2001', 'OLD DELHI', '500+ BRANDS SUPPLIED'];
-const FEATURE_PILLS = MODE === 'essential-oil' ? ['Choose your pack weight', 'Bulk quantities', 'Dispatch in 3–4 days'] : MODE === 'fragrance-oil' ? ['Perfume-making concentrate', 'Wholesale quantities', 'Dispatch in 3–4 days'] : MODE === 'agarbatti' ? ['Incense fragrance compound', 'Wholesale quantities', 'Dispatch in 3–4 days'] : MODE === 'all' ? ['Candle, incense & perfume oils', 'Wholesale quantities', 'Dispatch in 3–4 days'] : ['Candle fragrance oil', 'Wholesale quantities', 'Dispatch in 3–4 days'];
+const FEATURE_PILLS = MODE === 'essential-oil' ? ['Choose your pack weight', 'Bulk quantities', 'Dispatch in 3–4 business days'] : MODE === 'fragrance-oil' ? ['Perfume-making concentrate', 'Wholesale quantities', 'Dispatch in 3–4 business days'] : MODE === 'agarbatti' ? ['Incense fragrance compound', 'Wholesale quantities', 'Dispatch in 3–4 business days'] : MODE === 'all' ? ['Candle, incense & perfume oils', 'Wholesale quantities', 'Dispatch in 3–4 business days'] : ['Candle fragrance oil', 'Wholesale quantities', 'Dispatch in 3–4 business days'];
 const PAYMENT_METHODS = ['UPI', 'Cards', 'NetBanking'];   // edit to match what you will accept
 // -----------------------------------------------------------------------------
 
@@ -103,12 +103,11 @@ function bindPriceFilter() {
 
 function filteredProducts() {
   const query = ($('#search')?.value || '').trim().toLowerCase();
-  const list = products.filter(product => {
+  const list = searchCatalogue(products, query).filter(product => {
     const price = productPrice(product);
     return (filter === 'all' || productTag(product) === filter)
       && matchesDirection(product)
-      && price >= priceMin && price <= priceMax
-      && matchesCatalogueQuery(product, query);
+      && price >= priceMin && price <= priceMax;
   });
   const sort = $('#catalogue-sort')?.value;
   if (sort === 'price-low') list.sort((a,b) => productPrice(a) - productPrice(b));
@@ -171,6 +170,9 @@ const heartIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 // ---- Catalogue grid ---------------------------------------------------------
 function renderProducts() {
   const list = filteredProducts();
+  const requestedPack = searchPack($('#search')?.value);
+  const resultUrl = product => searchProductUrl(productDetailUrl(product, CATALOGUE_URL), requestedPack);
+  const previewPack = requestedPack ?? 0.5;
   $('#product-grid').innerHTML = list.slice(0, visible).map(product => {
     const tag = productTag(product);
     const badge = MODE === 'all' ? `<span class="pcard-badge ${tag}">${tag === 'fragrance-oil' ? 'Perfume' : tag === 'agarbatti' ? 'Incense' : tag === 'soap-detergent' ? 'Soap &amp; detergent' : tag === 'essential-oil' ? ingredientLabel(product) : 'Candle'}</span>` : (MODE === 'essential-oil' || tag === 'standard' || tag === 'agarbatti') ? '' : `<span class="pcard-badge ${tag}">${tag === 'signature' ? 'Signature' : tag === 'dhoop' ? 'Dhoop' : 'Premium'}</span>`;
@@ -178,15 +180,17 @@ function renderProducts() {
     return `<article class="pcard" tabindex="0" data-view="${escape(product.id)}" aria-label="View ${escape(productDisplayName(product))} details">
       <div class="pcard-media">${badge}<button class="catalogue-card-heart ${saved ? 'saved' : ''}" type="button" data-wishlist-id="${escape(product.id)}" aria-label="${saved ? 'Remove' : 'Save'} ${escape(productDisplayName(product))} ${saved ? 'from' : 'to'} wishlist" aria-pressed="${saved}">${heartIcon}</button>${mediaHTML(product)}</div>
       <div class="pcard-body">
-        <p class="pcard-collection">${escape(collectionLabel(product))}</p>
-        <h3 class="pcard-title"><a href="${productDetailUrl(product, CATALOGUE_URL)}">${escape(productDisplayName(product))}</a></h3>
+        <p class="pcard-collection">${escape(product.sku)} · ${escape(collectionLabel(product))}</p>
+        <h3 class="pcard-title"><a href="${escape(resultUrl(product))}">${escape(productDisplayName(product))}</a></h3>
         <p class="pcard-description">${escape(product.description || (MODE === 'agarbatti' ? 'A fragrance compound for your incense collection.' : 'Explore a new direction for your candle collection.'))}</p>
         ${christmasPrice(product) ? `<p class="sale-rate"><del>${money(product.original_price_per_kg)}</del> 10% off</p>` : ''}
-        <p class="pcard-price">${money(productPrice(product))} <small>/ kg · excl. GST</small></p><p class="pcard-pack-note">500 g ${money(packPricing(productPrice(product), .5).total)} incl. GST</p>
-        <button class="pill-btn" type="button" data-add="${escape(product.id)}" aria-label="Add 1 kg of ${escape(productDisplayName(product))} to bag">Add 1 kg to bag <span aria-hidden="true">+</span></button><button class="pill-btn gold" type="button" data-buy="${escape(product.id)}">Buy now</button>
+        <p class="pcard-price">${money(productPrice(product))} <small>/ kg · excl. GST</small></p><p class="pcard-pack-note">${packLabel(previewPack)} ${money(packPricing(productPrice(product), previewPack).total)} incl. GST</p>
+        ${requestedPack
+          ? `<a class="pill-btn gold" href="${escape(resultUrl(product))}">View ${packLabel(requestedPack)} pack</a>`
+          : `<button class="pill-btn" type="button" data-add="${escape(product.id)}" aria-label="Add 1 kg of ${escape(productDisplayName(product))} to bag">Add 1 kg to bag <span aria-hidden="true">+</span></button><button class="pill-btn gold" type="button" data-buy="${escape(product.id)}">Buy now</button>`}
       </div>
     </article>`;
-  }).join('') || '<div class="catalogue-empty"><span aria-hidden="true">✦</span><h3>A different note, perhaps?</h3><p>No fragrances match these filters. Try another name, widen your budget or explore the full collection.</p><button type="button" id="empty-reset">Explore all fragrances →</button></div>';
+  }).join('') || '<div class="catalogue-empty"><span aria-hidden="true">✦</span><h3>A different note, perhaps?</h3><p>No fragrances match these filters. Try another name, widen your budget or explore the full collection.</p><button type="button" id="empty-reset">Explore all fragrances →</button> <a href="/wholesale-fragrance-oils.html#quote">Ask us to help you choose</a></div>';
   const count = $('#catalogue-result-count');
   if (count) count.textContent = list.length ? `Showing ${Math.min(visible,list.length)} of ${list.length} ${MODE === 'essential-oil' ? 'ingredient' : 'fragrance'}${list.length === 1 ? '' : 's'}` : 'No matching fragrances';
   $('#empty-reset')?.addEventListener('click', resetFilters);
@@ -202,8 +206,8 @@ function renderProducts() {
   });
   document.querySelectorAll('.catalogue-card-heart').forEach(button => button.onclick = event => { event.stopPropagation(); const product = find(button.dataset.wishlistId); if (product) { toggleWishlist(product); showToast(isWishlisted(product.id) ? `${product.name} saved to your wishlist` : `${product.name} removed from your wishlist`); } });
   document.querySelectorAll('[data-view]').forEach(card => {
-    card.onclick = event => { if (event.target.closest('a, button')) return; const product = find(card.dataset.view); if (product) window.location.assign(productDetailUrl(product, CATALOGUE_URL)); };
-    card.onkeydown = event => { if (event.key === 'Enter' && event.target === card) { const product = find(card.dataset.view); if (product) window.location.assign(productDetailUrl(product, CATALOGUE_URL)); } };
+    card.onclick = event => { if (event.target.closest('a, button')) return; const product = find(card.dataset.view); if (product) window.location.assign(resultUrl(product)); };
+    card.onkeydown = event => { if (event.key === 'Enter' && event.target === card) { const product = find(card.dataset.view); if (product) window.location.assign(resultUrl(product)); } };
   });
   trackEcommerce('view_item_list',{item_list_id:MODE,items:list.slice(0,visible).map(p=>ecommerceItem(p,.5))});
   hydrateMedia($('#product-grid'));
@@ -225,7 +229,16 @@ function updatePagePrice() {
   const unit = productPrice(product) * pack;
   const valEl = $('#pp-price-value'); if (valEl) valEl.textContent = money(unit);
   const packEl = $('#pp-pack-label'); if (packEl) packEl.textContent = `/ ${qtyLabel(pack)}`;
-  const totalEl = $('#pp-line-total'); if (totalEl) totalEl.textContent = qty > 1 ? `${qty} × ${qtyLabel(pack)} · ${money(unit * qty)}` : '';
+  const kg = Math.round(pack * qty * 100) / 100;
+  const price = packPricing(productPrice(product), kg);
+  const shipping = shippingCharge(Math.round(kg * 1000));
+  const totalEl = $('#pp-line-total');
+  if (totalEl) totalEl.textContent = `${money(price.total + shipping)} delivered for ${qty} × ${qtyLabel(pack)} alone (${money(price.total)} incl. GST + ${money(shipping)} shipping)`;
+  for (const link of document.querySelectorAll('#pp-details [data-bulk-quote]')) {
+    const params = new URLSearchParams({sku: product.sku});
+    if (kg >= 0.5 && kg <= 10000) params.set('quantity', String(kg));
+    link.href = '/wholesale-fragrance-oils.html?' + params + '#quote';
+  }
 }
 function addToCart(product, quantity, unit = 'kg') { const existing = cart.find(item => String(item.id) === String(product.id) && (item.quantity_unit || 'kg') === unit); if (existing) existing.litres = Math.round((Number(existing.litres || 0) + quantity) * 100) / 100; else cart.push({ ...product, quantity_unit: unit, litres: Math.round(quantity * 100) / 100 }); trackEcommerce('add_to_cart',{currency:'INR',value:ecommerceItem(product,quantity).price,items:[ecommerceItem(product,quantity)]}); saveCart(); bumpCart(); }
 
@@ -250,19 +263,19 @@ function openProductPage(product) {
       <div class="pp-trust"><i>✓</i>${TRUST_STRIP.map(escape).join(' <em>/</em> ')}</div>
       <h2 class="pp-name" id="pp-product-name">${escape(productDisplayName(product))}</h2>
       <p class="pp-sku">${escape(product.sku || '')} <span>· ${escape(collectionLabel(product))}</span></p>
-      <div class="pp-pills">${(product.category === 'soap-detergent' ? ['Soap & detergent fragrance', 'Wholesale quantities', 'Dispatch in 3–4 days'] : FEATURE_PILLS).map(item => `<span class="pp-pill">${escape(item)}</span>`).join('')}</div>
+      <div class="pp-pills">${(product.category === 'soap-detergent' ? ['Soap & detergent fragrance', 'Wholesale quantities', 'Dispatch in 3–4 business days'] : FEATURE_PILLS).map(item => `<span class="pp-pill">${escape(item)}</span>`).join('')}</div>
       <p class="pp-price"><span id="pp-price-value"></span><small id="pp-pack-label"></small></p>
       <p class="pp-line-total" id="pp-line-total"></p>
-      ${christmasPrice(product) ? '<p class="sale-rate">Christmas Sale · 10% off applied</p>' : ''}
-      <p class="pp-taxnote">${money(productPrice(product))} per kg · Prices are exclusive of GST. 18% GST is added at checkout.</p>
+      ${christmasPrice(product) ? '<p class="sale-rate">Current offer · 10% off applied</p>' : ''}
+      <p class="pp-taxnote">${money(productPrice(product))} per kg before 18% GST. Checkout combines shipping for items in your bag.</p>
       <p class="pp-label">Pack size</p>
       <div class="pp-sizes">${PACK_SIZES.map(size => `<button class="pp-size ${size === DEFAULT_PACK ? 'selected' : ''}" data-pack="${size}">${qtyLabel(size)}<small>${money(productPrice(product) * size)}</small></button>`).join('')}</div>
       <label class="pp-custom-label" for="pp-custom-pack">A custom requirement? <input id="pp-custom-pack" type="number" inputmode="decimal" min="0.1" max="1000" step="0.01" placeholder="Enter kg" aria-describedby="pp-custom-help"></label>
-      <p class="pp-custom-help" id="pp-custom-help">Bulk packs are priced by weight. For other volumes or a bulk quotation, <a href="/#contact">enquire with our team</a>.</p>
+      <p class="pp-custom-help" id="pp-custom-help">Bulk packs are priced by weight. For other volumes or a bulk quotation, <a data-bulk-quote href="/wholesale-fragrance-oils.html#quote">enquire with our team</a>.</p>
       <p class="pp-label">Quantity</p>
       <div class="pp-qty"><button type="button" id="pp-minus" aria-label="Decrease quantity">−</button><input id="pp-qty" type="number" min="1" max="99" value="1" aria-label="Quantity"><button type="button" id="pp-plus" aria-label="Increase quantity">+</button></div>
       <div class="pp-buy"><button class="pill-btn" id="pp-add">Add to bag</button><button class="pill-btn gold" id="pp-buynow">Buy now →</button></div>
-      <div class="pp-more-actions"><button type="button" id="pp-save" aria-pressed="${isWishlisted(product.id)}">${heartIcon}<span>${isWishlisted(product.id) ? 'Saved to wishlist' : 'Save for later'}</span></button>${isSampleProduct(product) ? `<a href="/sample-box.html?fragrance=${encodeURIComponent(product.sku)}#build-your-box">Try it in a sample box <span>→</span></a>` : '<a href="/#contact">Ask about a sample <span>→</span></a>'}</div>
+      <div class="pp-more-actions"><button type="button" id="pp-save" aria-pressed="${isWishlisted(product.id)}">${heartIcon}<span>${isWishlisted(product.id) ? 'Saved to wishlist' : 'Save for later'}</span></button>${isSampleProduct(product) ? `<a href="/sample-box.html?fragrance=${encodeURIComponent(product.sku)}#build-your-box">Try it in a sample box <span>→</span></a>` : `<a href="/wholesale-fragrance-oils.html?sku=${encodeURIComponent(product.sku)}&amp;intent=sample#quote">Ask about a trial <span>→</span></a>`}</div>
       <p class="pp-pay-title">Secure checkout</p>
       ${paymentBrandsMarkup}
       <div class="pp-acc">
@@ -270,7 +283,7 @@ function openProductPage(product) {
         ${MODE === 'candle' && notes ? `<details class="candle-only"><summary>Fragrance notes</summary><div class="pp-acc-body">${['top', 'heart', 'base'].map(layer => `<div class="pp-note-row"><b>${layer}</b><span>${(Array.isArray(notes[layer]) ? notes[layer] : []).map(escape).join(', ') || '—'}</span></div>`).join('')}</div></details>` : ''}
         ${MODE === 'fragrance-oil' ? `<details><summary>About this fragrance oil</summary><div class="pp-acc-body">Catalogue inspiration: ${escape(product.inspired_by || product.name)}. Supplied by Shiv Prem Agencies as a fragrance concentrate. Brand names identify the scent inspiration; this is not an original branded perfume and has no affiliation with the named brand.</div></details>` : ''}
         <details><summary>Application & testing</summary><div class="pp-acc-body">${product.category === 'soap-detergent' ? 'Share the intended base and ask for product-specific IFRA guidance. Test a small batch before scaling up.' : product.category === 'essential-oil' ? 'Confirm the material grade and batch specification before using it in a formulation.' : MODE === 'fragrance-oil' ? 'For developing alcohol-based perfumes, oil-based perfumes and other fragrance concepts, subject to formulation compatibility. Ask for product-specific IFRA usage guidance and SDS before formulating. Dilution depends on the intended finished product. Do not apply concentrate directly to skin; test stability and compatibility in your chosen base.' : MODE === 'candle' ? `${usage ? `The listed starting fragrance load is ${usage}% of wax weight. ` : ''}Always test in your chosen wax, wick and vessel before production. Contact us for the product’s application guidance and supporting documentation.` : 'Application and dilution depend on your incense base and process. Please discuss your formulation with our team and test a small batch before production.'}</div></details>
-        <details><summary>Delivery & wholesale requirements</summary><div class="pp-acc-body">Dispatch takes 3–4 business days after confirmation. For volume pricing, quantities in litres or a specific delivery requirement, <a href="/#contact">send us an enquiry</a> or call <a href="tel:+919599777465">+91 9599777465</a>.</div></details>
+        <details><summary>Delivery & wholesale requirements</summary><div class="pp-acc-body">Dispatch takes 3–4 business days after confirmation. For volume pricing, quantities in litres or a specific delivery requirement, <a data-bulk-quote href="/wholesale-fragrance-oils.html#quote">send us an enquiry</a> or call <a href="tel:+919599777465">+91 9599777465</a>.</div></details>
       </div>`;
   }
 
@@ -322,6 +335,30 @@ function closePP() {
 }
 
 // ---- Bag + checkout ---------------------------------------------------------
+function renderCheckoutPreview() {
+  const head = $('#checkout-dialog .checkout-head');
+  const total = $('#checkout-total');
+  if (!head || !total) return;
+  let preview = head.querySelector('.checkout-preview');
+  if (!preview) {
+    preview = document.createElement('section');
+    preview.className = 'checkout-preview';
+    preview.setAttribute('aria-label', 'Your bag');
+    head.append(preview);
+    const edit = document.createElement('button');
+    edit.type = 'button';
+    edit.textContent = 'Edit bag';
+    edit.addEventListener('click', () => {
+      $('#checkout-dialog').close();
+      openDrawer('cart-drawer');
+    });
+    preview.append(document.createElement('strong'), document.createElement('span'), edit);
+  }
+  preview.querySelector('strong').textContent = total.textContent + ' including GST and shipping';
+  preview.querySelector('span').textContent = cart.map(p => (p.sku || productDisplayName(p)) + ' · ' + cartQuantityLabel(p)).join(' / ');
+  preview.hidden = !cart.length;
+}
+
 function renderCart() {
   const shipping = cartShipping(cart);
   const {subtotal,gst,total} = promoTotals(cart.reduce((sum,item)=>sum+cartLinePrice(item),0),false,shipping);
@@ -336,6 +373,7 @@ function renderCart() {
   const coG = $('#checkout-gst'); if (coG) coG.textContent = money(gst);
   const coTot = $('#checkout-total'); if (coTot) coTot.textContent = money(total);
   refreshPromoTotals($('#checkout-form'));
+  renderCheckoutPreview();
   const drawerCount = $('#drawer-count'); if (drawerCount) drawerCount.textContent = cart.length;
 
   const cartItems = $('#cart-items');
@@ -373,6 +411,7 @@ async function startCheckout() {
     form.prepend(label);
     $('#saved-address-select').onchange = event => { if (event.target.value === '') return; const address = addresses[Number(event.target.value)]; if (!address) return; for (const [key,value] of Object.entries({name:address.recipient_name,phone:address.phone,address:address.address_line_1,city:address.city,pin:address.pin_code,notes:address.notes||''})) form.elements[key].value = value; };
   }
+  renderCheckoutPreview();
   $('#checkout-dialog')?.showModal();
   trackCart('begin_checkout',cart);
 }
@@ -480,11 +519,11 @@ async function loadCatalog() {
     if (refreshBagPrices(cart, data)) saveCart();
     const list = data.filter(p => MODE === 'all' || p.category === MODE || (MODE === 'candle' && !p.category));
     if (!list.length) return;
-    // Merge: keep local image_url if DB has none, matched by SKU
+    // Keep the local image and ingredient classification when absent on live rows.
     const localBySku = Object.fromEntries([...LOCAL_PRODUCTS, ...DEFAULT_PRODUCTS, ...AGARBATTI_PRODUCTS, ...PERFUME_PRODUCTS, ...soapProducts].map(p => [String(p.sku), p]));
     products = list.map(p => {
       const local = localBySku[String(p.sku)];
-      return (!p.image_url && local?.image_url) ? { ...p, image_url: local.image_url } : p;
+      return { ...p, image_url: p.image_url || local?.image_url, kind: p.kind || local?.kind, family: p.family || local?.family };
     });
     databaseProducts = true;
     refreshPriceBounds();
@@ -500,7 +539,12 @@ function bindEvents() {
 
   document.querySelectorAll('[data-close]').forEach(button => button.onclick = closeDrawers);
   document.querySelectorAll('.modal-close').forEach(button => button.onclick = () => button.closest('dialog')?.close());
-  const search = $('#search'); if (search) search.oninput = () => { visible = Infinity; renderProducts(); };
+  const search = $('#search');
+  if (search) {
+    search.placeholder = 'Scent, SKU or application';
+    search.maxLength = 100;
+    search.oninput = () => { visible = Infinity; renderProducts(); };
+  }
   $('#catalogue-search-toggle')?.addEventListener('click', () => { $('#catalogue').scrollIntoView({behavior:'smooth',block:'start'}); search?.focus({preventScroll:true}); });
   $('#catalogue-sort')?.addEventListener('change', () => { visible = Infinity; renderProducts(); });
   $('#reset-filters')?.addEventListener('click', resetFilters);
@@ -526,6 +570,8 @@ function bindEvents() {
 }
 
 async function init() {
+  const total = $('#checkout-total');
+  if (total) new MutationObserver(renderCheckoutPreview).observe(total, { childList:true,subtree:true,characterData:true });
   refreshPriceBounds();
   bindPriceFilter();
   renderProducts();
@@ -546,8 +592,28 @@ async function init() {
     });
     await loadCatalog();
   }
+  if (params.get('bag') === '1') {
+    openDrawer('cart-drawer');
+    const current = new URL(location.href);
+    current.searchParams.delete('bag');
+    history.replaceState(history.state, '', current);
+  }
+  if (location.hash === '#search') $('#search')?.focus();
   const linkedProduct = params.get('p');
-  if (linkedProduct) { const found = findProduct(linkedProduct); if (found) { openProductPage(found); const linkedPack = Number(params.get('pack')); if (PACK_SIZES.includes(linkedPack)) document.querySelector(`[data-pack="${linkedPack}"]`)?.click(); if(params.get('buy')==='1') $('#pp-buynow')?.click(); } else showToast('This fragrance is no longer available. Explore the current collection below.'); }
+  if (linkedProduct) {
+    const found = findProduct(linkedProduct);
+    if (!found) return showToast('This fragrance is no longer available. Explore the current collection below.');
+    openProductPage(found);
+    const linkedPack = Number(params.get('pack'));
+    if (PACK_SIZES.includes(linkedPack)) document.querySelector(`[data-pack="${linkedPack}"]`)?.click();
+    if (params.get('buy') === '1') {
+      // Refreshing the checkout entry must never silently add the same pack twice.
+      const current = new URL(location.href);
+      current.searchParams.delete('buy');
+      history.replaceState(history.state, '', current);
+      $('#pp-buynow')?.click();
+    }
+  }
 }
 document.addEventListener('click',event=>{const a=event.target.closest('.pcard-title a');if(!a)return;const card=a.closest('.pcard');const p=findProduct(card?.dataset.view);if(p)trackEcommerce('select_item',{item_list_id:MODE,items:[ecommerceItem(p,.5)]});});
 init().catch(() => showToast('Some live details could not load. You can still explore the collection or contact our team.'));

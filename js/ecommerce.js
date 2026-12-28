@@ -48,8 +48,8 @@ function choose(value,banner){
 function showPreferences(){
  if(document.querySelector('[data-analytics-consent]'))return;
  const banner=document.createElement('section');banner.dataset.analyticsConsent='';banner.setAttribute('aria-label','Optional analytics');
- banner.style.cssText='position:fixed;bottom:16px;left:16px;right:16px;z-index:10000;max-width:540px;padding:18px;background:#fff;color:#163e2c;border:1px solid #b7c6bc;border-radius:10px;box-shadow:0 4px 24px #0002;font:15px/1.5 Arial,sans-serif';
- banner.innerHTML='<p style="margin:0 0 12px">Allow store analytics? Our team can see pages you visit, clicks, time spent viewing a page, bag contents and whether checkout led to payment. We also use Google Analytics. <a href="/privacy.html">Privacy details</a></p><button type="button" data-decline style="min-height:44px;margin-right:12px">Decline</button><button type="button" data-allow style="min-height:44px">Allow analytics</button>';
+ banner.style.cssText='position:fixed;bottom:max(8px,env(safe-area-inset-bottom));left:8px;right:8px;z-index:10000;max-width:540px;max-height:45dvh;overflow:auto;box-sizing:border-box;padding:12px;background:#fff;color:#163e2c;border:1px solid #b7c6bc;border-radius:10px;box-shadow:0 4px 24px #0002;font:15px/1.5 Arial,sans-serif';
+ banner.innerHTML='<p style="margin:0 0 8px;color:inherit;font:inherit">Allow our team and Google Analytics to measure visits, clicks, time on pages, bag contents and purchases? <a style="text-decoration:underline" href="/privacy.html">Privacy</a></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-decline style="flex:1;min-height:44px;border:1px solid #24563e;border-radius:5px;background:white;color:inherit;font:inherit">Decline</button><button type="button" data-allow style="flex:1;min-height:44px;border:1px solid #24563e;border-radius:5px;background:white;color:inherit;font:inherit">Allow analytics</button></div>';
  banner.querySelector('[data-decline]').onclick=()=>choose('denied',banner);
  banner.querySelector('[data-allow]').onclick=()=>choose('granted',banner);
  document.body.append(banner);

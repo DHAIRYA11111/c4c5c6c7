@@ -44,3 +44,10 @@
   .quote-pack-prices td{white-space:normal;overflow-wrap:anywhere}
   .quote-pack-prices th,.quote-pack-prices td{padding:.55rem .2rem}
 }
+
+.quote-form [hidden], .quote-result[hidden] { display:none !important; }
+#quote-preview { padding:1rem; background:#eaf0e7; border-left:3px solid #23513c; line-height:1.55; }
+#quote-status { overflow-wrap:anywhere; scroll-margin-block:8rem; }
+#quote-status:not(:empty) { font-weight:600; padding:1rem; background:#f2f3e9; }
+.quote-form button:disabled { opacity:.7; cursor:default; }
+.quote-actions > a { display:inline-flex; min-height:44px; align-items:center; }

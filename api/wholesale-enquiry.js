@@ -7,8 +7,8 @@ export function enquiryRecord(body) {
   if (!body || !/^[0-9a-f-]{36}$/i.test(body.requestId || '') || body.website) throw new Error('Invalid request');
   const text = (key,max) => String(body[key] || '').trim().slice(0,max);
   const intent=text('intent',20), sku=text('sku',20), name=text('name',100), email=text('email',180), phone=text('phone',25), application=text('application',120), pin=text('pin',6), notes=text('notes',1500);
-  if (!['quote','sample','documents'].includes(intent) || (sku && !pages[sku]) || name.length<2 || !application || !/^[1-9][0-9]{5}$/.test(pin)) throw new Error('Check your name, application, product and delivery PIN.');
-  if ((!email && !phone) || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) || (phone && !/^[+()\d\s-]{7,25}$/.test(phone))) throw new Error('Enter a valid email address or phone number.');
+  if (!['quote','sample','documents'].includes(intent) || (sku && !Object.hasOwn(pages,sku)) || name.length<2 || !application || String(body.pin || '').trim() !== pin || !/^[1-9][0-9]{5}$/.test(pin)) throw new Error('Check your name, application, product and delivery PIN.');
+  if ((!email && !phone) || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) || (phone && (!/^[+()\d\s-]{7,25}$/.test(phone) || !/^\d{7,15}$/.test(phone.replace(/\D/g, ''))))) throw new Error('Enter a valid email address or phone number.');
   const deadline=text('deadline',10);
   if(deadline && !/^\d{4}-\d{2}-\d{2}$/.test(deadline))throw new Error('Check the requested date.');
   const quantity=Number(body.quantity);

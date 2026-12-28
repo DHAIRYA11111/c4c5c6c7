@@ -4,6 +4,12 @@ import {packPricing} from '../js/product-pricing.js';
 import {shippingCharge} from '../js/shipping.js';
 const root=new URL('../',import.meta.url),base='https://www.shivpremagencies.in';
 const quoteProducts=JSON.parse(await readFile(new URL('content/catalogue-snapshot.json',root),'utf8')).products;
+const reviewed = JSON.parse(await readFile(new URL('content/product-seo.json', root), 'utf8'));
+function quoteProductName(p) {
+ const seo = reviewed[p.sku];
+ return p.category === 'fragrance-oil' && seo?.name === p.name && seo.category === p.category && /-Inspired\b/.test(seo.title)
+  ? p.name + '-inspired' : productDisplayName(p);
+}
 const productPages=JSON.parse(await readFile(new URL('content/product-pages.json',root),'utf8'));
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const template=await readFile(new URL('shipping-delivery.html',root),'utf8');
@@ -11,11 +17,13 @@ const formatPrice = new Intl.NumberFormat('en-IN', {style:'currency',currency:'I
 const candlePackPath = '500g-candle-fragrance-oils.html';
 const supportDates = {
  'privacy.html': '2026-11-18',
- 'wholesale-fragrance-oils.html': '2026-12-27',
+ 'wholesale-fragrance-oils.html': '2026-12-28',
  [candlePackPath]: '2026-12-13',
 };
 const exampleProducts = [
+ ['C-039', 'Candle fragrance oil'],
  ['C-008', 'Candle fragrance oil'],
+ ['FO-023', 'Perfume concentrate'],
  ['FO-048', 'Perfume fragrance oil'],
  ['AG-020', 'Agarbatti fragrance'],
  ['DH-005', 'Dhoop fragrance'],
@@ -31,7 +39,7 @@ for (const [sku, use] of exampleProducts) {
   const delivered = packPricing(product.price_per_kg, kg).total + shippingCharge(kg * 1000);
   return `<td>${formatPrice.format(delivered)}</td>`;
  });
- priceRows.push(`<tr><th scope="row"><a href="${esc(url)}">${esc(productDisplayName(product))}</a><small>${use} · ${sku}</small></th>${prices.join('')}</tr>`);
+ priceRows.push(`<tr><th scope="row"><a href="${esc(url)}">${esc(quoteProductName(product))}</a><small>${use} · ${sku}</small></th>${prices.join('')}</tr>`);
 }
 const priceComparison = priceRows.length ? `<section aria-labelledby="pack-price-heading">
 <h2 id="pack-price-heading">Compare 500 g and 1 kg fragrance oil prices</h2>
@@ -76,9 +84,9 @@ await writeFile(new URL('privacy.html',root),page('privacy.html','Privacy & Orde
 <section><h2>Contact</h2><p>Shiv Prem Agencies, 510, Kirti Shikhar, Ansal Plaza, Janak Puri, New Delhi – 110058.</p><p>Customer support and grievance contact: Naman Sansi, Sales Manager. Email <a href="mailto:shivpremagencies16@gmail.com">shivpremagencies16@gmail.com</a> or call <a href="tel:+919599777465">+91 95997 77465</a>.</p></section>`));
 
 await writeFile(new URL('wholesale-fragrance-oils.html',root),page('wholesale-fragrance-oils.html','Wholesale Perfume & Fragrance Oils in Delhi','Delhi fragrance oil supplier for perfume brands and product makers. Compare wholesale perfume and fragrance oils, 500 g to 10 kg, or request a quote.',`
-<p>Looking for perfume oil wholesale supply for your brand or fragrance manufacturing business? Shiv Prem Agencies supplies concentrated perfume oils alongside candle, incense, soap and detergent fragrances from Janak Puri, New Delhi. Compare scent profiles and 500 g to 10 kg packs, or ask for a bulk quotation by product code and required weight.</p>
-<p class="quote-actions"><a class="quote-button" href="?collection=fragrance-oil#quote">Request a perfume oil quote</a> <a class="quote-button" href="/fragrance-oils.html#catalogue">Browse perfume oils</a> <a class="quote-button" href="#quote">Request a quote for other oils</a> <a href="#pack-price-heading">Compare example prices</a></p>
-<section aria-labelledby="perfume-wholesale-heading"><h2 id="perfume-wholesale-heading">Wholesale perfume oils for fragrance brands</h2><p>Explore concentrated fragrance oils for your finished perfume or attar formulation. Compare the scent profile, product code and available pack sizes before ordering. These are fragrance concentrates, not ready-to-wear perfumes.</p><ul><li><a href="/fragrance-fo-007-asma.html">Asma perfume oil (FO-007)</a></li><li><a href="/fragrance-fo-015-carmina.html">Carmina perfume oil (FO-015)</a></li><li><a href="/fragrance-fo-048-burberry-her.html">Burberry Her-inspired perfume oil (FO-048)</a></li></ul><p>Need a trial before a production order? <a href="?collection=fragrance-oil#quote">Choose a perfume oil and ask about sampling</a>. Include your intended alcohol-based or oil-based formulation, requested quantity and delivery PIN code. Our team will confirm suitable options and availability.</p></section>
+<p>Buying fragrance oils in bulk? Choose a product code or describe the scent you need. Tell our New Delhi team what you make, how much you need and your delivery PIN. We’ll confirm pack options, available documents and the delivered price.</p>
+<p class="quote-actions"><a class="quote-button" href="#quote">Request a bulk quote</a> <a href="#pack-price-heading">Compare delivered prices</a> <a href="?intent=sample#quote">Ask about a trial</a> <a href="?intent=documents#quote">Request documents</a></p>
+<section aria-labelledby="perfume-wholesale-heading"><h2 id="perfume-wholesale-heading">Wholesale perfume oils for fragrance brands</h2><p>Explore concentrated fragrance oils for your finished perfume or attar formulation. Compare the scent profile, product code and available pack sizes before ordering. These are fragrance concentrates, not ready-to-wear perfumes.</p><ul><li><a href="/fragrance-fo-007-asma.html">Asma perfume oil (FO-007)</a></li><li><a href="/fragrance-fo-015-carmina.html">Carmina perfume oil (FO-015)</a></li><li><a href="/fragrance-fo-048-burberry-her.html">Burberry Her-inspired perfume oil (FO-048)</a></li></ul><p>Need a trial before a production order? <a href="?collection=fragrance-oil&amp;intent=sample#quote">Choose a perfume oil and ask about sampling</a>. Include your intended alcohol-based or oil-based formulation, requested quantity and delivery PIN code. Our team will confirm suitable options and availability.</p></section>
 ${priceComparison}
 <p>Shopping for a candle batch? <a href="/500g-candle-fragrance-oils.html">Compare 500 g candle fragrance oils</a> by scent and delivered price.</p>
 <section aria-labelledby="choose-collection"><h2 id="choose-collection">Compare oils and plan your first order</h2><ul>
@@ -93,23 +101,24 @@ ${priceComparison}
 <section><h2>Pack sizes and minimum online quantity</h2><p>Standard fragrance packs start at 500 g and run up to 10 kg per product. For a different quantity or production requirement, request a quotation with the SKU and required weight. Kilograms and litres are different measurements; we do not assume a volume conversion.</p></section>
 <section><h2>Prices, GST and shipping</h2><p>Catalogue rates are per kilogram before 18% GST. Product pages show pack totals including GST; checkout shows tax and shipping separately. Share your business billing details and GSTIN with our team for invoicing requirements before placing a business order.</p><p>Shipping within India is ₹50 for the first 100 g plus ₹30 for each additional 100 g or part thereof, using combined order weight. A 500 g order ships for ₹170; 1 kg ships for ₹320. See the <a href="/shipping-delivery.html">shipping policy</a>.</p></section>
 <section><h2>Sample before ordering production quantities</h2><p>Choose seven different 10 ml samples in the <a href="/sample-box.html">Discovery Box</a> for ₹999 including GST, plus ₹50 shipping. Mix candle, agarbatti, dhoop, soap and detergent fragrances with essential oils and ingredients. Contact us separately for perfume concentrate trials. For incense trials, <a href="/guide-agarbatti-fragrance-samples.html">compare samples and record the product code</a> before ordering.</p></section>
-<section><h2>Dispatch and product documents</h2><p>Orders generally dispatch within 3–4 business days after successful payment confirmation. Courier transit time depends on the destination. Confirm any deadline before payment.</p><p>Our fragrance oils have IFRA Standards Certificates of Conformity for their specified uses. Include the SKU and intended finished product when asking for the certificate. Ask separately for product specifications, the SDS and batch documents where needed. Use the <a href="/guide-fragrance-oil-ifra-sds-coa.html">IFRA, SDS and COA request checklist</a> to specify what you need.</p></section>
-<section id="quote" aria-labelledby="quote-heading"><h2 id="quote-heading">Request a wholesale fragrance quote</h2><p>Choose a sample request, bulk quotation or documents. Tell us the product code or fragrance you need, your application and delivery PIN. Submit directly to our team and keep your receipt reference.</p>
-<form id="wholesale-quote-form" class="quote-form">
+<section><h2>Dispatch and product documents</h2><p>Orders generally dispatch within 3–4 business days after successful payment confirmation. Courier transit time depends on the destination. Confirm any deadline before payment.</p><p>Ask which IFRA documents and safety data sheets are available for your product and intended use. Include the SKU and intended finished product when asking for the certificate. Ask separately for product specifications, the SDS and batch documents where needed. Use the <a href="/guide-fragrance-oil-ifra-sds-coa.html">IFRA, SDS and COA request checklist</a> to specify what you need.</p></section>
+<section id="quote" aria-labelledby="quote-heading"><h2 id="quote-heading">Send a request to our team</h2><p>Choose a sample request, bulk quotation or documents. Tell us the product code or fragrance you need, your application and delivery PIN. Submit directly to our team and keep your receipt reference.</p>
+<form id="wholesale-quote-form" class="quote-form" method="post" action="/api/wholesale-enquiry">
 <label for="quote-intent">What do you need?<select id="quote-intent" name="intent"><option value="quote">Bulk quotation</option><option value="sample">Sample request</option><option value="documents">Product documents</option></select></label>
+<label hidden aria-hidden="true">Leave blank<input name="website" tabindex="-1" autocomplete="off"></label>
+<label class="quote-wide" for="quote-collection">Collection<select id="quote-collection"><option value="">All collections</option><option value="candle">Candle fragrances</option><option value="fragrance-oil">Perfume oils</option><option value="essential-oil">Essential oils and ingredients</option><option value="soap-detergent">Soap &amp; detergent</option><option value="agarbatti">Agarbatti and dhoop fragrances</option></select></label>
+<label class="quote-wide" for="quote-product">Product and code<select id="quote-product" name="sku"><option value="">Help me choose — describe your requirement below</option>${quoteProducts.map(p=>`<option value="${esc(p.sku)}" data-collection="${esc(p.category)}" data-name="${esc(quoteProductName(p))}" data-rate="${Number(p.price_per_kg)}" data-page="${esc(productPages[p.sku])}" data-application="${esc(p.category==='soap-detergent'?'Soap or detergent':p.category==='candle'?'Candle making':p.category==='fragrance-oil'?'Perfume formulation':p.category==='essential-oil'?'Ingredient evaluation':'Agarbatti or dhoop making')}">${esc(p.sku)} · ${esc(quoteProductName(p))}</option>`).join('')}</select></label>
+<label data-quote-quantity for="quote-quantity">Required quantity (kg)<input id="quote-quantity" name="quantity" type="number" min="0.5" max="10000" step="0.001" value="1" required><small>Online packs start at 500 g. Larger orders need confirmation.</small></label>
+<label for="quote-application">Intended application<input id="quote-application" name="application" maxlength="120" required placeholder="For example, candle making"></label>
+<div class="quote-wide" id="quote-preview" role="status" hidden></div>
+<label for="quote-pin">Delivery PIN code<input id="quote-pin" name="pin" inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" autocomplete="postal-code" required placeholder="6-digit Indian PIN code"></label>
+<label for="quote-date">Required-by date (optional)<input id="quote-date" name="deadline" type="date"><small>We will confirm whether your deadline is possible.</small></label>
 <label for="quote-name">Your name<input id="quote-name" name="name" autocomplete="name" maxlength="100" minlength="2" required></label>
 <label for="quote-email-address">Email (email or phone required)<input id="quote-email-address" name="email" type="email" autocomplete="email" maxlength="180"></label>
 <label for="quote-phone">Phone or WhatsApp number<input id="quote-phone" name="phone" type="tel" autocomplete="tel" maxlength="25"></label>
-<label hidden aria-hidden="true">Leave blank<input name="website" tabindex="-1" autocomplete="off"></label>
-<label class="quote-wide" for="quote-collection">Collection<select id="quote-collection"><option value="">All collections</option><option value="candle">Candle fragrances</option><option value="fragrance-oil">Perfume oils</option><option value="essential-oil">Essential oils and ingredients</option><option value="soap-detergent">Soap &amp; detergent</option><option value="agarbatti">Agarbatti and dhoop fragrances</option></select></label>
-<label class="quote-wide" for="quote-product">Product and code<select id="quote-product" name="sku"><option value="">Help me choose — describe your requirement below</option>${quoteProducts.map(p=>`<option value="${esc(p.sku)}" data-collection="${esc(p.category)}" data-name="${esc(p.name)}" data-application="${esc(p.category==='soap-detergent'?'Soap or detergent':p.category==='candle'?'Candle making':p.category==='fragrance-oil'?'Perfume formulation':p.category==='essential-oil'?'Ingredient evaluation':'Agarbatti or dhoop making')}">${esc(p.sku)} · ${esc(p.name)}</option>`).join('')}</select></label>
-<label data-quote-quantity for="quote-quantity">Required quantity (kg)<input id="quote-quantity" name="quantity" type="number" min="0.5" max="10000" step="0.001" value="1" required><small>Online packs start at 500 g. Larger orders need confirmation.</small></label>
-<label for="quote-application">Intended application<input id="quote-application" name="application" maxlength="120" required placeholder="For example, candle making"></label>
-<label for="quote-pin">Delivery PIN code<input id="quote-pin" name="pin" inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" autocomplete="postal-code" required placeholder="6-digit Indian PIN code"></label>
-<label for="quote-date">Required-by date (optional)<input id="quote-date" name="deadline" type="date"><small>We will confirm whether your deadline is possible.</small></label>
-<label class="quote-wide" for="quote-notes">Sampling, documents or billing requirements (optional)<textarea id="quote-notes" name="notes" maxlength="1500" rows="3" placeholder="Ask about trial options, SKU-specific SDS or IFRA information, or GST invoicing."></textarea></label>
-<button class="quote-button" type="submit">Send request to our team</button></form>
-<div id="quote-result" class="quote-result" hidden><label for="quote-message">Your enquiry draft</label><textarea id="quote-message" readonly rows="10"></textarea><div class="quote-actions"><button id="quote-copy" class="quote-button" type="button">Copy enquiry</button><a id="quote-email" class="quote-button" href="mailto:shivpremagencies16@gmail.com">Open email draft</a></div><p>Send the draft from your email app to request a reply. A fallback draft is not sent until you send it. No order is placed.</p></div><p id="quote-status" role="status" aria-live="polite"></p><p><a id="quote-whatsapp" href="https://wa.me/919599777465" target="_blank" rel="noopener">Prefer WhatsApp? Send your request</a></p>
+<label class="quote-wide" for="quote-notes"><span id="quote-notes-label">Describe the fragrance you need</span><textarea id="quote-notes" name="notes" maxlength="1500" rows="3" placeholder="Ask about trial options, SKU-specific SDS or IFRA information, or GST invoicing."></textarea></label>
+<button class="quote-button" type="submit" disabled>Send request to our team</button></form>
+<div id="quote-result" class="quote-result" hidden><label for="quote-message">Your enquiry draft</label><textarea id="quote-message" readonly rows="10"></textarea><div class="quote-actions"><button id="quote-copy" class="quote-button" type="button">Copy enquiry</button><a id="quote-email" class="quote-button" href="mailto:shivpremagencies16@gmail.com">Open email draft</a></div><p>Add your application, delivery PIN and any deadline before sending the draft yourself.</p></div><p id="quote-status" tabindex="-1" role="status" aria-live="polite"></p><p><a id="quote-whatsapp" href="https://wa.me/919599777465" target="_blank" rel="noopener">Prepare a WhatsApp message</a></p>
 <noscript><p>Email your product code, quantity, intended application and delivery PIN code to <a href="mailto:shivpremagencies16@gmail.com">shivpremagencies16@gmail.com</a>.</p></noscript>
 <p>Prefer to talk? Call <a href="tel:+919599777465">+91 95997 77465</a> or <a href="mailto:shivpremagencies16@gmail.com">email customer support</a>.</p><p>Shiv Prem Agencies, 510, Kirti Shikhar, Ansal Plaza, Janak Puri, New Delhi – 110058.</p></section>`));
 

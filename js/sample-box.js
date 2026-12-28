@@ -8,17 +8,25 @@ import {promoTotals} from './promo-totals.js';
 import {initPromoCheckout,refreshPromoTotals,checkoutPromoCode,initWelcomeOffer} from './welcome-promo.js';
 import './ui-icons.js';
 import { googleSignInButton, bindGoogleSignIn } from './google-auth.js';
+import { matchesCatalogueQuery } from './catalogue-search.js';
+import publishedPages from '../content/product-pages.json';
 import snapshot from '../content/catalogue-snapshot.json';
 import { supabase, getCurrentProfile, friendlyError } from './supabase.js';
 import { openRazorpayCheckout } from './razorpay.js';
 import { matchingSampleOrder } from './order-recovery.js';
 import { productImageMarkup, bindProductImageFallbacks } from './product-art.js';
-import { SAMPLE_COUNT, SAMPLE_PRICE, SAMPLE_STORAGE_KEY, SAMPLE_CATEGORIES, sampleRange, sampleLabel, isSampleProduct, fillSamples, normaliseSelection, toggleSample, resolveSampleIds, sampleTotals } from './sample-box-model.js';
+import { sampleByCode, sampleLinkState, SAMPLE_COUNT, SAMPLE_PRICE, SAMPLE_STORAGE_KEY, SAMPLE_CATEGORIES, sampleRange, sampleLabel, isSampleProduct, fillSamples, normaliseSelection, toggleSample, resolveSampleIds, sampleTotals } from './sample-box-model.js';
 
 const $ = selector => document.querySelector(selector);
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const familyPatterns = { floral: /rose|geranium|lavender|cherry blossom|ylang|chamomile|floral/i, woody: /wood|oud|cedar|amber|patchouli|vetiver|oak|leather|birch|balsam|tobacco/i, fresh: /breeze|linen|tea|bamboo|aqua|bergamot|lemongrass|orange|green|fresh/i, sweet: /vanilla|spice|cinnamon|fruit|peach|apple|honey|coffee|bread|gumdrop|pineapple|strawberry|gourmand|litchi/i };
 const catalogue = snapshot.products.filter(isSampleProduct).sort((a, b) => a.name.localeCompare(b.name, 'en'));
+const rupees = amount => '₹' + amount.toLocaleString('en-IN');
+const delivered = rupees(SAMPLE_PRICE + BASE_SHIPPING);
+$('#sample-price').textContent = rupees(SAMPLE_PRICE);
+$('#sample-shipping').textContent = rupees(BASE_SHIPPING);
+$('#sample-total').textContent = delivered;
+let requestedCode = new URL(location.href).searchParams.get('fragrance');
 let range = 'all';
 let products = [...catalogue], selection = [], filter = 'all', query = '', visibleCount = 12, toastTimer, profile = null, addresses = [], authCreate = false, pendingOrder = null, requestSignature = '', requestId = null;
 try { selection = normaliseSelection(JSON.parse(localStorage.getItem(SAMPLE_STORAGE_KEY) || '[]'), products); } catch { /* An empty draft is safe. */ }
@@ -28,6 +36,7 @@ function toast(message) {
   toastTimer = setTimeout(() => $('#sample-toast').classList.remove('show'), 4500);
 }
 function persistSelection() {
+  if (!selection.length) requestedCode = null;
   recordSamples(selection);
   pendingOrder = null; requestSignature = ''; requestId = null;
   try { localStorage.setItem(SAMPLE_STORAGE_KEY, JSON.stringify(selection)); } catch { toast('Please keep this page open: your browser could not save your selection.'); }
@@ -36,6 +45,7 @@ const sampleIdentity = p => `${p.name} · ${sampleLabel(p)} (${p.sku})`;
 function selectedProducts() { return selection.map(sku => products.find(product => product.sku === sku)).filter(Boolean); }
 function renderSelection() {
   const items = selectedProducts(), count = items.length;
+  renderSampleRequest();
   $('#sample-counter').textContent = `${count} / ${SAMPLE_COUNT}`;
   $('#sample-progress-fill').style.width = `${count / SAMPLE_COUNT * 100}%`;
   $('.sample-progress').setAttribute('aria-valuenow', String(count));
@@ -47,7 +57,7 @@ function renderSelection() {
   $('#sample-review').textContent = left ? 'View box ↓' : 'Review & checkout ↓';
 
   $('#sample-checkout').disabled = Boolean(left);
-  $('#sample-checkout').textContent = left ? `Choose ${left} more to check out` : 'Checkout · ₹1,049 →';
+  $('#sample-checkout').textContent = left ? `Choose ${left} more to check out` : `Checkout · ${delivered} →`;
   $('.sample-edit').textContent = left ? '↑ Choose fragrances' : '↑ Change my picks';
   $('#sample-clear').hidden = count === 0;
   $('#sample-selection-status').textContent = left ? '' : 'To swap a scent, remove one first.';
@@ -56,8 +66,7 @@ function matchingSamples() {
   return products.filter(product => {
     if (range !== 'all' && sampleRange(product) !== range) return false;
     const text = `${product.name} ${product.description || ''}`;
-    const searchText = `${product.sku} ${sampleLabel(product)} ${product.collection || ''} ${text}`.toLowerCase();
-    return (!query || searchText.includes(query)) && (filter === 'all' || familyPatterns[filter].test(text));
+    return matchesCatalogueQuery(product, query) && (filter === 'all' || familyPatterns[filter].test(text));
   });
 }
 function renderProducts() {
@@ -80,23 +89,78 @@ function renderProducts() {
   bindProductImageFallbacks($('#sample-products'));
 }
 function updateSelection(sku) {
-  try { selection = toggleSample(selection, sku, products); persistSelection(); renderSelection(); renderProducts(); }
+  try {
+    selection = toggleSample(selection, sku, products);
+    if (sku === requestedCode && !selection.includes(sku)) requestedCode = null;
+    persistSelection(); renderSelection(); renderProducts();
+  }
   catch (error) { $('#sample-selection-status').textContent = error.message; toast(error.message); }
 }
 function applyDeepLink() {
+  if (!requestedCode) return;
+  const {state, product} = sampleLinkState(requestedCode, selection, products);
+  if (!product) return;
+  requestedCode = product.sku;
+  range = sampleRange(product);
+  if (state === 'add') {
+    selection = [...selection, product.sku];
+    persistSelection();
+  }
+  // Refresh must never reverse a removal or fill a slot without permission.
   const url = new URL(location.href);
-  const sku = url.searchParams.get('fragrance');
-  const selected = products.find(p => p.sku === sku);
-  if (selected) {
-    range = sampleRange(selected);
-    // A refresh must not re-add an item the customer has just removed.
+  if (url.searchParams.has('fragrance')) {
     url.searchParams.delete('fragrance');
     history.replaceState(history.state, '', url);
   }
-  if (!sku || selection.includes(sku) || !products.some(product => product.sku === sku)) return;
-  if (selection.length < SAMPLE_COUNT) { selection.push(sku); persistSelection(); toast(`${selected.name} added · ${selection.length} of 7 selected`); }
-  else toast('Your saved box is full. Remove a fragrance to add another.');
 }
+
+function renderSampleRequest() {
+  const panel = $('#sample-request'), extra = $('#sample-add-request');
+  panel.hidden = !requestedCode;
+  extra.hidden = true;
+  if (!requestedCode) return;
+  const {state, product} = sampleLinkState(requestedCode, selection, products);
+  const action = $('#sample-request-action'), status = $('#sample-request-status');
+  action.href = '#your-box';
+  action.textContent = 'Review picks';
+  if (state === 'unavailable') {
+    const perfume = snapshot.products.find(p => p.active !== false && /^FO-/i.test(p.sku) && p.sku === requestedCode.toUpperCase());
+    status.textContent = perfume ? `${perfume.sku} is a perfume concentrate and is outside this box.` : 'This code is unavailable in the Discovery Box.';
+    action.href = '/wholesale-fragrance-oils.html?intent=sample' + (perfume ? '&sku=' + encodeURIComponent(perfume.sku) : '') + '#quote';
+    action.textContent = 'Ask about a trial';
+  } else if (state === 'selected') {
+    status.textContent = `${product.name} · ${product.sku} is in your box.`;
+  } else if (state === 'full') {
+    status.textContent = `Your box is full. Remove one sample to add ${product.name} · ${product.sku}.`;
+  } else {
+    status.textContent = `You have room for ${product.name} · ${product.sku}.`;
+    extra.textContent = `Add ${product.sku} to my box`;
+    extra.hidden = false;
+  }
+}
+
+$('#sample-add-request').addEventListener('click', () => {
+  applyDeepLink();
+  renderSelection(); renderProducts();
+  $('#your-box').focus({preventScroll:true});
+});
+
+const reorderForm = $('#sample-reorder-form');
+const reorderCode = $('#sample-reorder-code'), reorderResult = $('#sample-reorder-result');
+reorderForm.hidden = false;
+reorderCode.addEventListener('input', () => reorderResult.replaceChildren());
+reorderForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const product = sampleByCode(reorderCode.value, products);
+  if (!product || !Object.hasOwn(publishedPages, product.sku)) {
+    reorderResult.textContent = 'No exact match available. Check the letters and numbers or browse the catalogue.';
+    return;
+  }
+  const link = document.createElement('a');
+  link.href = publishedPages[product.sku];
+  link.textContent = `${sampleIdentity(product)} · View packs and prices →`;
+  reorderResult.replaceChildren(link);
+});
 async function loadProducts() {
   if (supabase) {
     try {
@@ -111,7 +175,8 @@ async function loadProducts() {
       }
     } catch { /* Browsing the supplied catalogue remains available; checkout checks live stock again. */ }
   }
-  applyDeepLink(); renderSelection(); renderProducts();
+  if (requestedCode && !sampleByCode(requestedCode, catalogue)) applyDeepLink();
+  renderSelection(); renderProducts();
 }
 function authDialog() {
   authCreate = false; updateAuthForm(); $('#sample-auth-dialog').showModal();
@@ -257,6 +322,6 @@ const heroImage = $('#sample-hero-image');
 const fallbackHero = () => { heroImage.hidden = true; $('.sample-art-fallback').hidden = false; };
 heroImage.addEventListener('error', fallbackHero, { once: true });
 if (heroImage.complete && !heroImage.naturalWidth) fallbackHero();
-renderSelection(); renderProducts(); loadProducts();
+applyDeepLink(); renderSelection(); renderProducts(); loadProducts();
 
 initPromoCheckout(document.querySelector('#sample-delivery-form'),{subtotal:()=>sampleTotals().subtotal,shipping:()=>BASE_SHIPPING,sample:true});

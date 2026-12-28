@@ -5,6 +5,7 @@ export default {
   "category": "Wholesale buying",
   "readTime": "3 min read",
   "published": "2026-11-06",
+  "updated": "2026-12-28",
   "description": "Work out how much candle fragrance oil to order, compare a 500 g pack with your batch needs and calculate the rupee cost per candle from a supplier quote.",
   "image": "/assets/products/candle-8.webp",
   "imageAlt": "Orange Cinnamon candle fragrance oil",
@@ -18,14 +19,20 @@ export default {
     {
       "id": "cost-per-candle",
       "title": "What does the fragrance cost per candle?",
-      "html": "<p>For a single-oil order, divide the amount you pay for the delivered pack by its net weight in grams. Multiply by the grams of oil in one candle. This shows how much of your cash outlay goes into each pour. Keep GST and delivery as separate lines so you can compare quotations on the same basis.</p>\n          <p>For example, on 5 November 2026 our <a href=\"/fragrance-c-008-orange-cinnamon.html\">Orange Cinnamon candle fragrance oil (C-008)</a> showed ₹990 before GST for 500 g, or ₹1,168.20 including GST. At the 10 g example weight, the oil is ₹19.80 per candle before GST. If delivery for that single pack were ₹100, the amount paid would be ₹1,268.20. Dividing by 500 and multiplying by 10 gives <strong>₹25.36 per candle including GST and that example delivery charge</strong>.</p>\n          <p>For current single-pack totals, <a href=\"/500g-candle-fragrance-oils.html\">compare delivered prices for 500 g candle fragrance oils</a>. These figures cover the oil that goes into one candle. Record the extra oil used for tests and losses separately when you cost the whole run.</p>"
+      "html": "<p>For a single-oil order, divide the amount you pay for the delivered pack by its net weight in grams. Multiply by the grams of oil in one candle. This shows how much of your cash outlay goes into each pour. Keep GST and delivery as separate lines so you can compare quotations on the same basis.</p>\n          <p>Take <a href=\"/fragrance-c-039-vanilla-candle.html\">Vanilla Candle C-039</a> as a worked example. On 28 December 2026 the 500 g price was ₹585 before GST. Adding ₹105.30 GST and ₹170 shipping brings one pack to ₹860.30 delivered within India. The delivered cost for a 10 g pour is ₹860.30 ÷ 500 × 10 = <strong>₹17.21</strong>, rounded at the end. The 10 g figure belongs to this example, so use the weight from your own tested recipe.</p>\n          <p>For 54 pours, calculate the full 540 g cost before rounding. At that same delivered rate it is ₹929.12. This includes the oil used from your shelf. It differs from the ₹860.30 you need to spend today on the new pack. Add test pours and transfer losses separately.</p>\n          <p>Still choosing a scent? <a href=\"/sample-box.html?fragrance=C-039#build-your-box\">Start a seven-scent box with C-039</a>. Write the code, batch and wax on the trial sheet. After testing, <a href=\"/sample-box.html#reorder\">look up the exact code</a> before selecting a larger pack. For a repeat order, confirm the current batch with the supplier.</p>\n          <p>For current single-pack totals, <a href=\"/500g-candle-fragrance-oils.html\">compare delivered prices for 500 g candle fragrance oils</a>. These figures cover the oil that goes into one candle. Record the extra oil used for tests and losses separately when you cost the whole run.</p>"
     },
     {
       "id": "quote-request",
       "title": "What should you send with a wholesale enquiry?",
-      "html": "<p>Copy this note and fill in the amounts from your batch record.</p>\n          <div class=\"journal-callout\"><p>“I’m ordering [product name and code] for [number] candles. My batch needs [grams] of this oil after allowing for the stock I have. Please quote available pack sizes for delivery to PIN [code], with GST and freight shown separately. I need the oil by [date]. Please confirm stock, expected dispatch, estimated delivery and the product guidance available for this oil in candles.”</p></div>\n          <p>Find the product code in the <a href=\"/candle-fragrances.html\">candle fragrance catalogue</a> and <a href=\"/#contact\">send your wholesale enquiry</a>. Keep the dated quotation with your batch record so the next reorder starts with the figures you actually used.</p>"
+      "html": "<p>Copy this note and fill in the amounts from your batch record.</p>\n          <div class=\"journal-callout\"><p>“I’m ordering [product name and code] for [number] candles. My batch needs [grams] of this oil after allowing for the stock I have. Please quote available pack sizes for delivery to PIN [code], with GST and freight shown separately. I need the oil by [date]. Please confirm stock, expected dispatch, estimated delivery and the product guidance available for this oil in candles.”</p></div>\n          <p>Find the product code in the <a href=\"/candle-fragrances.html\">candle fragrance catalogue</a> and <a href=\"/wholesale-fragrance-oils.html?collection=candle#quote\">send your wholesale enquiry</a>. Keep the dated quotation with your batch record so the next reorder starts with the figures you actually used.</p>"
     }
   ],
+  "cta": {
+    "title": "Ready to price your batch?",
+    "description": "Send your candle oil code, required weight and PIN for a delivered quotation.",
+    "href": "/wholesale-fragrance-oils.html?collection=candle#quote",
+    "label": "Request a candle oil quote"
+  },
   "takeaway": "For the 54-candle example, the reorder is 486 g. Recalculate for each fragrance whenever the order size, formula or stock on hand changes.",
   "author": "Naman Sansi"
 };

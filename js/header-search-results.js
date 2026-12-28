@@ -1,5 +1,6 @@
 import snapshot from '../content/catalogue-snapshot.json' with {type:'json'};
-import {collectionForProduct,namedCollection,matchesCatalogueQuery,resultListing} from './catalogue-search.js';
+import {collectionForProduct,namedCollection,searchCatalogue,resultListing,searchPack,searchProductUrl} from './catalogue-search.js';
+import {packPricing,packLabel} from './product-pricing.js';
 import {productDisplayName} from './product-identity.js';
 import {productDetailUrl} from './product-links.js';
 import {productImageMarkup,bindProductImageFallbacks} from './product-art.js';
@@ -12,12 +13,27 @@ export async function refreshSearchCatalogue(){
  const {data,error}=await loadPublicCatalogue();
  if(error||!data?.length)return;
  const defaults=new Map(products.map(product=>[product.sku,product]));
- products=data.map(product=>({...product,image_url:product.image_url||defaults.get(product.sku)?.image_url||null}));
+ products=data.map(product=>{
+  const local=defaults.get(product.sku);
+  return {...product,image_url:product.image_url||local?.image_url||null,kind:product.kind||local?.kind,family:product.family||local?.family};
+ });
 }
 
-function urlFor(product){
- const catalogueUrl=collectionForProduct(product)?.path;
- return catalogueUrl?productDetailUrl(product,catalogueUrl):'/#contact';
+function resultMarkup(product,kg){
+ const collection=collectionForProduct(product);
+ const path=productDetailUrl(product,collection?.path||'/all-products.html');
+ const label=product.category==='essential-oil' ? product.kind||'Ingredient'
+  : product.category==='fragrance-oil' ? 'Perfume concentrate'
+  : product.category==='soap-detergent' ? 'Soap & detergent'
+  : product.category==='agarbatti' ? (/^DH-/.test(product.sku)?'Dhoop':'Agarbatti') : 'Candle';
+ const rate=Number(product.price_per_kg??product.price);
+ const price=Number.isFinite(rate)&&rate>0 ? '₹'+packPricing(rate,kg).total.toLocaleString('en-IN',{maximumFractionDigits:2}) : '';
+ return `<a class="search-res-item" href="${esc(searchProductUrl(path,kg))}">
+  ${productImageMarkup(product,{className:'search-res-thumb',width:52,height:52})}
+  <span class="search-res-info"><span class="search-res-title">${esc(productDisplayName(product))}</span>
+  <span class="search-res-meta">${esc(product.sku)} · ${esc(label)}</span></span>
+  ${price?`<span class="search-res-price">${price}<br><small>${packLabel(kg)} incl. GST</small></span>`:''}
+ </a>`;
 }
 
 export function renderHeaderSearchResults(results,query){
@@ -27,9 +43,9 @@ export function renderHeaderSearchResults(results,query){
   results.innerHTML='<a class="search-res-view-all" href="'+collection.path+'">Browse '+esc(collection.label)+' ↗︎</a>';
   return;
  }
- const matches=products.filter(product=>matchesCatalogueQuery(product,q))
-  .sort((a,b)=>Number(b.name.toLowerCase().startsWith(q))-Number(a.name.toLowerCase().startsWith(q)));
- results.innerHTML=matches.length?matches.slice(0,7).map(p=>'<a class="search-res-item" href="'+urlFor(p)+'">'+productImageMarkup(p,{className:'search-res-thumb',width:52,height:52})+'<span class="search-res-info"><span class="search-res-title">'+esc(productDisplayName(p))+'</span><span class="search-res-meta">'+esc(p.category==='soap-detergent'?'Soap & detergent':p.category==='essential-oil'?'Essential oils & ingredients':p.category==='fragrance-oil'?'Fragrance oils':p.category==='agarbatti'?'Agarbatti & dhoop':p.category==='candle'?'Candle fragrance':p.category||'Fragrance')+'</span></span><span class="search-res-price">'+'₹'+Number(p.price_per_kg??p.price).toLocaleString('en-IN')+'<small>/ kg</small></span></a>').join(''):'<div class="search-res-empty"><p>No matches for “'+esc(query)+'”. Try a different note or ask our team.</p><a href="/#contact">Help me find a fragrance ↗︎</a></div>';
+ const matches=searchCatalogue(products,q);
+ const kg=searchPack(q)??0.5;
+ results.innerHTML=matches.length?matches.slice(0,7).map(product=>resultMarkup(product,kg)).join(''):'<div class="search-res-empty"><p>No matches for “'+esc(query)+'”. Try a different note or ask our team.</p><a href="/wholesale-fragrance-oils.html#quote">Help me find a fragrance ↗︎</a></div>';
  bindProductImageFallbacks(results);
  if(matches.length)results.insertAdjacentHTML('beforeend','<a class="search-res-view-all" href="'+esc(resultListing(matches,q))+'">Explore matching fragrances ↗︎</a>');
 }

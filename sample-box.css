@@ -16,3 +16,34 @@
 }
 .sample-kit-alternative{max-width:360px;margin:16px 0 0;font-size:13px;line-height:1.65}
 .sample-kit-alternative a{color:#1d603a;font-weight:650;text-decoration:underline;text-underline-offset:2px}
+
+/* Box totals, product hand-off and repeat orders */
+.sample-page .sample-selection-price {display:grid;gap:7px;margin:18px 0}
+.sample-page .sample-selection-price > div {display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+.sample-page .sample-selection-price > div:last-child {border-top:1px solid #becbb7;padding-top:10px}
+.sample-page .sample-selection-price span {font:400 14px/1.45 var(--sans)}
+.sample-page .sample-selection-price strong {font:600 16px/1.4 var(--sans)}
+.sample-page .sample-selection-price [id] {font-variant-numeric:tabular-nums}
+.sample-page .sample-selection-help a,.sample-request a,.sample-reorder a,.sample-page .sample-kit-alternative a {
+  color:#174c37;text-decoration:underline;text-underline-offset:3px;font-weight:600
+}
+.sample-request:not([hidden]) {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;background:#e6ecdf;padding:6px 16px;border-radius:6px;margin-bottom:16px}
+.sample-request p,.sample-reorder p {font:400 15px/1.5 var(--sans);color:#254633}
+.sample-request a,.sample-reorder #sample-reorder-result a,.sample-page #sample-review {display:inline-flex;align-items:center;min-height:44px}
+.sample-reorder {display:grid;grid-template-columns:1fr 1fr;gap:32px;background:var(--sample-sage);padding:clamp(26px,5vw,74px) 7%;align-items:center;scroll-margin-top:90px}
+.sample-reorder h2 {font:500 clamp(36px,4vw,56px)/1.12 var(--display);margin:0 0 12px}
+.sample-reorder p {max-width:52ch}
+.sample-reorder label {font:600 15px/1.4 var(--sans)}
+.sample-reorder form > div {display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sample-reorder input,.sample-reorder button {border:1px solid #617862;border-radius:6px;font:500 16px/1.35 var(--sans);padding:12px 16px;min-height:48px}
+.sample-reorder input {flex:1;min-width:min(9rem,100%);background:white;color:#163f2f}
+.sample-reorder button {background:#163f2f;color:white;cursor:pointer}
+.sample-reorder #sample-reorder-result:not(:empty) {margin-top:10px}
+.sample-page .sample-builder .sample-selected li>button,.sample-page .sample-builder .sample-filters button,.sample-page .sample-selection .sample-clear,.sample-page .sample-selection .sample-team-link {min-width:44px;min-height:44px}
+.sample-page :is(.sample-builder,.sample-reorder) :is(input,a,button):focus-visible {outline:3px solid #185639;outline-offset:3px;scroll-margin-block:90px}
+.sample-page .sample-summary #sample-review:focus-visible {outline-color:white}
+@media(max-width:720px){
+  .sample-reorder {grid-template-columns:minmax(0,1fr);gap:20px}
+  .sample-page .sample-builder .sample-summary {flex-wrap:wrap;gap:0 8px}
+  .sample-page .sample-hero .sample-hero-price {flex-wrap:wrap;gap:10px}
+}

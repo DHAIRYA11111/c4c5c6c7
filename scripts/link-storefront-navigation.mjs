@@ -2,26 +2,30 @@ import {readFile, readdir, writeFile} from 'node:fs/promises';
 
 
 const root = new URL('../', import.meta.url);
-const links = [
+const collections = [
   ['/all-products.html', 'All products'],
   ['/candle-fragrances.html', 'Candle fragrances'],
+  ['/fragrance-oils.html', 'Perfume oils'],
   ['/agarbatti-fragrances.html', 'Agarbatti &amp; dhoop'],
   ['/soap-detergent-cosmetic-fragrances.html', 'Soap &amp; detergent'],
-  ['/fragrance-oils.html', 'Fragrance oils'],
-  ['/essential-oils.html', 'Essential oils'],
-  ['/#sample-packs', 'Sample packs &amp; boxes'],
+  ['/essential-oils.html', 'Essential oils &amp; ingredients'],
   ['/#scent-finder', 'Find your fragrance'],
-  ['/journal.html', 'The journal'],
-  ['/#about', 'Our story'],
-  ['/wholesale-fragrance-oils.html', 'Wholesale &amp; bulk']
+  ['/#sample-packs', 'Sample packs &amp; boxes']
+];
+const links = [
+  ['/sample-box.html', 'Samples'],
+  ['/wholesale-fragrance-oils.html', 'Wholesale'],
+  ['/journal.html', 'Guides'],
+  ['/#about', 'Our story']
 ];
 
 function renderNav(file) {
-  const items = links.map(([href, label, badge]) => {
+  const render = ([href, label]) => {
     const current = href === '/' + file ? ' aria-current="page"' : '';
-    return `<a href="${href}"${current}>${label}${badge ? ` <small class="spa-nav-price">${badge}</small>` : ''}</a>`;
-  }).join('');
-  return `<!-- SPA_NAV_START --><div class="spa-nav" data-storefront-nav><button class="spa-nav-toggle" type="button" aria-expanded="false" aria-controls="spa-primary-navigation"><span class="spa-nav-icon" aria-hidden="true"></span>Menu</button><nav class="spa-primary-nav" id="spa-primary-navigation" aria-label="Main navigation">${items}</nav></div><!-- SPA_NAV_END -->`;
+    return `<a href="${href}"${current}>${label}</a>`;
+  };
+  const shop = `<details class="spa-shop"><summary>Shop by use</summary><div>${collections.map(render).join('')}</div></details>`;
+  return `<!-- SPA_NAV_START --><div class="spa-nav" data-storefront-nav><button class="spa-nav-toggle" type="button" aria-expanded="false" aria-controls="spa-primary-navigation"><span class="spa-nav-icon" aria-hidden="true"></span>Menu</button><nav class="spa-primary-nav" id="spa-primary-navigation" aria-label="Main navigation">${shop}${links.map(render).join('')}</nav></div><!-- SPA_NAV_END -->`;
 }
 
 const oldNav = /<nav\b[^>]*aria-label="Main navigation"[^>]*>[\s\S]*?<\/nav>/;

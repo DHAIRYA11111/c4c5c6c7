@@ -77,6 +77,7 @@ for(const [file,html]of htmlByFile){
        const variantPath = packLandingPath('/'+file, kg).slice(1);
        const landing = await readFile(path.join(root, variantPath), 'utf8');
        const price = landing.match(/data-pack-total>₹([\d,.]+)/)?.[1];
+       required(variantPath, landing.includes(`quantity=${kg}#quote`), 'wholesale quantity differs from selected pack');
        required(variantPath, Number(price?.replaceAll(',', '')) === packPricing(p.price_per_kg, kg).total, 'initial price differs from checkout');
        required(variantPath, landing.includes(`<option value="${kg}" selected>`) && landing.includes(`name="pack" value="${kg}"`), 'wrong pack selected in initial HTML');
        required(variantPath, landing.includes(`rel="canonical" href="${base}/${file}"`), 'pack landing canonical mismatch');
