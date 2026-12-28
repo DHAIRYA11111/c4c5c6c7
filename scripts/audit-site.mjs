@@ -21,6 +21,12 @@ if(new Set(sitemapUrls).size!==sitemapUrls.length)errors.push('sitemap: duplicat
 const inventoryIds=new Set();for(const p of snapshot.products){if(inventoryIds.has(p.sku))errors.push('duplicate SKU '+p.sku);inventoryIds.add(p.sku);}
 const required=(file,condition,message)=>{if(!condition)errors.push(file+': '+message);};
 for(const [file,html]of htmlByFile){
+ if (file === 'index.html') {
+  // Catch homepage styles accidentally bundled into a different page.
+  const sheets = [...html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="(\.?\/assets\/[^"]+\.css)"/g)];
+  const css = (await Promise.all(sheets.map(m => readFile(path.join(root, m[1]), 'utf8')))).join('\n');
+  required(file, html.includes('class="maker-actions"') && css.includes('.maker-actions') && css.includes('.maker-intro'), 'missing homepage shopping controls or CSS');
+ }
  const isIndexable=indexable.includes(file);
  required(file,/<html[^>]*lang="en-IN"/.test(html),'language missing');
  required(file,/<title>[^<]+<\/title>/.test(html),'title missing');

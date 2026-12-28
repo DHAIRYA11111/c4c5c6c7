@@ -25,3 +25,58 @@
     contain-intrinsic-block-size: auto 780px;
   }
 }
+
+/* This row is always available, independently of the rotating offers. */
+.maker-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  padding: clamp(1.25rem, 2.35vw, 2.5rem) 5%;
+  background: #faf9f3;
+  color: #123c2b;
+}
+.maker-intro h1 {
+  font: 600 clamp(1.875rem, 2.65vw, 2.875rem)/1.08 var(--display);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.maker-intro p {
+  margin-top: .45rem;
+  font: 400 1rem/1.5 var(--sans);
+  color: #43594d;
+}
+.maker-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .625rem;
+  flex-shrink: 0;
+  max-width: 100%;
+}
+.maker-actions a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 46px;
+  padding: .75rem 1rem;
+  border: 1px solid #547260;
+  border-radius: 6px;
+  color: #123c2b;
+  font: 600 .9375rem/1.35 var(--sans);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.maker-actions a:first-child { background: #123c2b; border-color: #123c2b; color: white; }
+.maker-actions a:hover { background: #24563e; color: white; }
+.maker-actions a:focus-visible { outline: 3px solid #845821; outline-offset: 3px; }
+@media (max-width: 74rem) {
+  .maker-intro { flex-direction: column; text-align: center; gap: 1rem; }
+  .maker-actions { justify-content: center; }
+}
+@media (max-width: 40rem) {
+  .maker-intro { padding: 1.25rem 5% 1rem; }
+  .maker-intro p { display: none; }
+  .maker-actions { width: 100%; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: .5rem; }
+  .maker-actions a { padding: .625rem .375rem; font-size: .9rem; }
+  .maker-actions a:last-child { grid-column: 1/-1; }
+}
