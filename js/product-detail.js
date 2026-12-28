@@ -23,6 +23,9 @@ function updatePack() {
  document.querySelector('[data-pack-heading]').textContent = label.toUpperCase() + ' PACK';
  document.querySelector('[data-pack-label]').textContent = label;
  document.querySelector('[data-pack-total]').textContent = money(price.total);
+ document.querySelector('[data-pack-delivered]').textContent=money(price.total+shippingCharge(Math.round(kg*1000)));
+ document.querySelector('[data-sticky-pack]').textContent=label;
+ document.querySelector('[data-sticky-price]').textContent=money(price.total+shippingCharge(Math.round(kg*1000)))+' delivered';
  document.querySelector('[data-pack-shipping]').textContent = money(shippingCharge(Math.round(kg * 1000)));
  document.querySelector('[data-pack-base]').textContent = money(price.base);
  for (const pack of quickPacks) {
@@ -127,3 +130,8 @@ shareButton?.addEventListener('click', async () => {
     shareButton.disabled = false;
   }
 });
+
+const sticky=document.querySelector('[data-sticky-buy]');
+const purchase=document.querySelector('.product-purchase');
+const stickyAllowed=()=>!unavailable&&!document.querySelector('dialog[open], [data-analytics-consent]')&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'');
+if(sticky&&purchase){const observer=new IntersectionObserver(([entry])=>{sticky.hidden=entry.isIntersecting||entry.boundingClientRect.top>0||!stickyAllowed();});observer.observe(purchase);document.addEventListener('focusin',()=>{sticky.hidden=true;});new MutationObserver(()=>{if(!stickyAllowed())sticky.hidden=true;}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});document.querySelector('[data-sticky-action]').onclick=()=>{document.querySelector('[data-product-buy]')?.requestSubmit();};}

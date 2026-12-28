@@ -1,71 +1,22 @@
-const form = document.querySelector('#wholesale-quote-form');
-const product = document.querySelector('#quote-product');
-const collection = document.querySelector('#quote-collection');
-const choices = Array.from(product.options);
-const application = document.querySelector('#quote-application');
-const result = document.querySelector('#quote-result');
-const message = document.querySelector('#quote-message');
-const status = document.querySelector('#quote-status');
-function selectProduct() {
-  const selected = product.selectedOptions[0];
-  application.value = selected?.dataset.application || '';
-}
-function filterProducts(selectedSku) {
-  const available = choices.filter(option =>
-    !option.value || !collection.value || option.dataset.collection === collection.value
-  );
-  product.replaceChildren(...available);
-  product.value = available.some(option => option.value === selectedSku) ? selectedSku : '';
-}
-const params = new URL(location.href).searchParams;
-const requestedProduct = choices.find(option => option.value && option.value === params.get('sku'));
-const initialCollection = requestedProduct?.dataset.collection || params.get('collection');
-if (Array.from(collection.options).some(option => option.value === initialCollection)) {
-  collection.value = initialCollection;
-}
-filterProducts(requestedProduct?.value);
-selectProduct();
-collection.addEventListener('change', () => {
-  filterProducts(product.value);
-  if (!product.value) application.value = '';
+import {trackEcommerce} from './ecommerce.js';
+const form=document.querySelector('#wholesale-quote-form'),product=document.querySelector('#quote-product'),collection=document.querySelector('#quote-collection'),application=document.querySelector('#quote-application'),intent=document.querySelector('#quote-intent'),quantity=document.querySelector('#quote-quantity'),result=document.querySelector('#quote-result'),message=document.querySelector('#quote-message'),status=document.querySelector('#quote-status');
+const choices=[...product.options];
+let requestId=crypto.randomUUID(),sending=false,received=false;
+const params=new URL(location.href).searchParams;
+function selectProduct(){application.value=product.selectedOptions[0]?.dataset.application||'';}
+function filterProducts(sku){product.replaceChildren(...choices.filter(o=>!o.value||!collection.value||o.dataset.collection===collection.value));product.value=[...product.options].some(o=>o.value===sku)?sku:'';}
+function intentState(){const bulk=intent.value==='quote';quantity.required=bulk;quantity.disabled=!bulk;document.querySelector('[data-quote-quantity]').hidden=!bulk;}
+const requested=choices.find(o=>o.value&&o.value===params.get('sku'));
+const initial=requested?.dataset.collection||params.get('collection');if([...collection.options].some(o=>o.value===initial))collection.value=initial;
+filterProducts(requested?.value);selectProduct();
+if(['quote','sample','documents'].includes(params.get('intent')))intent.value=params.get('intent');intentState();
+collection.addEventListener('change',()=>{filterProducts(product.value);if(!product.value)application.value='';});product.addEventListener('change',selectProduct);intent.addEventListener('change',intentState);
+function draft(){const d=Object.fromEntries(new FormData(form));const lines=['Hello Shiv Prem Agencies,',`Request: ${d.intent}`,`Product: ${product.selectedOptions[0]?.dataset.name||'Help me choose'} ${d.sku||''}`,d.intent==='quote'?`Quantity: ${d.quantity} kg`:'Please confirm available trial sizes or requested documents.',`Application: ${d.application}`,`Delivery PIN: ${d.pin}`,d.notes||'','Please confirm availability, GST-inclusive price, delivery charge and dispatch time.'];message.value=lines.join('\n');document.querySelector('#quote-email').href='mailto:shivpremagencies16@gmail.com?subject='+encodeURIComponent('Fragrance '+d.intent+' request: '+(d.sku||'Help me choose'))+'&body='+encodeURIComponent(message.value);document.querySelector('#quote-whatsapp').href='https://wa.me/919599777465?text='+encodeURIComponent(message.value);return d;}
+form.addEventListener('input',()=>{if(received){requestId=crypto.randomUUID();received=false;const button=form.querySelector('button[type=submit]');button.disabled=false;button.textContent='Send request to our team';}status.textContent='';result.hidden=true;});
+form.addEventListener('submit',async event=>{event.preventDefault();if(sending||received||!form.reportValidity())return;const d=draft();if(!d.email?.trim()&&!d.phone?.trim()){status.textContent='Enter an email address or phone number so our team can reply.';document.querySelector('#quote-email-address').focus();return;}
+ sending=true;const button=form.querySelector('button[type=submit]');button.disabled=true;button.textContent='Sending…';status.textContent='Sending your request…';
+ try{const response=await fetch('/api/wholesale-enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,requestId}),signal:AbortSignal.timeout(15000)});const data=await response.json();if(!response.ok||!data.received)throw new Error(data.error||'Receipt could not be confirmed. Please retry.');received=true;status.textContent='Your request has reached our team. Reference: '+data.reference+'. Keep this reference when following up. This is an enquiry, not an order.';trackEcommerce('generate_lead',{lead_source:'wholesale_form',request_type:d.intent,product_code:d.sku||'unspecified'});button.textContent='Request received';}
+ catch(error){status.textContent=error.name==='TimeoutError'?'Receipt is not confirmed yet. Retry safely or use WhatsApp or email below.':error.message;result.hidden=false;button.textContent='Retry sending request';}
+ finally{sending=false;button.disabled=received;}
 });
-product.addEventListener('change', selectProduct);
-form.addEventListener('input', () => {
-  result.hidden = true;
-  message.value = '';
-  document.querySelector('#quote-email').href = 'mailto:shivpremagencies16@gmail.com';
-  status.textContent = '';
-});
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  if (!form.reportValidity()) return;
-  const selected = product.selectedOptions[0];
-  const data = new FormData(form);
-  const lines = [
-    'Hello Shiv Prem Agencies,', '',
-    `Please confirm a quotation for ${selected.dataset.name} (${selected.value}).`,
-    `Required quantity: ${Number(data.get('quantity'))} kg`,
-    `Intended application: ${data.get('application').trim()}`,
-    `Delivery PIN code: ${data.get('pin')}`,
-    ...(data.get('deadline') ? [`Required-by date: ${data.get('deadline')} (please confirm feasibility)`] : []),
-    ...(data.get('notes').trim() ? ['', `Additional requirements: ${data.get('notes').trim()}`] : []),
-    '', 'Please confirm availability, GST-inclusive pricing, shipping and dispatch time.',
-    'Please confirm availability of any requested product-specific documents or trial options.'
-  ];
-  message.value = lines.join('\n');
-  document.querySelector('#quote-email').href = 'mailto:shivpremagencies16@gmail.com?subject=' +
-    encodeURIComponent(`Wholesale enquiry: ${selected.value}`) + '&body=' + encodeURIComponent(message.value);
-  result.hidden = false;
-  status.textContent = 'Your draft is ready. Copy it or open an email draft to send your request.';
-  message.focus();
-});
-document.querySelector('#quote-copy').addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(message.value);
-    status.textContent = 'Enquiry copied. Paste it into a message to our team.';
-  } catch {
-    message.focus();
-    message.select();
-    status.textContent = 'Select and copy the draft above, or use Open email draft.';
-  }
-});
+document.querySelector('#quote-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(message.value);status.textContent='Draft copied. Send it to our team to request a reply.';}catch{message.focus();message.select();}});

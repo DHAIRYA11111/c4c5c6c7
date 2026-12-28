@@ -26,6 +26,7 @@ for (const product of products) {
       .replace(` data-quick-pack="${kg}"`, ` data-quick-pack="${kg}" aria-current="true"`)
       .replace(/(data-pack-heading>)[^<]+/, '$1' + label.toUpperCase() + ' PACK')
       .replace(/(data-pack-total>)[^<]+/, '$1' + currency.format(price.total))
+      .replace(/(data-pack-delivered>)[^<]+/, '$1' + currency.format(price.total + shippingCharge(Math.round(kg * 1000))))
       .replace(/(data-pack-base>)[^<]+/, '$1' + currency.format(price.base))
       .replace(/(data-pack-label>)[^<]+/, '$1' + label)
       .replace(/(data-pack-shipping>)[^<]+/, '$1' + currency.format(shippingCharge(kg * 1000)))
