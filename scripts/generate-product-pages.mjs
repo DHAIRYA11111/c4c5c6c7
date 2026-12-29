@@ -1,3 +1,4 @@
+import {compactProductTitle} from './seo-titles.mjs';
 import {scentProfile as getScentProfile} from '../js/scent-guide.js';
 import {soapProductParagraphs} from './soap-product-copy.mjs';
 import {productEditorial} from './product-editorial.mjs';
@@ -113,7 +114,8 @@ for(const p of products){
    : `${productSummary} View pack sizes from 500 g to 10 kg and ask for application guidance for this product.`;
  const seo = productSeo[p.sku];
  const matchesProduct = seo?.name === p.name && seo?.category === p.category;
- const title = p.sku === 'EO-013' && p.name === 'Cinnamon Bark Oil' ? 'Cinnamon Bark Oil Wholesale Prices in India | Shiv Prem Agencies' : productDisplayName(p) !== p.name ? `${productDisplayName(p)} Wholesale India | Shiv Prem Agencies` : matchesProduct ? seo.title : fallbackTitle;
+ const originalTitle = p.sku === 'EO-013' && p.name === 'Cinnamon Bark Oil' ? 'Cinnamon Bark Oil Wholesale Prices in India | Shiv Prem Agencies' : productDisplayName(p) !== p.name ? `${productDisplayName(p)} Wholesale India | Shiv Prem Agencies` : matchesProduct ? seo.title : fallbackTitle;
+ const title = compactProductTitle(originalTitle);
  const meta = matchesProduct ? seo.description : fallbackMeta;
  const sampleGuidance = isSampleProduct(p)
    ? 'The <a href="/sample-box.html">Discovery Box</a> includes seven 10 ml fragrance samples.'

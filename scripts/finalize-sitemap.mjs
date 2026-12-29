@@ -22,6 +22,7 @@ editorialDates.set('wholesale-fragrance-oils.html', '2026-12-24');
 editorialDates.set('500g-candle-fragrance-oils.html', '2026-12-13');
 editorialDates.set('candle-fragrances.html', '2026-12-13');
 editorialDates.set('soap-detergent-cosmetic-fragrances.html', '2026-12-29');
+editorialDates.set('journal.html', '2026-12-29');
 const imageUses = new Map();
 const pages = [];
 
