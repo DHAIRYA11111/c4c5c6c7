@@ -18,7 +18,7 @@ for (const file of ['index','journal','agarbatti-fragrances','fragrance-oils','f
 }
 editorialDates.set('christmas-candle-fragrance-kit.html', '2026-12-12');
 editorialDates.set('sample-box.html', '2026-12-14');
-editorialDates.set('wholesale-fragrance-oils.html', '2026-12-24');
+editorialDates.set('wholesale-fragrance-oils.html', '2026-12-29');
 editorialDates.set('500g-candle-fragrance-oils.html', '2026-12-13');
 editorialDates.set('candle-fragrances.html', '2026-12-13');
 editorialDates.set('soap-detergent-cosmetic-fragrances.html', '2026-12-29');

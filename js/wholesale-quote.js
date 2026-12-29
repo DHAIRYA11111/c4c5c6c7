@@ -1,3 +1,4 @@
+import {setupCatalogue} from './wholesale-catalogue.js';
 import {trackEcommerce} from './ecommerce.js';
 import {PACK_SIZES_KG, packLabel, packPricing, packLandingPath} from './product-pricing.js';
 import {shippingCharge} from './shipping.js';
@@ -135,3 +136,17 @@ field('copy').addEventListener('click', async () => {
   } catch { message.focus(); message.select(); }
 });
 button.disabled = false;
+
+// Reuse the form without reloading the page or dropping buyer contact details.
+setupCatalogue(document.querySelector('.bulk-list'), (sku, type, weight) => {
+  const choice = choices.find(option => option.value === sku);
+  if (sending || !choice) return;
+  collection.value = choice.dataset.collection;
+  filterProducts(sku);
+  intent.value = type;
+  if (type === 'quote') quantity.value = weight;
+  selectProduct();
+  intent.dispatchEvent(new Event('input', {bubbles: true}));
+  intent.focus({preventScroll: true});
+  document.getElementById('quote').scrollIntoView({block: 'start'});
+});
