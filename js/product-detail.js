@@ -119,7 +119,8 @@ const shareButton = document.querySelector('[data-product-share]');
 shareButton?.addEventListener('click', async () => {
   const status = document.querySelector('[data-share-status]');
   const linkField = document.querySelector('[data-share-link]');
-  const url = new URL(packLandingPath(canonicalPath, parsePack(selector.value)), location.origin).href;
+  const selected = parsePack(selector.value);
+  const url = new URL(packLandingPath(canonicalPath, selected), location.origin).href;
   const name = document.querySelector('h1')?.textContent.trim() || 'Shiv Prem Agencies';
   status.textContent = '';
   linkField.hidden = true;
@@ -127,7 +128,7 @@ shareButton?.addEventListener('click', async () => {
   try {
     if (navigator.share) {
       try {
-        await navigator.share({ title: name + ' | Shiv Prem Agencies', url });
+        await navigator.share({ title: name + ' · ' + packLabel(selected) + ' | Shiv Prem Agencies', url });
         return;
       } catch (error) {
         if (error.name === 'AbortError') return;

@@ -134,3 +134,14 @@ form[data-product-buy]{display:inline-block}form[data-product-buy] button{font:i
   .product-portrait > p { margin:6px 10px; letter-spacing:.02em; }
   .product-header .product-brand { gap:6px; font-size:clamp(.9rem,4.4vw,1.25rem); }
 }
+.product-bottle-compare {
+  display: inline-block;
+  margin: 12px 0 4px;
+  padding-block: 10px;
+  color: #204735;
+  line-height: 1.5;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.product-bottle-compare:hover { text-decoration-thickness: 2px }
+.product-bottle-compare:focus-visible { outline: 3px solid #648658; outline-offset: 3px }

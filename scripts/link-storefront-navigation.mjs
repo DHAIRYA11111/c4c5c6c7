@@ -13,6 +13,7 @@ const collections = [
   ['/#sample-packs', 'Sample packs &amp; boxes']
 ];
 const links = [
+  ['/100ml-fragrance-oils.html', '100 ml bottles'],
   ['/sample-box.html', 'Samples'],
   ['/wholesale-fragrance-oils.html', 'Wholesale'],
   ['/journal.html', 'Guides'],

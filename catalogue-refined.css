@@ -389,3 +389,18 @@ body[data-catalogue] :focus-visible{outline:2px solid #008742;outline-offset:5px
   cursor: pointer;
 }
 .catalogue-page .bottle-quantity button:disabled { opacity: .48; cursor: default; }
+
+/* Make pack comparisons and quotes distinguishable from pricing notes. */
+.catalogue-page .catalogue-heading > p {
+  color: #47604b;
+  font-size: .875rem;
+  line-height: 1.55;
+  max-width: 35rem;
+}
+.catalogue-page :is(.catalogue-heading > p, .hero-desc) a {
+  color: #20543b;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.catalogue-page .catalogue-heading > p > a { display: inline-block; padding-block: .35rem; }

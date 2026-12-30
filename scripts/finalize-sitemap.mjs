@@ -26,7 +26,7 @@ editorialDates.set('journal.html', '2026-12-29');
 // The bottle launch added a purchasable size, a price and delivery terms to these pages.
 const launchPages = Object.values(JSON.parse(await readFile(new URL('content/product-pages.json', root), 'utf8')));
 for (const path of launchPages) editorialDates.set(path.replace(/^\//, ''), '2026-12-30');
-for (const page of ['index','all-products','agarbatti-fragrances','fragrance-oils','essential-oils',
+for (const page of ['index','100ml-fragrance-oils','all-products','agarbatti-fragrances','fragrance-oils','essential-oils',
  'terms-conditions','shipping-delivery','privacy']) editorialDates.set(page+'.html', '2026-12-30');
 const imageUses = new Map();
 const pages = [];

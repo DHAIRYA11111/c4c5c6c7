@@ -12,6 +12,8 @@ const errors=[],titles=new Map(),descriptions=new Map(),productIds=new Set(),inc
 let links=0,schemas=0,variants=0;
 const missingPhotoSkus = new Set();
 const productImages = new Map();
+const bottleGuide = '100ml-fragrance-oils.html';
+const bottleGraph = [];
 const htmlByFile=new Map(await Promise.all(files.map(async file=>[file,await readFile(path.join(root,file),'utf8')])));
 const indexable=files.filter(file=>!['admin.html','404.html'].includes(file));
 const dynamicAnchors=new Set(['account']);
@@ -49,6 +51,7 @@ for(const [file,html]of htmlByFile){
    required(file,data['@context']==='https://schema.org','invalid schema context');
    const graph=data['@graph']||[data];
    required(file,Array.isArray(graph)&&graph.every(item=>item&&typeof item==='object'&&item['@type']),'malformed schema graph');
+   if(file===bottleGuide) bottleGraph.push(...graph);
    for(const item of graph){
     if(item['@type']==='ProductGroup'){
      const p=products.get(item.productGroupID);
@@ -148,6 +151,50 @@ for(const [file,html]of htmlByFile){
  }
  required(file,!/shipping charges vary by destination and weight/i.test(html),'contradictory shipping charge remains');
 }
+// Compare the initial, crawlable bottle catalogue with the checkout and product pages.
+function auditBottleGuide(html, graph, pages) {
+ const check=(condition,message)=>required(bottleGuide,condition,message);
+ const url=base+'/'+bottleGuide;
+ const money=new Intl.NumberFormat('en-IN',{currency:'INR',style:'currency'});
+ const page=graph.find(node=>node['@type']==='CollectionPage' && node.url===url);
+ const trail=graph.find(node=>node['@type']==='BreadcrumbList' && node['@id']===page?.breadcrumb?.['@id']);
+ const crumbs=trail?.itemListElement;
+ const expectedTrail=[base+'/',base+'/all-products.html',url];
+ check(crumbs?.length===expectedTrail.length && expectedTrail.every((item,i)=>crumbs[i]?.item===item && crumbs[i].position===i+1),'incorrect bottle breadcrumbs');
+ const nav=html.match(/<nav[^>]+aria-label="Breadcrumb"[^>]*>([\s\S]*?)<\/nav>/)?.[1]||'';
+ check(nav.includes('href="/"') && nav.includes('href="/all-products.html"') && /aria-current="page"[^>]*>100 ml/i.test(nav),'missing visible bottle breadcrumbs');
+
+ const listed=new Set(), categories=new Set();
+ const lists=graph.filter(node=>node['@type']==='ItemList');
+ for(const [,category,id,section] of html.matchAll(/<section\b[^>]*data-category="([^"]+)"[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)){
+  check(!categories.has(category),'duplicate 100 ml category '+category);
+  categories.add(category);
+  const list=lists.find(node=>node['@id']===url+'#list-'+id);
+  const rows=[...section.matchAll(/<li\b[^>]*data-code="([^"]+)"([^>]*)>([\s\S]*?)<\/li>/g)];
+  check(rows.length>0 && list?.numberOfItems===rows.length && list.itemListElement?.length===rows.length &&
+    page?.mainEntity?.some(ref=>ref['@id']===list['@id']),'incorrect structured list for '+category);
+  for(const [i,[,sku,attrs,row]] of rows.entries()){
+   const p=products.get(sku);
+   check(p && p.active!==false && p.category===category && !listed.has(sku),'unexpected, misplaced or duplicate bottle '+sku);
+   listed.add(sku);
+   if(!p)continue;
+   const path=pages[sku], entry=list?.itemListElement?.[i];
+   check(path && row.includes(`href="${path}"`) && htmlByFile.get(path.slice(1))?.includes(`data-product-sku="${sku}"`),'incorrect canonical product link for '+sku);
+   check(entry?.url===base+path && entry.position===i+1 && entry['@type']==='ListItem','incorrect structured product link for '+sku);
+   const form=row.match(/<form\b[^>]*>[\s\S]*?<\/form>/)?.[0]||'';
+   check(/<form\b[^>]*action="\/all-products\.html"[^>]*method="get"/i.test(form) &&
+     [['p',sku],['pack',BOTTLE],['buy','1']].every(([key,value])=>form.includes(`name="${key}" value="${value}"`)) &&
+     /<button\b[^>]*>Buy 100 ml/.test(form),'incorrect 100 ml purchase action for '+sku);
+   const {total}=packPricing(p.price_per_kg,BOTTLE);
+   check(Number(attrs.match(/data-rate="([^"]+)"/)?.[1])===Number(p.price_per_kg) &&
+     row.includes('>'+money.format(total)+' incl. GST<') && row.includes('>'+money.format(total+BOTTLE_SHIPPING)+' delivered<'),
+     'incorrect bottle rate, GST or delivered price for '+sku);
+  }
+ }
+ check(lists.length===categories.size && page?.mainEntity?.length===categories.size,'incorrect bottle category coverage');
+ for(const p of products.values())if(p.active!==false)check(listed.has(p.sku),'missing 100 ml bottle '+p.sku);
+}
+auditBottleGuide(htmlByFile.get(bottleGuide)||'',bottleGraph,JSON.parse(await readFile('content/product-pages.json','utf8')));
 const sample=htmlByFile.get('sample-box.html')||'';
 required('sample-box.html',(sample.match(/class="sample-shipping-note"/g)||[]).length===1,'sample shipping note missing or duplicated');
 const checkout = htmlByFile.get('index.html')?.match(/<dialog id="checkout-dialog"[^>]*>([\s\S]*?)<\/dialog>/)?.[1] || '';

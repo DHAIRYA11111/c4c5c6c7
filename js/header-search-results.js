@@ -38,6 +38,10 @@ function resultMarkup(product,pack){
 
 export function renderHeaderSearchResults(results,query){
  const q=query.toLowerCase();
+ if (/^\s*(?:100\s*ml(?:\s+(?:fragrance oils?|bottles?))?|fragrance oils?\s+100\s*ml)\s*$/i.test(q)) {
+  results.innerHTML='<a class="search-res-view-all" href="/100ml-fragrance-oils.html">Compare 100 ml bottles by scent and delivered price ↗︎</a>';
+  return;
+ }
  const collection=namedCollection(q);
  if(collection){
   results.innerHTML='<a class="search-res-view-all" href="'+collection.path+'">Browse '+esc(collection.label)+' ↗︎</a>';

@@ -55,7 +55,7 @@ for(const [filename,products] of [['candle-fragrances.html',DEFAULT_PRODUCTS],['
 }
 await import('./generate-policies.mjs');
 const urls=['','returns-refunds.html','shipping-delivery.html','terms-conditions.html','fragrance-oils.html','candle-fragrances.html','agarbatti-fragrances.html','sample-box.html','journal.html','privacy.html',...journalArticles.map(a=>a.slug+'.html')];
-urls.push('essential-oils.html', 'wholesale-fragrance-oils.html', '500g-candle-fragrance-oils.html', 'christmas-candle-fragrance-kit.html', 'soap-detergent-cosmetic-fragrances.html');
+urls.push('100ml-fragrance-oils.html', 'essential-oils.html', 'wholesale-fragrance-oils.html', '500g-candle-fragrance-oils.html', 'christmas-candle-fragrance-kit.html', 'soap-detergent-cosmetic-fragrances.html');
 await writeFile(new URL('../public/sitemap.xml',import.meta.url),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(path=>`\n<url><loc>${base}/${path}</loc></url>`).join('')}\n</urlset>\n`);
 await writeFile(new URL('../public/journal.xml',import.meta.url),`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>The Shiv Prem Fragrance Journal</title><link>${base}/journal.html</link><description>Guides and calculators for incense, candles, perfume and soap makers.</description><language>en-IN</language>${journalArticles.map(a=>`<item><title>${esc(a.title)}</title><link>${base}/${a.slug}.html</link><guid>${base}/${a.slug}.html</guid><description>${esc(a.description)}</description><pubDate>${new Date((a.published || date) + 'T00:00:00+05:30').toUTCString()}</pubDate></item>`).join('')}</channel></rss>`);
 await mkdir(new URL('../public/downloads/',import.meta.url),{recursive:true});
@@ -78,6 +78,7 @@ if (unavailableSoapPaths.length) {
 }
 // The wholesale form needs the same current catalogue used by the product pages.
 await import('./generate-support-pages.mjs');
+await import('./generate-bottle-guide.mjs');
 await import('./collection-breadcrumbs.mjs');
 console.log('Generated journal, guides, product pages, catalogue directories, RSS and sitemap.');
 await import('./render-sample-packs.mjs');

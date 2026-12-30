@@ -116,3 +116,33 @@ test('a mismatched optimised photo cannot qualify a SKU for Shopping',()=>{
  const xml=merchantFeed([p],{[p.sku]:'/fragrance-ag-004.html'},{[p.image_url]:'/assets/agarbatti-4.webp'});
  assert.equal(productOffers(xml,p.sku).length,0);
 });
+
+test('100 ml Shopping titles identify each product and application without doubling candle or oil',()=>{
+ const products = [
+  fixture('C-004','Rose Oil','candle'),fixture('EO-008','Rose Oil'),
+  fixture('C-003','Pumpkin Spice Candle','candle'),fixture('FO-001','Brut','fragrance-oil'),
+  fixture('AG-020','Poshak','agarbatti'),fixture('AG-039','Poshak','agarbatti')
+ ];
+ const xml = render(products);
+ const names = ['Rose Candle Fragrance Oil','Rose Essential Oil','Pumpkin Spice Candle Fragrance Oil',
+  'Brut-Inspired Perfume Fragrance Oil','Poshak Agarbatti Fragrance (AG-020)','Poshak Agarbatti Fragrance (AG-039)'];
+ products.forEach(({sku}, index)=>{
+  const [item] = productOffers(xml,sku);
+  assert.ok(item.includes(`<g:structured_title><g:digital_source_type>trained_algorithmic_media</g:digital_source_type><g:content>${names[index]}, 100 ml</g:content></g:structured_title>`));
+  assert.doesNotMatch(item, /<g:title>|<g:description>/);
+ });
+});
+
+test('100 ml bottle descriptions show reviewed scent suggestions for a matching identity only',()=>{
+ const candle = fixture('C-008','Orange Cinnamon','candle');
+ const [item] = productOffers(render([candle]),candle.sku);
+ assert.match(item,/Orange Cinnamon Candle Fragrance Oil \(C-008\)\. Pack size: 100 ml\. Sweet orange peel/);
+ assert.match(item,/Suggested scent notes include orange zest, cinnamon and clove\./);
+ const renamed = {...candle,name:'New fragrance'};
+ const [newItem] = productOffers(render([renamed]),renamed.sku);
+ assert.doesNotMatch(newItem,/orange zest|sweet orange peel|cinnamon|clove/i);
+ const changedType = fixture('EO-023','New ingredient');
+ const [changed] = productOffers(render([changedType]),changedType.sku);
+ assert.match(changed,/<g:product_type>Oil or ingredient<\/g:product_type>/);
+ assert.doesNotMatch(changed,/essential oil|lavender/i);
+});

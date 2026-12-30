@@ -73,10 +73,9 @@
   .maker-intro { flex-direction: column; text-align: center; gap: 1rem; }
   .maker-actions { justify-content: center; }
 }
-@media (max-width: 40rem) {
+@media (max-width: 43rem) {
   .maker-intro { padding: 1.25rem 5% 1rem; }
   .maker-intro p { display: none; }
-  .maker-actions { width: 100%; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: .5rem; }
+  .maker-actions { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
   .maker-actions a { padding: .625rem .375rem; font-size: .9rem; }
-  .maker-actions a:last-child { grid-column: 1/-1; }
 }

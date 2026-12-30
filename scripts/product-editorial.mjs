@@ -9,11 +9,11 @@ const candleProfiles = {
 const application = {
  candle: {
   trial: 'Pour small, labelled trials using the same wax, vessel and wick. Weigh each oil using a fragrance load supported for that oil and wax. Record any colour changes and compare the scent of the cured candle with the scent during a burn test.',
-  order: 'The Discovery Box lets you choose seven different 10 ml candle oils for comparison. Once you have approved a trial, compare the 500 g to 10 kg pack prices and keep the tested product code and batch reference with your wax, wick and vessel details.',
+  order: 'The Discovery Box lets you choose seven different 10 ml candle oils for comparison. Once you have approved a trial, compare the 100 ml bottle with weight packs from 500 g to 10 kg. Keep the tested product code and batch reference with your wax, wick and vessel details.',
  },
  'fragrance-oil': {
   trial: 'Ask which trial quantities and application documents are available for your intended perfume. Compare the shortlisted concentrates in the same compatible base at documented use levels. Evaluate on labelled blotters at the same intervals, and note the opening, the later character and any clarity changes.',
-  order: 'Once you choose an oil, record the code, batch, base and measured quantities that produced the result you approved. Compare the listed pack weights before ordering and confirm the specification if you plan to switch bases or scale production.',
+  order: 'Once you choose an oil, record the code, batch, base and measured quantities that produced the result you approved. Choose a 100 ml bottle for another trial or compare weight packs for production. Confirm the specification if you plan to switch bases.',
  },
  agarbatti: {
   trial: 'Tell our team whether you are working with incense sticks or dhoop before requesting a trial. Check the product guidance for your base and method. Compare samples prepared the same way and record the dry aroma, the character during use and the scent that remains afterwards.',
@@ -21,7 +21,7 @@ const application = {
  },
  'essential-oil': {
   trial: 'Ask for the current grade and batch specification for this material before choosing it for your formulation. Compare small, labelled trials in your intended base and record the aroma, colour and consistency alongside your formula. Similar scent descriptions do not establish that two ingredients are interchangeable.',
-  order: 'Compare pack prices by weight. If your formula uses volume, request the batch density and confirm the unit on your quote. Keep the approved specification, product code and batch reference with your reorder so the supplier can identify the material precisely.',
+  order: 'Check whether your formula uses volume or weight. To compare a 100 ml bottle with packs sold by weight, request the batch density and confirm the unit on your quote. Keep the approved specification, product code and batch reference with your reorder so the supplier can identify the material precisely.',
  },
 };
 

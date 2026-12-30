@@ -46,7 +46,7 @@ export function renderEssentialCollection(template, list) {
   .replace(/<section class="catalogue-faq"[\s\S]*?<\/section>/, faq)
   .replace('/wholesale-fragrance-oils.html#quote">Request a bulk quote', '/wholesale-fragrance-oils.html?collection=essential-oil#quote">Request a bulk quote')
   .replace('Explore the fragrance library', 'Browse oils and ingredients')
-  .replace('<p>500 g to 10 kg packs ·', '<p>100 ml bottles and 500 g to 10 kg packs ·')
+  .replace('<a href="/100ml-fragrance-oils.html">Compare 100 ml prices</a>', '<a href="/100ml-fragrance-oils.html#ingredients">Compare 100 ml prices</a>')
   .replace('Prices below are per kg, exclusive of GST.', 'Bottle prices include 18% GST. Bulk rates per kg exclude GST.')
   .replace('Skip to fragrances', 'Skip to ingredients')
   .replace('Search fragrances', 'Search ingredients')
