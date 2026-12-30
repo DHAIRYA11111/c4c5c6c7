@@ -1,3 +1,4 @@
+import {wholesaleCatalogue} from './wholesale-catalogue.mjs';
 import {readFile,writeFile} from 'node:fs/promises';
 import {productDisplayName} from '../js/product-identity.js';
 import {packPricing} from '../js/product-pricing.js';
@@ -17,39 +18,10 @@ const formatPrice = new Intl.NumberFormat('en-IN', {style:'currency',currency:'I
 const candlePackPath = '500g-candle-fragrance-oils.html';
 const supportDates = {
  'privacy.html': '2026-11-18',
- 'wholesale-fragrance-oils.html': '2026-12-28',
+ 'wholesale-fragrance-oils.html': '2026-12-29',
  [candlePackPath]: '2026-12-13',
 };
-const exampleProducts = [
- ['C-039', 'Candle fragrance oil'],
- ['C-008', 'Candle fragrance oil'],
- ['FO-023', 'Perfume concentrate'],
- ['FO-048', 'Perfume fragrance oil'],
- ['AG-020', 'Agarbatti fragrance'],
- ['DH-005', 'Dhoop fragrance'],
- ['EO-013', 'Essential oil'],
- ['SD-027', 'Soap fragrance oil'],
-];
-const priceRows = [];
-for (const [sku, use] of exampleProducts) {
- const product = quoteProducts.find(item => item.sku === sku);
- const url = productPages[sku];
- if (!product || !url) continue;
- const prices = [0.5, 1].map(kg => {
-  const delivered = packPricing(product.price_per_kg, kg).total + shippingCharge(kg * 1000);
-  return `<td>${formatPrice.format(delivered)}</td>`;
- });
- priceRows.push(`<tr><th scope="row"><a href="${esc(url)}">${esc(quoteProductName(product))}</a><small>${use} · ${sku}</small></th>${prices.join('')}</tr>`);
-}
-const priceComparison = priceRows.length ? `<section aria-labelledby="pack-price-heading">
-<h2 id="pack-price-heading">Compare 500 g and 1 kg fragrance oil prices</h2>
-<table class="quote-pack-prices">
- <caption>Example totals for one pack delivered within India, including GST and standard shipping.</caption>
- <thead><tr><th scope="col">Fragrance</th><th scope="col">500 g</th><th scope="col">1 kg</th></tr></thead>
- <tbody>${priceRows.join('\n')}</tbody>
-</table>
-<p>Shipping for multiple packs is calculated on their combined weight. Open a product to see its latest price, availability and other pack sizes.</p>
-</section>` : '';
+const priceComparison = wholesaleCatalogue(quoteProducts, productPages, quoteProductName, esc, formatPrice);
 function page(path,title,description,body,parent){
  const url = base + '/' + path;
  const pageSchema = {'@type': parent ? 'CollectionPage' : 'WebPage', name: title, url, dateModified: supportDates[path]};
@@ -83,11 +55,11 @@ await writeFile(new URL('privacy.html',root),page('privacy.html','Privacy & Orde
 <section><h2>Prices, payments and delivery</h2><p>Catalogue rates are per kilogram in Indian rupees; applicable GST and pack totals are shown during ordering. Shipping within India costs ₹50 for the first 100 g, plus ₹30 for each additional 100 g or part thereof, calculated on the combined order weight. The Discovery Box ships for ₹50. Orders are marked paid after payment verification, and dispatch generally takes 3–4 business days after payment confirmation.</p><p>See our <a href="/shipping-delivery.html">shipping policy</a>, <a href="/returns-refunds.html">returns and refund policy</a> and <a href="/terms-conditions.html">ordering terms</a>.</p></section>
 <section><h2>Contact</h2><p>Shiv Prem Agencies, 510, Kirti Shikhar, Ansal Plaza, Janak Puri, New Delhi – 110058.</p><p>Customer support and grievance contact: Naman Sansi, Sales Manager. Email <a href="mailto:shivpremagencies16@gmail.com">shivpremagencies16@gmail.com</a> or call <a href="tel:+919599777465">+91 95997 77465</a>.</p></section>`));
 
-await writeFile(new URL('wholesale-fragrance-oils.html',root),page('wholesale-fragrance-oils.html','Wholesale Perfume & Fragrance Oils in Delhi','Delhi fragrance oil supplier for perfume brands and product makers. Compare wholesale perfume and fragrance oils, 500 g to 10 kg, or request a quote.',`
-<p>Buying fragrance oils in bulk? Choose a product code or describe the scent you need. Tell our New Delhi team what you make, how much you need and your delivery PIN. We’ll confirm pack options, available documents and the delivered price.</p>
+await writeFile(new URL('wholesale-fragrance-oils.html',root),page('wholesale-fragrance-oils.html','Wholesale Perfume & Fragrance Oils in Delhi','Compare wholesale fragrance oil prices for 500 g, 1 kg and 5 kg packs including GST and delivery in India. Ask our Delhi team for samples or a bulk quote.',`
+<p>Source fragrance oils for perfume, candles, incense, soap and detergent from New Delhi. Compare delivered pack prices below or tell us what you make, your quantity and delivery PIN for a bulk quotation.</p>
 <p class="quote-actions"><a class="quote-button" href="#quote">Request a bulk quote</a> <a href="#pack-price-heading">Compare delivered prices</a> <a href="?intent=sample#quote">Ask about a trial</a> <a href="?intent=documents#quote">Request documents</a></p>
-<section aria-labelledby="perfume-wholesale-heading"><h2 id="perfume-wholesale-heading">Wholesale perfume oils for fragrance brands</h2><p>Explore concentrated fragrance oils for your finished perfume or attar formulation. Compare the scent profile, product code and available pack sizes before ordering. These are fragrance concentrates, not ready-to-wear perfumes.</p><ul><li><a href="/fragrance-fo-007-asma.html">Asma perfume oil (FO-007)</a></li><li><a href="/fragrance-fo-015-carmina.html">Carmina perfume oil (FO-015)</a></li><li><a href="/fragrance-fo-048-burberry-her.html">Burberry Her-inspired perfume oil (FO-048)</a></li></ul><p>Need a trial before a production order? <a href="?collection=fragrance-oil&amp;intent=sample#quote">Choose a perfume oil and ask about sampling</a>. Include your intended alcohol-based or oil-based formulation, requested quantity and delivery PIN code. Our team will confirm suitable options and availability.</p></section>
 ${priceComparison}
+<section aria-labelledby="perfume-wholesale-heading"><h2 id="perfume-wholesale-heading">Wholesale perfume oils for fragrance brands</h2><p>Browse <a href="/fragrance-oils.html">perfume concentrates by scent and price</a> for your perfume or attar formulation. Compare the scent profile, product code and available pack sizes before ordering. These are fragrance concentrates, not ready-to-wear perfumes.</p><ul><li><a href="/fragrance-fo-007-asma.html">Asma perfume oil (FO-007)</a></li><li><a href="/fragrance-fo-015-carmina.html">Carmina perfume oil (FO-015)</a></li><li><a href="/fragrance-fo-048-burberry-her.html">Burberry Her-inspired perfume oil (FO-048)</a></li></ul><p>Need a trial before a production order? <a href="?collection=fragrance-oil&amp;intent=sample#quote">Choose a perfume oil and ask about sampling</a>. Include your intended alcohol-based or oil-based formulation, requested quantity and delivery PIN code. Our team will confirm suitable options and availability.</p></section>
 <p>Shopping for a candle batch? <a href="/500g-candle-fragrance-oils.html">Compare 500 g candle fragrance oils</a> by scent and delivered price.</p>
 <section aria-labelledby="choose-collection"><h2 id="choose-collection">Compare oils and plan your first order</h2><ul>
 <li><a href="/candle-fragrances.html">Candle fragrance oils</a>. Start with the <a href="/sample-box.html">seven-scent Discovery Box</a> to compare fragrances in your wax. Use the <a href="/guide-bulk-candle-fragrance-order.html">bulk candle oil planning guide</a> to turn your tested formula into a pack quantity.</li>
