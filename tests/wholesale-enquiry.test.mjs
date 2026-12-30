@@ -19,3 +19,30 @@ test('documents and help choosing need no kilogram commitment; invalid contact a
    assert.throws(()=>enquiryRecord({...valid,...patch}));
  }
 });
+
+test('a bottle quote preserves the count and has a distinct reference from the same kg order',()=>{
+ const quote={...valid,intent:'quote',quantity:'3',quantity_unit:'100ml'};
+ const bottle=enquiryRecord(quote);
+ assert.match(bottle.message,/Quantity: 3 bottles of 100 ml/);
+ assert.doesNotMatch(bottle.message,/kg/);
+ assert.equal(bottle.id,enquiryRecord({...quote}).id);
+ assert.notEqual(bottle.id,enquiryRecord({...quote,quantity_unit:'kg'}).id);
+ const single=enquiryRecord({...valid,intent:'quote',quantity:1,pack:'100ml'});
+ assert.match(single.message,/Quantity: 1 bottle of 100 ml/);
+ const kg=enquiryRecord({...valid,intent:'quote',quantity:0.5});
+ assert.match(kg.message,/Quantity: 0.5 kg/);
+ assert.equal(kg.id,enquiryRecord({...valid,intent:'quote',quantity:'0.5',quantity_unit:'kg'}).id);
+});
+
+test('invalid bottle counts or conflicting units are rejected and trials remain quantity-free',()=>{
+ const quote={...valid,intent:'quote',quantity_unit:'100ml',quantity:1};
+ for (const quantity of [undefined,'',0,-1,0.5,2.1,1001,'NaN',true,[2]]) {
+   assert.throws(()=>enquiryRecord({...quote,quantity}),/whole 100 ml bottles/);
+ }
+ assert.throws(()=>enquiryRecord({...quote,quantity_unit:'ml'}),/Choose weight/);
+ assert.throws(()=>enquiryRecord({...quote,pack:'kg'}),/Choose weight/);
+ for (const intent of ['sample','documents']) {
+   const result=enquiryRecord({...quote,intent,quantity:0.5});
+   assert.doesNotMatch(result.message,/Quantity:|bottles|kg/);
+ }
+});

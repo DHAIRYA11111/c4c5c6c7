@@ -14,7 +14,7 @@ test('database rows without kind retain verified ingredient types and neutral ap
  const xml=render(products);
  for(const [sku,kind] of [['EO-023','Essential oil'],['EO-014','Carrier or plant oil'],['EO-017','Floral water'],['EO-027','Paste ingredient']]){
   const items=productOffers(xml,sku);
-  assert.equal(items.length,11);
+  assert.equal(items.length,12);
   for(const item of items){
    assert.ok(item.includes(`<g:product_type>${kind}</g:product_type>`));
    assert.match(item,/request product-specific specifications before use/i);
@@ -43,7 +43,8 @@ test('illustrations and missing or inactive product photos remain excluded',()=>
 
 test('Shopping descriptions retain the use and pack pricing of candle and perfume products',()=>{
  const xml=render([fixture('C-030','Lavender Oil','candle'),fixture('FO-001','Brut','fragrance-oil')]);
- const [candle]=productOffers(xml,'C-030'),[perfume]=productOffers(xml,'FO-001');
+ const candle=productOffers(xml,'C-030').find(item=>item.includes('<g:id>C-030-500G</g:id>'));
+ const [perfume]=productOffers(xml,'FO-001');
  assert.match(candle,/<g:product_type>Candle fragrance oil<\/g:product_type>/);
  assert.match(candle,/for candle-making applications/);
  assert.match(candle,/<g:price>1062.00 INR<\/g:price>/);
@@ -54,13 +55,13 @@ test('Shopping descriptions retain the use and pack pricing of candle and perfum
 
 test('weight-based packs publish a comparable per-kilogram price', () => {
  const xml = render([fixture('C-030', 'Lavender Oil', 'candle')]);
- const packed = productOffers(xml, 'C-030');
+ const packed = productOffers(xml, 'C-030').filter(item => item.includes('<g:shipping_weight>'));
  assert.equal(packed.length, 11);
  for (const [index, item] of packed.entries()) {
   const kg = index || 0.5;
-  const url = kg === 0.5
-   ? 'https://www.shivpremagencies.in/fragrance-c-030.html?pack=0.5'
-   : `https://www.shivpremagencies.in/packs/fragrance-c-030/${kg}kg.html`;
+  const suffix = kg === 0.5 ? '500g' : kg+'kg';
+  const url = `https://www.shivpremagencies.in/packs/fragrance-c-030/${suffix}.html`;
+  assert.ok(item.includes(`<g:id>C-030-${suffix.toUpperCase()}</g:id>`));
   assert.ok(item.includes(`<g:link>${url}</g:link>`));
   assert.ok(item.includes('<g:canonical_link>https://www.shivpremagencies.in/fragrance-c-030.html</g:canonical_link>'));
   assert.ok(item.includes(`<g:unit_pricing_measure>${kg}kg</g:unit_pricing_measure>`));
@@ -79,12 +80,39 @@ test('every catalogue product has distinct Shopping copy',()=>{
 
 test('generated Shopping copy uses only the structured description and the selected pack size',()=>{
  const xml=render([fixture('AG-004','Morgrra','agarbatti'),fixture('C-008','Orange & Cinnamon','candle')]);
- const [mogra]=productOffers(xml,'AG-004');
+ const [,mogra]=productOffers(xml,'AG-004');
  assert.match(mogra,/<g:digital_source_type>trained_algorithmic_media<\/g:digital_source_type>/);
  assert.match(mogra,/<g:content>Morgrra .*Arabian jasmine.*Pack size: 500 g\.<\/g:content>/);
  assert.doesNotMatch(mogra,/<g:description>/);
- assert.match(productOffers(xml,'C-008')[1],/<g:content>Orange &amp; Cinnamon .*Pack size: 1 kg\.<\/g:content>/);
+ assert.match(productOffers(xml,'C-008')[2],/<g:content>Orange &amp; Cinnamon .*Pack size: 1 kg\.<\/g:content>/);
  const discovery=offers(xml).at(-1);
  assert.match(discovery,/<g:structured_description><g:digital_source_type>trained_algorithmic_media<\/g:digital_source_type><g:content>Build a Discovery Box/);
  assert.doesNotMatch(discovery,/<g:description>/);
+});
+
+test('100 ml offers use their own pack ID, GST price and flat shipping without any kg assumption',()=>{
+ const xml = render([fixture('C-008','Orange & Cinnamon','candle')]);
+ const items = productOffers(xml,'C-008');
+ const bottles = items.filter(item=>item.includes('<g:id>C-008-100ML</g:id>'));
+ assert.equal(items.length,12);
+ assert.equal(bottles.length,1);
+ const [bottle] = bottles;
+ assert.match(bottle, /Pack size: 100 ml\./);
+ assert.ok(bottle.includes('<g:link>https://www.shivpremagencies.in/fragrance-c-008.html?pack=100ml</g:link>'));
+ assert.ok(bottle.includes('<g:canonical_link>https://www.shivpremagencies.in/fragrance-c-008.html</g:canonical_link>'));
+ assert.ok(bottle.includes('<g:price>212.40 INR</g:price>'));
+ assert.ok(bottle.includes('<g:shipping><g:country>IN</g:country><g:price>80.00 INR</g:price></g:shipping>'));
+ assert.ok(bottle.includes('<g:size>100 ml</g:size>'));
+ assert.ok(bottle.includes('<g:unit_pricing_measure>100ml</g:unit_pricing_measure>'));
+ assert.doesNotMatch(bottle, /shipping_weight|[0-9]\s*kg/);
+ const box = offers(xml).at(-1);
+ assert.ok(box.includes('<g:id>spa-discovery-7</g:id>'));
+ assert.ok(box.includes('<g:price>50.00 INR</g:price>'));
+ assert.doesNotMatch(box,/100ML|shipping_weight|unit_pricing/);
+});
+
+test('a mismatched optimised photo cannot qualify a SKU for Shopping',()=>{
+ const p=fixture('AG-004','Morgrra','agarbatti');
+ const xml=merchantFeed([p],{[p.sku]:'/fragrance-ag-004.html'},{[p.image_url]:'/assets/agarbatti-4.webp'});
+ assert.equal(productOffers(xml,p.sku).length,0);
 });

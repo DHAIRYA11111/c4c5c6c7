@@ -17,12 +17,17 @@ for (const file of ['index','journal','agarbatti-fragrances','fragrance-oils','f
   editorialDates.set(file+'.html','2026-12-24');
 }
 editorialDates.set('christmas-candle-fragrance-kit.html', '2026-12-12');
-editorialDates.set('sample-box.html', '2026-12-14');
-editorialDates.set('wholesale-fragrance-oils.html', '2026-12-29');
-editorialDates.set('500g-candle-fragrance-oils.html', '2026-12-13');
-editorialDates.set('candle-fragrances.html', '2026-12-13');
-editorialDates.set('soap-detergent-cosmetic-fragrances.html', '2026-12-29');
+editorialDates.set('sample-box.html', '2026-12-30');
+editorialDates.set('wholesale-fragrance-oils.html', '2026-12-30');
+editorialDates.set('500g-candle-fragrance-oils.html', '2026-12-30');
+editorialDates.set('candle-fragrances.html', '2026-12-30');
+editorialDates.set('soap-detergent-cosmetic-fragrances.html', '2026-12-30');
 editorialDates.set('journal.html', '2026-12-29');
+// The bottle launch added a purchasable size, a price and delivery terms to these pages.
+const launchPages = Object.values(JSON.parse(await readFile(new URL('content/product-pages.json', root), 'utf8')));
+for (const path of launchPages) editorialDates.set(path.replace(/^\//, ''), '2026-12-30');
+for (const page of ['index','all-products','agarbatti-fragrances','fragrance-oils','essential-oils',
+ 'terms-conditions','shipping-delivery','privacy']) editorialDates.set(page+'.html', '2026-12-30');
 const imageUses = new Map();
 const pages = [];
 

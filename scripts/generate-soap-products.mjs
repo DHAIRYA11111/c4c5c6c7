@@ -1,6 +1,6 @@
 import {soapProducts, soapPath, SOAP_CATEGORY} from '../js/soap-products.js';
 import {scentProfile} from '../js/scent-guide.js';
-import {packPricing, packLabel, PACK_SIZES_KG, christmasPrice} from '../js/product-pricing.js';
+import {BOTTLE, PACK_OPTIONS, packPricing, packLabel, christmasPrice} from '../js/product-pricing.js';
 import {soapProductParagraphs} from './soap-product-copy.mjs';
 import {readFile, writeFile} from 'node:fs/promises';
 
@@ -39,7 +39,7 @@ const families = [...new Set(products.map(product => scentProfile(product)?.fami
 const tiles = products.map(product => {
   const profile = scentProfile(product);
   const sale = christmasPrice(product);
-  const price = rate => money(packPricing(rate, .5).total);
+  const price = rate => money(packPricing(rate, BOTTLE).total);
   return `
   <article class="soap-product-card" data-soap-product="${escape(product.sku)}" data-family="${escape(profile?.family || '')}" data-rate="${product.price_per_kg}" data-regular="${sale ? product.original_price_per_kg : ''}">
     <a href="${productPath(product)}">
@@ -48,7 +48,7 @@ const tiles = products.map(product => {
         <h3>${escape(product.name)}</h3>
         <p class="soap-notes">${escape(profile?.notes.join(' · ') || 'Soap & detergent fragrance')}</p>
         <p class="soap-rate"><strong>${price(product.price_per_kg)}</strong>${sale ? ` <del>${price(product.original_price_per_kg)}</del>` : ''}</p>
-        <small><span data-pack-size>500 g</span> · incl. GST</small>
+        <small><span data-pack-size>${packLabel(BOTTLE)}</span> · incl. GST</small>
         <span class="soap-card-cta">View product <span aria-hidden="true">→</span></span>
       </div>
     </a>
@@ -57,8 +57,8 @@ const tiles = products.map(product => {
 const productGrid = `<div data-soap-grid>
   <div class="soap-tools" hidden>
     <div class="soap-controls">
-      <label class="soap-product-search">Search fragrances<input type="search" placeholder="Name, note or product code" autocomplete="off" data-soap-search></label>
-      <label>Pack size<select data-soap-pack>${PACK_SIZES_KG.map(kg => `<option value="${kg}">${packLabel(kg)}</option>`).join('')}</select></label>
+      <label class="soap-product-search">Search fragrances<input type="search" placeholder="Name, note, code or pack size" autocomplete="off" data-soap-search></label>
+      <label>Pack size<select data-soap-pack>${PACK_OPTIONS.map(size => `<option value="${size}">${packLabel(size)}</option>`).join('')}</select></label>
       <label>Sort by<select data-soap-sort><option value="name">Name A–Z</option><option value="low">Price low to high</option><option value="high">Price high to low</option></select></label>
     </div>
     <div class="soap-families" role="group" aria-label="Scent family">

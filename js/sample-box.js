@@ -9,6 +9,7 @@ import {initPromoCheckout,refreshPromoTotals,checkoutPromoCode,initWelcomeOffer}
 import './ui-icons.js';
 import { googleSignInButton, bindGoogleSignIn } from './google-auth.js';
 import { matchesCatalogueQuery } from './catalogue-search.js';
+import {BOTTLE, packLandingPath} from './product-pricing.js';
 import publishedPages from '../content/product-pages.json';
 import snapshot from '../content/catalogue-snapshot.json';
 import { supabase, getCurrentProfile, friendlyError } from './supabase.js';
@@ -126,8 +127,9 @@ function renderSampleRequest() {
   if (state === 'unavailable') {
     const perfume = snapshot.products.find(p => p.active !== false && /^FO-/i.test(p.sku) && p.sku === requestedCode.toUpperCase());
     status.textContent = perfume ? `${perfume.sku} is a perfume concentrate and is outside this box.` : 'This code is unavailable in the Discovery Box.';
-    action.href = '/wholesale-fragrance-oils.html?intent=sample' + (perfume ? '&sku=' + encodeURIComponent(perfume.sku) : '') + '#quote';
-    action.textContent = 'Ask about a trial';
+    const page = perfume && publishedPages[perfume.sku];
+    action.href = page ? packLandingPath(page, BOTTLE) + '#buy' : '/wholesale-fragrance-oils.html?intent=sample#quote';
+    action.textContent = page ? 'View 100 ml perfume oil' : 'Ask about a trial';
   } else if (state === 'selected') {
     status.textContent = `${product.name} · ${product.sku} is in your box.`;
   } else if (state === 'full') {
@@ -157,8 +159,8 @@ reorderForm.addEventListener('submit', event => {
     return;
   }
   const link = document.createElement('a');
-  link.href = publishedPages[product.sku];
-  link.textContent = `${sampleIdentity(product)} · View packs and prices →`;
+  link.href = packLandingPath(publishedPages[product.sku], BOTTLE) + '#buy';
+  link.textContent = `${sampleIdentity(product)} · View 100 ml and bulk prices →`;
   reorderResult.replaceChildren(link);
 });
 async function loadProducts() {

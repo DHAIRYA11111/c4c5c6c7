@@ -1,5 +1,5 @@
-const title = 'Wholesale Essential Oils & Ingredients | Shiv Prem Agencies';
-const description = 'Shop essential oils, carrier oils, rosewater and cassia paste in 500 g to 10 kg packs. Compare per kilogram prices from Shiv Prem Agencies, New Delhi.';
+const title = 'Essential Oils in India | 100 ml & Bulk | Shiv Prem Agencies';
+const description = 'Shop essential oils, carrier oils, rosewater and cassia paste from New Delhi. Compare 100 ml bottles with 500 g to 10 kg packs for delivery across India.';
 const url = 'https://www.shivpremagencies.in/essential-oils.html';
 const families = ['Citrus and herbs', 'Floral', 'Woods and spices', 'Carrier and plant oils', 'Waters and pastes'];
 
@@ -8,7 +8,7 @@ const hero = `<section class="page-hero">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Essential oils &amp; ingredients</span></nav>
   <p class="eyebrow">THE INGREDIENT COLLECTION</p>
   <h1>Essential oils <em>&amp; ingredients.</em></h1>
-  <p class="hero-desc">Shop citrus and herbal oils, floral and woody ingredients, carrier oils, rosewater and cassia paste. Compare packs from 500 g to 10 kg, with 18% GST added to the listed per kilogram rates.</p>
+  <p class="hero-desc">Choose a 100 ml bottle of lavender, lemongrass or jojoba oil, or compare 500 g to 10 kg packs. Browse carrier oils, rosewater and cassia paste alongside the essential oils.</p>
   <a class="button primary" href="#catalogue">Browse the collection <span aria-hidden="true">↓</span></a>
  </div>
  <figure class="essential-collection-art"><img src="/assets/essential-oils-editorial-800.webp" alt="Amber oil bottles with rosemary, lavender and bergamot" width="800" height="400" decoding="async"></figure>
@@ -16,7 +16,7 @@ const hero = `<section class="page-hero">
 const faq = `<section class="catalogue-faq" aria-labelledby="collection-faq-title">
  <div><p class="eyebrow">BEFORE YOU ORDER</p><h2 id="collection-faq-title">Pack sizes and ingredients</h2></div>
  <div class="faq-list">
-  <details><summary>How are the oils priced?</summary><p>Rates are in rupees per kilogram before 18% GST. Each product page shows the price including GST for every listed pack size.</p></details>
+  <details><summary>How are the oils priced?</summary><p>The 100 ml bottle price includes 18% GST. Delivery within India costs ₹80 per bottle. For larger packs, compare the rate per kilogram before GST or select a pack on the product page to see its GST-inclusive price and shipping.</p></details>
   <details><summary>How do I check the grade or request batch documents?</summary><p>Share the product code, your required grade and your intended application. Ask which specification, Certificate of Analysis or Safety Data Sheet is available for that item and batch. See <a href="/guide-fragrance-oil-ifra-sds-coa.html">which supplier documents to ask for</a> before you order.</p></details>
   <details><summary>Which oils should I compare for candles?</summary><p>Check the intended application and product specification. Our <a href="/guide-candle-fragrance-oils-vs-essential-oils.html">guide to fragrance oils and essential oils for candles</a> explains what to ask for before testing an oil in wax.</p></details>
   <details><summary>Where can I find carrier oils, rosewater and cassia paste?</summary><p>Use the collection filters. Jojoba, almond, wheat germ and neem are grouped under carrier and plant oils. Rosewater and cassia paste appear under waters and pastes.</p></details>
@@ -46,6 +46,8 @@ export function renderEssentialCollection(template, list) {
   .replace(/<section class="catalogue-faq"[\s\S]*?<\/section>/, faq)
   .replace('/wholesale-fragrance-oils.html#quote">Request a bulk quote', '/wholesale-fragrance-oils.html?collection=essential-oil#quote">Request a bulk quote')
   .replace('Explore the fragrance library', 'Browse oils and ingredients')
+  .replace('<p>500 g to 10 kg packs ·', '<p>100 ml bottles and 500 g to 10 kg packs ·')
+  .replace('Prices below are per kg, exclusive of GST.', 'Bottle prices include 18% GST. Bulk rates per kg exclude GST.')
   .replace('Skip to fragrances', 'Skip to ingredients')
   .replace('Search fragrances', 'Search ingredients')
   .replace('Explore every fragrance in our catalogue', 'Explore every ingredient in this collection')

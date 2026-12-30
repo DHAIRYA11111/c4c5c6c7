@@ -1,6 +1,6 @@
 import {journeyChoice, recordCommerce, setJourneyChoice, storefrontAnalytics} from './store-activity.js';
 import analyticsConfig from '../content/analytics-config.json';
-import {ecommerceItem, cartItems, purchasePayload} from './ecommerce-model.js';
+import {ecommerceItem, cartItems, cartValue, purchasePayload} from './ecommerce-model.js';
 export {ecommerceItem, cartItems};
 const measurementId=import.meta.env.VITE_GA4_MEASUREMENT_ID || analyticsConfig.measurementId || '';
 const enabled=/^G-[A-Z0-9]+$/.test(measurementId) && storefrontAnalytics;
@@ -25,7 +25,7 @@ export function trackEcommerce(name,payload={}){
 }
 export function trackCart(name,cart){
  const items=cartItems(cart);
- return trackEcommerce(name,{currency:'INR',value:Math.round(items.reduce((sum,p)=>sum+p.price,0)*100)/100,items});
+ return trackEcommerce(name,{currency:'INR',value:cartValue(items),items});
 }
 export function trackPurchase(order,items){
  const payload=purchasePayload(order,items);

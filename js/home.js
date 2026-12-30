@@ -2,6 +2,7 @@ import '../accessibility-tune.css';
 import '../welcome-promo.css';
 import './home-enhancements.js';
 import {initHeaderSearch} from './header-search.js';
+import {isValidCartItem} from './cart-quantity.js';
 
 initHeaderSearch();
 
@@ -29,7 +30,7 @@ function storedCount(key,isItem){
 }
 
 function updateSavedCounts(){
- const bag=storedCount('spa_cart',item=>item?.id&&item.quantity_unit!=='ml'&&Number(item.litres)>0&&Number.isFinite(Number(item.price_per_kg??item.price)));
+ const bag=storedCount('spa_cart',isValidCartItem);
  const wishlist=storedCount('spa_wishlist',item=>item&&typeof item==='object'&&item.id);
  document.querySelector('#cart-count').textContent=bag;
  document.querySelector('#wishlist-count').textContent=wishlist;

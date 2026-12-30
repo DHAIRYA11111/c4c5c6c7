@@ -1,12 +1,23 @@
 // Keep pack prices aligned with checkout's integer-paise, line-level rounding.
 export const PACK_SIZES_KG = [0.5, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-export const packLabel = kg => Number(kg) < 1 ? `${Math.round(Number(kg) * 1000)} g` : `${Number(kg)} kg`;
+export const BOTTLE = '100ml';
+export const PACK_OPTIONS = [BOTTLE, ...PACK_SIZES_KG];
+export const packLabel = kg => kg === BOTTLE ? '100 ml' : Number(kg) < 1 ? `${Math.round(Number(kg) * 1000)} g` : `${Number(kg)} kg`;
 export function packLandingPath(productPath, kg) {
-  if (kg === 0.5) return productPath + '?pack=0.5';
-  return '/packs/' + productPath.replace(/^\//, '').replace(/\.html$/, '') + '/' + kg + 'kg.html';
+  if (kg === BOTTLE) return productPath + '?pack=100ml';
+  return '/packs/' + productPath.replace(/^\//, '').replace(/\.html$/, '') + '/' + (kg === 0.5 ? '500g' : kg + 'kg') + '.html';
+}
+
+// A commercial price per 100 ml bottle. This is independent of oil density.
+export function bottlePricing(rate, count = 1) {
+  if (!Number.isInteger(count) || count < 1 || count > 1000) throw new RangeError('Choose 1 to 1,000 whole bottles.');
+  const basePaise = Math.round(Math.round(Number(rate) * 100) / 10) * count;
+  const gstPaise = Math.round(basePaise * 18 / 100);
+  return {base: basePaise / 100, gst: gstPaise / 100, total: (basePaise + gstPaise) / 100};
 }
 
 export function packPricing(rate, kg) {
+  if (kg === BOTTLE) return bottlePricing(rate);
   const basePaise = Math.round(Math.round(Number(rate) * 100) * Math.round(Number(kg) * 100) / 100);
   const gstPaise = Math.round(basePaise * 18 / 100);
   return {base: basePaise / 100, gst: gstPaise / 100, total: (basePaise + gstPaise) / 100};

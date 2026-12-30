@@ -37,7 +37,9 @@ function updateClock() {
 }
 function snapshot(cart) {
   return (Array.isArray(cart) ? cart : []).slice(0,100).filter(p=>p && p.sku && Number(p.litres)>0)
-    .map(p=>({sku:p.sku, qty:Number(p.litres), unit:p.quantity_unit === 'ml' ? 'ml' : 'kg'}));
+    .map(p=>p.quantity_unit === '100ml'
+      ? {sku:p.sku, qty:Number(p.litres)*100, unit:'ml'}
+      : {sku:p.sku, qty:Number(p.litres), unit:p.quantity_unit === 'ml' ? 'ml' : 'kg'});
 }
 function visitState() {
   if (!allowed()) return null;

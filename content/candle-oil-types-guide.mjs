@@ -5,7 +5,7 @@ export default {
   category: 'Fragrance foundations',
   readTime: '4 min read',
   published: '2026-11-11',
-  updated: '2026-11-25',
+  updated: '2026-12-30',
   description: 'Compare candle fragrance oils, essential oils and carrier oils. Learn what to verify on the product specification before buying or testing an oil in wax.',
   image: '/assets/candle-making-journal.webp',
   imageAlt: 'Candles, fragrance oil, wax flakes and scent strips on a worktable',
@@ -15,7 +15,7 @@ export default {
       id: 'identify-the-material',
       title: 'Identify the material on the label',
       html: `<p>For a lemongrass scent in a wax trial, start with <a href="/fragrance-c-027-lemongrass-oil.html">Lemongrass Candle Fragrance Oil (C-027)</a>. The name describes the scent. Check the guidance for this fragrance and your wax before choosing a test load.</p>
-<p>If your formula calls for lemongrass essential oil, open <a href="/fragrance-eo-001-lemongrass-oil.html">Lemongrass Essential Oil (EO-001)</a> and ask for the botanical name, extraction method and batch specification. Both product pages list prices by pack weight. Compare the same weight, and keep the code with your order.</p>
+<p>If your formula calls for lemongrass essential oil, open <a href="/fragrance-eo-001-lemongrass-oil.html">Lemongrass Essential Oil (EO-001)</a> and ask for the botanical name, extraction method and batch specification. Both product pages show a 100 ml bottle first. Compare the same size on each page. For an order by weight, select 500 g or the same number of kilograms on both and keep the code with your order.</p>
 <p>For other scents, browse the <a href="/candle-fragrances.html">candle fragrance collection</a>. The <a href="/essential-oils.html">essential oils and ingredients catalogue</a> lists the ingredient oils alongside carrier oils, floral water and pastes.</p>`
     },
     {

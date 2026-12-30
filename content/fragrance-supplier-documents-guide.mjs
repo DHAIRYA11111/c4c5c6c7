@@ -5,6 +5,7 @@ export default {
   category: 'Wholesale buying',
   readTime: '3 min read',
   published: '2026-12-12',
+  updated: '2026-12-30',
   description: 'Request the right IFRA, SDS and batch COA documents for candle, perfume, soap or detergent fragrance oils. Use a SKU-based checklist when buying in bulk.',
   image: '/assets/perfume-atelier-hero.webp',
   imageAlt: 'Fragrance oil bottles and scent testing materials on a workbench',
@@ -26,7 +27,7 @@ export default {
       id: 'what-to-send-your-supplier',
       title: 'Send a request a supplier can answer',
       html: `<p>For a <a href="/candle-fragrances.html">candle fragrance</a>, say what type of wax you are using. For <a href="/soap-detergent-cosmetic-fragrances.html">soap or laundry fragrance</a>, state the finished format. A rinse-off bar, a laundry detergent and a leave-on product represent different uses. For perfume, specify the intended format and base.</p>
-<blockquote>I'm ordering [catalogue name and SKU] for [finished product and base]. Please confirm which SDS, product specification, and IFRA documentation apply to this oil and use. If a COA is available, can you provide the one for the lot you would supply? My required pack weight is [weight] and delivery PIN code is [PIN].</blockquote>
+<blockquote>I'm ordering [catalogue name and SKU] for [finished product and base]. Please confirm which SDS, product specification, and IFRA documentation apply to this oil and use. If a COA is available, can you provide the one for the lot you would supply? I need [number of 100 ml bottles or pack weight] delivered to [PIN].</blockquote>
 <p>Check which documents are available for each code before placing the order. Send the code with your <a href="/wholesale-fragrance-oils.html#quote">wholesale enquiry</a> so pricing and documentation refer to the same product.</p>`,
     },
     {
@@ -38,7 +39,7 @@ export default {
   takeaway: 'Tie every document to the exact product code, intended use and batch where applicable.',
   cta: {
     title: 'Prepare a wholesale fragrance enquiry.',
-    description: 'Share the SKU, pack weight, finished use and the documents you need.',
+    description: 'Share the SKU, bottle count or weight, finished use and the documents you need.',
     href: '/wholesale-fragrance-oils.html#quote',
     label: 'Prepare your enquiry',
   },

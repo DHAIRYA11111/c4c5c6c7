@@ -1,6 +1,6 @@
 import { matchesCatalogueQuery, searchPack } from './catalogue-search.js';
 import { soapProducts } from './soap-products.js';
-import { PACK_SIZES_KG, packLabel, packPricing } from './product-pricing.js';
+import { BOTTLE, PACK_OPTIONS, packLabel, packLandingPath, packPricing } from './product-pricing.js';
 
 const money = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' });
 const names = new Intl.Collator('en-IN');
@@ -37,19 +37,19 @@ function initSoapGrid(grid) {
     const params = new URLSearchParams(location.search);
     search.value = params.get('search') || '';
     family = families.find(button => button.dataset.family === params.get('family'))?.dataset.family || '';
-    const requestedPack = Number(params.get('pack')) || searchPack(search.value);
-    if (PACK_SIZES_KG.includes(requestedPack)) pack.value = String(requestedPack);
+    const requestedPack = PACK_OPTIONS.find(size => String(size) === params.get('pack'));
+    pack.value = String(requestedPack ?? searchPack(search.value) ?? BOTTLE);
     const requestedSort = params.get('sort');
     if (['low', 'high'].includes(requestedSort)) sort.value = requestedSort;
   }
 
   function updatePrices() {
-    const kg = Number(pack.value);
+    const size = pack.value === BOTTLE ? BOTTLE : Number(pack.value);
     for (const { card, link, path, rate, regular } of products) {
-      card.querySelector('[data-pack-size]').textContent = packLabel(kg);
-      card.querySelector('.soap-rate strong').textContent = money.format(packPricing(rate, kg).total);
-      if (regular) card.querySelector('.soap-rate del').textContent = money.format(packPricing(regular, kg).total);
-      link.href = kg === .5 ? path : path + '?pack=' + kg;
+      card.querySelector('[data-pack-size]').textContent = packLabel(size);
+      card.querySelector('.soap-rate strong').textContent = money.format(packPricing(rate, size).total);
+      if (regular) card.querySelector('.soap-rate del').textContent = money.format(packPricing(regular, size).total);
+      link.href = size === BOTTLE ? path : packLandingPath(path, size);
     }
   }
 
@@ -71,7 +71,7 @@ function initSoapGrid(grid) {
       if (!product.card.hidden) matches++;
     }
     for (const button of families) button.setAttribute('aria-pressed', String(button.dataset.family === family));
-    reset.hidden = !query && !family && pack.value === '0.5' && sort.value === 'name';
+    reset.hidden = !query && !family && pack.value === BOTTLE && sort.value === 'name';
     count.textContent = matches ? matches + (matches === 1 ? ' fragrance' : ' fragrances') : 'No matches. Try another name or scent note.';
   }
 
@@ -81,7 +81,7 @@ function initSoapGrid(grid) {
     const filters = {
       search: search.value.trim(),
       family,
-      pack: pack.value === '0.5' ? '' : pack.value,
+      pack: pack.value === String(searchPack(search.value) ?? BOTTLE) ? '' : pack.value,
       sort: sort.value === 'name' ? '' : sort.value
     };
     for (const [name, value] of Object.entries(filters)) {
@@ -97,8 +97,8 @@ function initSoapGrid(grid) {
   }
 
   search.addEventListener('input', () => {
-    const kg = searchPack(search.value);
-    if (kg) { pack.value = String(kg); updatePrices(); }
+    const size = searchPack(search.value);
+    if (size) { pack.value = String(size); updatePrices(); }
     refreshResults();
   });
   pack.addEventListener('change', () => {
@@ -118,7 +118,7 @@ function initSoapGrid(grid) {
   reset.addEventListener('click', () => {
     search.value = '';
     family = '';
-    pack.value = '0.5';
+    pack.value = BOTTLE;
     sort.value = 'name';
     updatePrices();
     updateSort();

@@ -1,6 +1,6 @@
 import snapshot from '../content/catalogue-snapshot.json' with {type:'json'};
 import {collectionForProduct,namedCollection,searchCatalogue,resultListing,searchPack,searchProductUrl} from './catalogue-search.js';
-import {packPricing,packLabel} from './product-pricing.js';
+import {BOTTLE,packPricing,packLabel} from './product-pricing.js';
 import {productDisplayName} from './product-identity.js';
 import {productDetailUrl} from './product-links.js';
 import {productImageMarkup,bindProductImageFallbacks} from './product-art.js';
@@ -19,7 +19,7 @@ export async function refreshSearchCatalogue(){
  });
 }
 
-function resultMarkup(product,kg){
+function resultMarkup(product,pack){
  const collection=collectionForProduct(product);
  const path=productDetailUrl(product,collection?.path||'/all-products.html');
  const label=product.category==='essential-oil' ? product.kind||'Ingredient'
@@ -27,12 +27,12 @@ function resultMarkup(product,kg){
   : product.category==='soap-detergent' ? 'Soap & detergent'
   : product.category==='agarbatti' ? (/^DH-/.test(product.sku)?'Dhoop':'Agarbatti') : 'Candle';
  const rate=Number(product.price_per_kg??product.price);
- const price=Number.isFinite(rate)&&rate>0 ? '₹'+packPricing(rate,kg).total.toLocaleString('en-IN',{maximumFractionDigits:2}) : '';
- return `<a class="search-res-item" href="${esc(searchProductUrl(path,kg))}">
+ const price=Number.isFinite(rate)&&rate>0 ? '₹'+packPricing(rate,pack).total.toLocaleString('en-IN',{maximumFractionDigits:2}) : '';
+ return `<a class="search-res-item" href="${esc(searchProductUrl(path,pack))}">
   ${productImageMarkup(product,{className:'search-res-thumb',width:52,height:52})}
   <span class="search-res-info"><span class="search-res-title">${esc(productDisplayName(product))}</span>
   <span class="search-res-meta">${esc(product.sku)} · ${esc(label)}</span></span>
-  ${price?`<span class="search-res-price">${price}<br><small>${packLabel(kg)} incl. GST</small></span>`:''}
+  ${price?`<span class="search-res-price">${price}<br><small>${packLabel(pack)} incl. GST</small></span>`:''}
  </a>`;
 }
 
@@ -44,8 +44,8 @@ export function renderHeaderSearchResults(results,query){
   return;
  }
  const matches=searchCatalogue(products,q);
- const kg=searchPack(q)??0.5;
- results.innerHTML=matches.length?matches.slice(0,7).map(product=>resultMarkup(product,kg)).join(''):'<div class="search-res-empty"><p>No matches for “'+esc(query)+'”. Try a different note or ask our team.</p><a href="/wholesale-fragrance-oils.html#quote">Help me find a fragrance ↗︎</a></div>';
+ const pack=searchPack(q)??BOTTLE;
+ results.innerHTML=matches.length?matches.slice(0,7).map(product=>resultMarkup(product,pack)).join(''):'<div class="search-res-empty"><p>No matches for “'+esc(query)+'”. Try a different note or ask our team.</p><a href="/wholesale-fragrance-oils.html#quote">Help me find a fragrance ↗︎</a></div>';
  bindProductImageFallbacks(results);
  if(matches.length)results.insertAdjacentHTML('beforeend','<a class="search-res-view-all" href="'+esc(resultListing(matches,q))+'">Explore matching fragrances ↗︎</a>');
 }

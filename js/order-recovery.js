@@ -1,7 +1,7 @@
 import {promoTotals,normalisePromoCode} from './promo-totals.js';
 import {sampleTotals} from './sample-box-model.js';
 import {cartShipping,BASE_SHIPPING} from './shipping.js';
-import { tenMlPrice } from './cart-quantity.js';
+import { cartUnitPrice } from './cart-quantity.js';
 // Only reuse a recent, unpaid order when every order and delivery detail matches.
 export function matchingSampleOrder(orders, ids, orderData) {
   const wanted = [...ids].map(String).sort().join('|');
@@ -12,7 +12,7 @@ export function matchingSampleOrder(orders, ids, orderData) {
 export function matchingProductOrder(orders, items, orderData) {
   const addressMatches = (a,b) => ['address','city','pin','notes'].every(key => String(a?.[key] || '').trim() === String(b?.[key] || '').trim());
   const key = (id, quantity, price, unit) => `${id}|${Number(quantity).toFixed(2)}|${Number(price).toFixed(2)}|${unit || 'kg'}`;
-  const desired = items.map(item => key(item.id, item.litres, item.quantity_unit === 'ml' ? tenMlPrice(item) : item.price_per_kg, item.quantity_unit)).sort().join(';');
+  const desired = items.map(item => key(item.id, item.litres, cartUnitPrice(item), item.quantity_unit)).sort().join(';');
   return (orders || []).find(order => Number(order.shipping_amount) === cartShipping(items) && normalisePromoCode(order.discount_code) === normalisePromoCode(orderData.promo_code) && order.customer_name === orderData.name && order.customer_email === orderData.email && order.customer_phone === orderData.phone && addressMatches(order.shipping_address,orderData.address) && Array.isArray(order.order_items) && order.order_items.length === items.length && order.order_items.map(item => key(item.product_id,item.quantity_litres,item.unit_price,item.quantity_unit)).sort().join(';') === desired) || null;
 }
 

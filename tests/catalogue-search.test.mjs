@@ -74,3 +74,27 @@ test('category and multi-range links preserve the intended results and encode th
   assert.equal(resultListing(search('C039'), 'C039'), '/candle-fragrances.html?search=C039');
   assert.equal(resultListing(search('lavender'), 'rose & lavender'), '/all-products.html?search=rose%20%26%20lavender');
 });
+
+test('100 ml searches and direct links select a bottle for every catalogue SKU', () => {
+  for (const {sku} of snapshot.products) {
+    assert.deepEqual(codes(sku + ' 100 ml'), [sku]);
+  }
+  for (const query of ['100ml', '100 ML', '100 millilitres', '100 ml bottle']) {
+    assert.equal(searchPack(query), '100ml');
+    assert.equal(search(query).length, snapshot.products.length);
+  }
+  assert.equal(codes('100 ml vanilla candle')[0], 'C-039');
+  assert.deepEqual(codes('FO023 100ml'), ['FO-023']);
+  assert.equal(namedCollection('candle 100ml'), undefined);
+  assert.equal(searchProductUrl('/vanilla.html', searchPack('100ml')), '/vanilla.html?pack=100ml');
+  assert.equal(searchProductUrl('/all-products.html?p=FO-023', '100ml'), '/all-products.html?p=FO-023&pack=100ml');
+});
+
+test('unsupported volumes and small weights never substitute for the 100 ml bottle', () => {
+  for (const query of ['10 ml', '50ml', '100 g', '0.1kg', '500ml', '1,100ml']) {
+    assert.equal(searchPack(query), undefined);
+    assert.deepEqual(codes('C039 ' + query), []);
+  }
+  assert.equal(searchProductUrl('/vanilla.html', '10ml'), '/vanilla.html');
+  assert.equal(searchPack('1000g vanilla'), 1);
+});

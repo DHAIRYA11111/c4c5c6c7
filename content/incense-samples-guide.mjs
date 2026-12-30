@@ -5,6 +5,7 @@ export default {
   category: 'Incense making',
   readTime: '3 min read',
   published: '2026-12-24',
+  updated: '2026-12-30',
   description: 'Compare agarbatti fragrance samples by product code, base and batch. See two Poshak examples and copy a short reorder request for your supplier.',
   image: '/assets/products/shiv-prem-categories-agarbatti-61e846da9363.webp',
   imageAlt: 'A fan of incense sticks in a glass holder',
@@ -17,7 +18,7 @@ export default {
 <tr><th scope="row">A</th><td>Poshak · AG-020</td><td><a href="/fragrance-ag-020-poshak.html">AG-020 pack prices</a></td></tr>
 <tr><th scope="row">B</th><td>Poshak · AG-039</td><td><a href="/fragrance-ag-039-poshak.html">AG-039 pack prices</a></td></tr>
 </tbody></table></div>
-<p>The code identifies the catalogue selection. The lot number identifies a particular supply of it. Photograph both labels when samples arrive and save the photographs with the date and supplier name. If the lot is missing, ask for it while the delivery is still recent.</p>`
+<p>To test a second batch of one oil, choose the 100 ml bottle on the page for the approved code. The code identifies the catalogue selection. The lot number identifies a particular supply of it. Photograph both labels when samples arrive and save the photographs with the date and supplier name. If the lot is missing, ask for it while the delivery is still recent.</p>`
     },
     {
       id:'compare', title:'Give the two samples a fair trial',
@@ -36,7 +37,7 @@ export default {
     },
     {
       id:'reorder', title:'A reorder request you can copy',
-      html: `<blockquote>We approved [fragrance name and code], sample lot [reference], on [date] for [agarbatti or dhoop and base]. Please confirm the lot available for [weight] kg, GST-inclusive price, freight to [PIN code] and dispatch date. If the supply lot has changed, can we check a sample before confirming the full order?</blockquote>
+      html: `<blockquote>We approved [fragrance name and code], sample lot [reference], on [date] for [agarbatti or dhoop and base]. Please confirm the lot available for [number of 100 ml bottles or weight in kg], GST-inclusive price, freight to [PIN code] and dispatch date. If the supply lot has changed, can we check a sample before confirming the full order?</blockquote>
 <p>For example, a buyer who approved sample B above would write “Poshak AG-039”. If the supplier proposes another code, open a fresh trial record so it never gets filed as a repeat of the first selection.</p>
 <p>Use the <a href="/wholesale-fragrance-oils.html#quote">wholesale enquiry form</a> to prepare a draft. Add the sample lot and approval date in the notes.</p>`
     }

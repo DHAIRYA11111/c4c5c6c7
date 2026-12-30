@@ -1,6 +1,6 @@
-import {shippingCharge} from './shipping.js';
+import {BOTTLE_SHIPPING, shippingCharge} from './shipping.js';
 import {trackEcommerce, ecommerceItem} from './ecommerce.js';
-import {PACK_SIZES_KG, packLabel, packLandingPath, packPricing, christmasPrice} from './product-pricing.js';
+import {BOTTLE, PACK_OPTIONS, packLabel, packLandingPath, packPricing, christmasPrice} from './product-pricing.js';
 const money=n=>'₹'+Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const schemaElement = document.querySelector('#product-schema');
 const schemaData = JSON.parse(schemaElement.textContent);
@@ -12,36 +12,44 @@ let rate = Number(document.body.dataset.pricePerKg);
 const sale = document.querySelector('[data-sale-rate]');
 let regularRate = sale && !sale.hidden ? rate / .9 : null;
 let unavailable = false;
-const requestedPack = Number(new URLSearchParams(location.search).get('pack'));
-if (PACK_SIZES_KG.includes(requestedPack)) selector.value = String(requestedPack);
+// Keep the volume token distinct from numeric weights, including legacy ?pack=0.5 links.
+const parsePack = value => value === BOTTLE ? BOTTLE : Number(value);
+const requestedPack = parsePack(new URLSearchParams(location.search).get('pack'));
+if (PACK_OPTIONS.includes(requestedPack)) selector.value = String(requestedPack);
 function updatePack() {
- const kg = Number(selector.value), label = packLabel(kg), price = packPricing(rate, kg);
+ const pack = parsePack(selector.value);
+ const price = packPricing(rate, pack);
+ const label = packLabel(pack);
+ const shipping = pack === BOTTLE ? BOTTLE_SHIPPING : shippingCharge(Math.round(pack * 1000));
+ const delivered = money(price.total + shipping);
  if (sale) {
   sale.hidden = !regularRate;
-  if (regularRate) sale.querySelector('del').textContent = money(packPricing(regularRate, kg).total);
+  if (regularRate) sale.querySelector('del').textContent = money(packPricing(regularRate, pack).total);
  }
  document.querySelector('[data-pack-heading]').textContent = label.toUpperCase() + ' PACK';
  document.querySelector('[data-pack-label]').textContent = label;
  document.querySelector('[data-pack-total]').textContent = money(price.total);
- document.querySelector('[data-pack-delivered]').textContent=money(price.total+shippingCharge(Math.round(kg*1000)));
- document.querySelector('[data-sticky-pack]').textContent=label;
- document.querySelector('[data-sticky-price]').textContent=money(price.total+shippingCharge(Math.round(kg*1000)))+' delivered';
- document.querySelector('[data-pack-shipping]').textContent = money(shippingCharge(Math.round(kg * 1000)));
+ document.querySelector('[data-pack-delivered]').textContent = delivered;
+ document.querySelector('[data-sticky-pack]').textContent = label;
+ document.querySelector('[data-sticky-price]').textContent = delivered + ' delivered';
+ document.querySelector('[data-pack-shipping]').textContent = money(shipping);
  document.querySelector('[data-pack-base]').textContent = money(price.base);
- for (const pack of quickPacks) {
-  const weight = Number(pack.dataset.quickPack);
-  pack.querySelector('strong').textContent = money(packPricing(rate, weight).total);
-  if (weight === kg) pack.setAttribute('aria-current', 'true');
-  else pack.removeAttribute('aria-current');
+ for (const option of quickPacks) {
+  const selected = parsePack(option.dataset.quickPack);
+  option.querySelector('strong').textContent = money(packPricing(rate, selected).total);
+  if (selected === pack) option.setAttribute('aria-current', 'true');
+  else option.removeAttribute('aria-current');
  }
  for (const quote of document.querySelectorAll('[data-pack-quote]')) {
   const destination = new URL(quote.href);
-  destination.searchParams.set('quantity', String(kg));
+  destination.searchParams.delete('pack');
+  destination.searchParams.delete('quantity');
+  destination.searchParams.set(pack === BOTTLE ? 'pack' : 'quantity', String(pack));
   quote.href = destination.href;
  }
  if (!unavailable) {
   for (const buy of document.querySelectorAll('[data-product-buy]')) {
-   buy.querySelector('[name=pack]').value = String(kg);
+   buy.querySelector('[name=pack]').value = String(pack);
   }
   const buyLabel = document.querySelector('[data-buy-label]');
   if (buyLabel) buyLabel.textContent = 'Buy now · ' + label;
@@ -49,9 +57,11 @@ function updatePack() {
 }
 selector.addEventListener('change', () => {
  const url = new URL(location.href);
- const kg = Number(selector.value);
- url.pathname = kg === 0.5 ? canonicalPath : packLandingPath(canonicalPath, kg);
+ const pack = parsePack(selector.value);
+ const target = new URL(packLandingPath(canonicalPath, pack), location.origin);
+ url.pathname = target.pathname;
  url.searchParams.delete('pack');
+ for (const [key, value] of target.searchParams) url.searchParams.set(key, value);
  history.replaceState(null, '', url.pathname + url.search + url.hash);
  updatePack();
 });
@@ -65,7 +75,9 @@ for (const pack of quickPacks) {
 }
 updatePack();
 const analyticsProduct={sku:document.body.dataset.productSku,name:document.querySelector('h1').textContent,price_per_kg:rate,category:group?.name};
-trackEcommerce('view_item',{currency:'INR',value:ecommerceItem(analyticsProduct,Number(selector.value)).price,items:[ecommerceItem(analyticsProduct,Number(selector.value))]});
+const initialPack = parsePack(selector.value);
+const viewItem = initialPack === BOTTLE ? ecommerceItem(analyticsProduct, 1, BOTTLE) : ecommerceItem(analyticsProduct, initialPack);
+trackEcommerce('view_item',{currency:'INR',value:viewItem.price,items:[viewItem]});
 async function refreshProduct(){
  const origin = import.meta.env.VITE_SUPABASE_URL;
  const apiKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -83,17 +95,17 @@ async function refreshProduct(){
  if(!data||!data.active){
   unavailable = true;
   document.querySelector('#product-stock').textContent='This fragrance is currently unavailable. Contact our team for alternatives.';
-  document.querySelectorAll('[data-product-buy]').forEach(form=>{ const link=document.createElement('a'); link.href='/wholesale-fragrance-oils.html?sku='+encodeURIComponent(document.body.dataset.productSku)+'&quantity='+selector.value+'#quote'; link.textContent='Ask about availability'; form.replaceWith(link); });
+  document.querySelectorAll('[data-product-buy]').forEach(form=>{ const link=document.createElement('a'); link.dataset.packQuote=''; link.href=document.querySelector('[data-pack-quote]').href; link.textContent='Ask about availability'; form.replaceWith(link); });
   for (const variant of group.hasVariant) if(variant.offers)variant.offers.availability='https://schema.org/OutOfStock';
  }else{
   rate = Number(data.price_per_kg);
   regularRate = christmasPrice(data) ? data.original_price_per_kg : null;
   document.querySelector('[data-kg-base]').textContent=money(data.price_per_kg);
   for (const variant of group.hasVariant) {
-   const kg = variant.weight.value;
-   if(variant.offers)variant.offers.price=packPricing(rate,kg).total.toFixed(2);
-   for (const cell of document.querySelectorAll(`[data-price-row="${kg}"] td`)) {
-    cell.innerHTML=money(packPricing(rate,kg).total) + (cell.querySelector('small') ? ' <small>incl. GST</small>' : '');
+   const pack = variant.size === packLabel(BOTTLE) ? BOTTLE : variant.weight.value;
+   if(variant.offers)variant.offers.price=packPricing(rate,pack).total.toFixed(2);
+   for (const cell of document.querySelectorAll(`[data-price-row="${pack}"] td`)) {
+    cell.innerHTML=money(packPricing(rate,pack).total) + (cell.querySelector('small') ? ' <small>incl. GST</small>' : '');
    }
   }
   updatePack();
@@ -107,8 +119,7 @@ const shareButton = document.querySelector('[data-product-share]');
 shareButton?.addEventListener('click', async () => {
   const status = document.querySelector('[data-share-status]');
   const linkField = document.querySelector('[data-share-link]');
-  const kg = Number(selector.value);
-  const url = new URL(kg === 0.5 ? canonicalPath : packLandingPath(canonicalPath, kg), location.origin).href;
+  const url = new URL(packLandingPath(canonicalPath, parsePack(selector.value)), location.origin).href;
   const name = document.querySelector('h1')?.textContent.trim() || 'Shiv Prem Agencies';
   status.textContent = '';
   linkField.hidden = true;

@@ -1,5 +1,5 @@
-import {packLabel, packPricing} from '../js/product-pricing.js';
-import {shippingCharge} from '../js/shipping.js';
+import {BOTTLE, packLabel, packPricing} from '../js/product-pricing.js';
+import {BOTTLE_SHIPPING, shippingCharge} from '../js/shipping.js';
 import {isSampleProduct, sampleRange, SAMPLE_RANGES} from '../js/sample-box-model.js';
 import {scentDirections} from '../js/scent-directions.js';
 import {scentProfile} from '../js/scent-guide.js';
@@ -7,7 +7,7 @@ import {scentProfile} from '../js/scent-guide.js';
 const ranges = {'fragrance-oil': 'Perfume oils', ...SAMPLE_RANGES};
 const featured = ['C-039','FO-023','SD-027','AG-020','DH-005','EO-013','FO-048','C-008'];
 const rank = sku => featured.includes(sku) ? featured.indexOf(sku) : featured.length;
-const weights = [0.5, 1, 5];
+const packs = [BOTTLE, 0.5, 1, 5];
 
 // Render the product links and prices at build time, even for buyers without JavaScript.
 export function wholesaleCatalogue(products, pages, displayName, esc, money) {
@@ -17,9 +17,10 @@ export function wholesaleCatalogue(products, pages, displayName, esc, money) {
   const rows = items.map(p => {
     const range = sampleRange(p);
     const notes = scentProfile(p)?.notes?.join(' · ');
-    const prices = weights.map(kg => {
-      const total = packPricing(p.price_per_kg, kg).total + shippingCharge(kg * 1000);
-      return `<span data-kg="${kg}" data-paise="${Math.round(total * 100)}"><small>${packLabel(kg)}</small>${money.format(total)}</span>`;
+    const prices = packs.map(pack => {
+      const shipping = pack === BOTTLE ? BOTTLE_SHIPPING : shippingCharge(pack * 1000);
+      const total = packPricing(p.price_per_kg, pack).total + shipping;
+      return `<span data-pack-size="${pack}" data-paise="${Math.round(total * 100)}"><small>${packLabel(pack)}</small>${money.format(total)}</span>`;
     });
     const sample = isSampleProduct(p)
       ? `<a href="/sample-box.html?fragrance=${encodeURIComponent(p.sku)}">Add to sample box</a>`
@@ -30,13 +31,13 @@ export function wholesaleCatalogue(products, pages, displayName, esc, money) {
 <div class="bulk-links"><button type="button" data-quote hidden>Request quote</button>${sample}</div></li>`;
   });
   return `<section class="bulk-list" aria-labelledby="pack-price-heading">
-<h2 id="pack-price-heading">Compare bulk fragrance oil prices</h2>
-<p>Prices for one 500 g, 1 kg or 5 kg pack include GST and standard delivery in India. For multiple packs, shipping is calculated on the combined weight. Open a product for current availability and other sizes.</p>
+<h2 id="pack-price-heading">Compare 100 ml and bulk fragrance oil prices</h2>
+<p>Each price includes GST and delivery in India for one pack. Delivery costs ₹${BOTTLE_SHIPPING} per 100 ml bottle. For 500 g, 1 kg and 5 kg packs, delivery is based on their combined weight. Choose a product for other sizes and availability.</p>
 <div class="bulk-controls" hidden>
 <label>Search oils<input type="search" placeholder="Scent, note or code" data-search></label>
 <label>Application<select data-range-filter><option value="">All applications</option>${Object.entries(ranges).map(([key,name])=>`<option value="${key}">${esc(name)}</option>`).join('')}</select></label>
 <label>Scent family<select data-scent><option value="">All scents</option><option value="floral">Floral</option><option value="fresh">Fresh &amp; green</option><option value="woody">Woody &amp; amber</option><option value="gourmand">Sweet &amp; gourmand</option><option value="fruity">Fruity &amp; citrus</option></select></label>
-<label>Pack for budget &amp; quote<select data-pack>${weights.map(kg=>`<option value="${kg}">${packLabel(kg)}</option>`).join('')}</select></label>
+<label>Pack for budget &amp; quote<select data-pack>${packs.map(pack=>`<option value="${pack}">${packLabel(pack)}</option>`).join('')}</select></label>
 <label>Maximum delivered (₹)<input type="number" min="0" step="0.01" inputmode="decimal" placeholder="Any price" data-budget></label>
 <label>Sort by<select data-sort><option value="featured">Featured first</option><option value="lowest">Lowest price first</option><option value="name">Name A–Z</option></select></label>
 <div class="bulk-summary"><span role="status" aria-live="polite"></span><button type="button" data-reset>Clear filters</button></div>

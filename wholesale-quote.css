@@ -95,7 +95,7 @@
 .bulk-list .bulk-results { list-style: none; padding: 0; margin: 0 0 16px; }
 .bulk-list .bulk-results li {
   display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(310px,1.5fr) 136px;
+  grid-template-columns: minmax(0,1fr) minmax(392px,1.8fr) 136px;
   gap: 14px;
   align-items: center;
   padding: 14px 0;
@@ -106,20 +106,23 @@
 .bulk-name { overflow-wrap: anywhere; }
 .bulk-name a { font: bold 19px/1.4 Georgia,serif; scroll-margin-top: 145px; }
 .bulk-list small { display: block; font: 13px/1.5 Arial,sans-serif; color: #48634e; }
-.bulk-prices { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); text-align: center; font: 600 15px/1.55 Arial,sans-serif; font-variant-numeric: tabular-nums; }
+.bulk-prices { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); text-align: center; font: 600 15px/1.55 Arial,sans-serif; font-variant-numeric: tabular-nums; }
 .bulk-prices span { border-radius: 6px; padding: 9px 1px; overflow-wrap: anywhere; }
-.bulk-results[data-pack="0.5"] [data-kg="0.5"],
-.bulk-results[data-pack="1"] [data-kg="1"],
-.bulk-results[data-pack="5"] [data-kg="5"] { background: #e6efe3; box-shadow: inset 0 0 0 1px #87a68a; }
+.bulk-results[data-pack="100ml"] [data-pack-size="100ml"],
+.bulk-results[data-pack="0.5"] [data-pack-size="0.5"],
+.bulk-results[data-pack="1"] [data-pack-size="1"],
+.bulk-results[data-pack="5"] [data-pack-size="5"] { background: #e6efe3; box-shadow: inset 0 0 0 1px #87a68a; }
 .bulk-links { display:flex; flex-wrap:wrap; column-gap:16px; }
 .bulk-list .bulk-links [data-quote] { color: white; background: #174530; border-radius: 6px; padding: 8px 12px; text-decoration:none; }
-@media(max-width: 760px) {
+@media(max-width: 840px) {
   .bulk-controls { grid-template-columns:repeat(2,minmax(0,1fr)); padding:12px; gap:10px; }
   .bulk-controls label { display:flex; flex-direction:column; justify-content:space-between; }
   .bulk-list .bulk-results li { grid-template-columns:minmax(0,1fr); gap:10px; padding:20px 0; }
   .bulk-prices { font-size:clamp(13px,3.65vw,16px); }
 }
+@media(max-width: 500px) {
+  .bulk-prices { grid-template-columns:repeat(2,minmax(0,1fr)); font-size:15px; }
+}
 @media(max-width: 355px) {
   .bulk-controls { grid-template-columns: minmax(0,1fr); }
-  .bulk-prices { font-size:12px; }
 }

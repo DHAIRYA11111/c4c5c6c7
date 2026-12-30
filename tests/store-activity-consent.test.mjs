@@ -32,3 +32,19 @@ test('privacy control takes precedence over a saved grant',()=>{
   const {api,calls,localStorage}=browser(true);localStorage.setItem('spa_analytics_consent','granted');
   api.setJourneyChoice('granted');api.recordBag([]);assert.equal(calls.length,0);
 });
+
+test('consented bags record each 100 ml bottle as volume and retain historical units',()=>{
+  const {api,calls,localStorage}=browser();
+  localStorage.setItem('spa_analytics_consent','granted');
+  api.setJourneyChoice('granted');
+  api.recordBag([
+    {sku:'C-039',litres:'3',quantity_unit:'100ml',name:'private'},
+    {sku:'C-039',litres:.5,quantity_unit:'kg'},
+    {sku:'AG-005',litres:10,quantity_unit:'ml'}
+  ]);
+  assert.deepEqual(calls.at(-1).items,[
+    {sku:'C-039',qty:300,unit:'ml'},
+    {sku:'C-039',qty:.5,unit:'kg'},
+    {sku:'AG-005',qty:10,unit:'ml'}
+  ]);
+});

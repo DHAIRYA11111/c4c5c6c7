@@ -1,5 +1,5 @@
 import { productDisplayName } from './product-identity.js';
-import { PACK_SIZES_KG } from './product-pricing.js';
+import { BOTTLE, PACK_OPTIONS } from './product-pricing.js';
 
 const collections = [
   { category: 'soap-detergent', path: '/soap-detergent-cosmetic-fragrances.html', label: 'Soap & detergent fragrance oils', terms: ['soap', 'detergent', 'laundry'] },
@@ -33,15 +33,19 @@ function words(text) {
 const appTokens = new Set(collections.flatMap(entry => entry.terms));
 const filler = new Set(['and', 'for', 'making', 'pack', 'packs', 'sku', 'code']);
 const stockCode = /\b(ag|dh|fo|eo|sd|c|s)[\s_\p{Pd}]*(\d{1,3})\b/iu;
-const weight = /\b(\d+(?:\.\d+)?)\s*(kg|kgs|kilograms?|g|gm|gms|grams?)\b/i;
+const packPattern = /\b(\d[\d,]*(?:\.\d+)?)\s*(ml|millilitres?|milliliters?|kg|kgs|kilograms?|g|gm|gms|grams?)\b/i;
+const isPack = value => PACK_OPTIONS.includes(value);
 
 function parseQuery(query) {
   let text = String(query ?? '').trim();
-  const size = text.match(weight);
-  let packKg;
+  const size = text.match(packPattern);
+  let pack;
   if (size) {
-    packKg = Number(size[1]) / (/^g/i.test(size[2]) ? 1000 : 1);
-    text = text.replace(weight, ' ');
+    const amount = Number(size[1].replaceAll(',', ''));
+    // A bottle is sold by volume. Unsupported volumes must not become weights.
+    if (/^m/i.test(size[2])) pack = amount === 100 ? BOTTLE : null;
+    else pack = amount / (/^g/i.test(size[2]) ? 1000 : 1);
+    text = text.replace(packPattern, ' ');
   }
   const code = text.match(stockCode);
   const sku = code ? code[1].toUpperCase() + '-' + code[2].padStart(3, '0') : '';
@@ -53,13 +57,13 @@ function parseQuery(query) {
     applications.splice(applications.indexOf('agarbatti'), 1);
     applications.splice(applications.indexOf('dhoop'), 1, 'incense');
   }
-  const terms = tokens.filter(token => !appTokens.has(token));
-  return { sku, packKg, applications, terms };
+  const terms = tokens.filter(token => !appTokens.has(token) && !(pack === BOTTLE && /^bottles?$/.test(token)));
+  return { sku, pack, applications, terms };
 }
 
 export function namedCollection(query) {
-  const { sku, packKg, applications, terms } = parseQuery(query);
-  if (sku || packKg !== undefined || !applications.length || terms.some(t => !['fragrance','oil','compound'].includes(t))) return;
+  const { sku, pack, applications, terms } = parseQuery(query);
+  if (sku || pack !== undefined || !applications.length || terms.some(t => !['fragrance','oil','compound'].includes(t))) return;
   const collection = collections.find(entry => applications.every(token => entry.terms.includes(token)));
   // Preserve the subgroup when the landing page combines several types.
   if (collection?.category === 'agarbatti' && !applications.includes('incense') && applications.length === 1) return;
@@ -79,9 +83,9 @@ function matchesApplication(product, token) {
   return true;
 }
 
-function searchScore(product, {sku, packKg, applications, terms}) {
+function searchScore(product, {sku, pack, applications, terms}) {
   if (sku && sku !== String(product.sku).toUpperCase()) return 0;
-  if (packKg !== undefined && !PACK_SIZES_KG.includes(packKg)) return 0;
+  if (pack !== undefined && !isPack(pack)) return 0;
   if (!applications.every(token => matchesApplication(product, token))) return 0;
   if (!terms.length) return 1;
   const name = words([product.name, productDisplayName(product)].join(' '));
@@ -113,12 +117,12 @@ export function searchCatalogue(products, query) {
 }
 
 export function searchPack(query) {
-  const { packKg } = parseQuery(query);
-  return PACK_SIZES_KG.includes(packKg) ? packKg : undefined;
+  const { pack } = parseQuery(query);
+  return isPack(pack) ? pack : undefined;
 }
 
-export function searchProductUrl(path, kg) {
-  return PACK_SIZES_KG.includes(kg) ? path + (path.includes('?') ? '&' : '?') + 'pack=' + kg : path;
+export function searchProductUrl(path, pack) {
+  return isPack(pack) ? path + (path.includes('?') ? '&' : '?') + 'pack=' + pack : path;
 }
 
 export function resultListing(matches, query) {

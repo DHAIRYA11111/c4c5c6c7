@@ -1,3 +1,5 @@
+import {BOTTLE} from './product-pricing.js';
+export const BOTTLE_SHIPPING = 80;
 export const BASE_SHIPPING = 50;
 export const CHECKOUT_PRICING_VERSION = 'shipping-2026-11-12';
 
@@ -6,7 +8,11 @@ export function shippingCharge(grams) {
 }
 
 export function cartShipping(items) {
-  // The legacy litres field stores the weight in kilograms for bulk packs.
-  const grams = items.reduce((sum, item) => sum + Math.round(Number(item.litres) * 1000), 0);
-  return shippingCharge(grams);
+  // Each bottle has its own delivery fee. Only kg lines use combined weight.
+  let grams = 0, bottles = 0;
+  for (const item of items) {
+    if (item.quantity_unit === BOTTLE) bottles += Number(item.litres);
+    else if (!item.quantity_unit || item.quantity_unit === 'kg') grams += Math.round(Number(item.litres) * 1000);
+  }
+  return shippingCharge(grams) + bottles * BOTTLE_SHIPPING;
 }

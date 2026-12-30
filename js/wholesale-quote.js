@@ -1,13 +1,13 @@
 import {setupCatalogue} from './wholesale-catalogue.js';
 import {trackEcommerce} from './ecommerce.js';
-import {PACK_SIZES_KG, packLabel, packPricing, packLandingPath} from './product-pricing.js';
-import {shippingCharge} from './shipping.js';
+import {BOTTLE, bottlePricing, PACK_SIZES_KG, packLabel, packPricing, packLandingPath} from './product-pricing.js';
+import {BOTTLE_SHIPPING, shippingCharge} from './shipping.js';
 
 const field = suffix => document.getElementById('quote-' + suffix);
 const form = document.querySelector('#wholesale-quote-form');
 const button = form.querySelector('button[type=submit]');
 const product = field('product'), collection = field('collection'), application = field('application');
-const intent = field('intent'), quantity = field('quantity'), notes = field('notes');
+const intent = field('intent'), unit = field('unit'), quantity = field('quantity'), notes = field('notes');
 const result = field('result'), message = field('message'), status = field('status'), preview = field('preview');
 const money = new Intl.NumberFormat('en-IN', {style:'currency', currency:'INR'});
 const choices = [...product.options];
@@ -20,10 +20,30 @@ function filterProducts(sku) {
   product.replaceChildren(...choices.filter(o => !o.value || !collection.value || o.dataset.collection === collection.value));
   product.value = [...product.options].some(o => o.value === sku) ? sku : '';
 }
+// Keep each unit's input independent. Changing units must not convert volume to weight.
+const amounts = {kg:'1', [BOTTLE]:'1'};
+function setQuantityUnit() {
+  const bottles = unit.value === BOTTLE;
+  quantity.min = bottles ? '1' : '0.5';
+  quantity.max = bottles ? '1000' : '10000';
+  quantity.step = bottles ? '1' : '0.001';
+  quantity.inputMode = bottles ? 'numeric' : 'decimal';
+  quantity.value = amounts[unit.value];
+  field('quantity-label').textContent = bottles ? 'Number of 100 ml bottles' : 'Required quantity (kg)';
+  field('quantity-help').textContent = bottles
+    ? 'Choose 1 to 1,000 whole bottles. Shipping is ' + money.format(BOTTLE_SHIPPING) + ' per bottle.'
+    : 'Weight-based packs start at 500 g. Larger orders need confirmation.';
+}
+function bottleLabel(count) {
+  return count + (Number(count) === 1 ? ' bottle' : ' bottles') + ' of 100 ml';
+}
 function updatePreview() {
   const data = product.selectedOptions[0]?.dataset;
-  const kg = Number(quantity.value);
+  const amount = Number(quantity.value);
+  const bottles = unit.value === BOTTLE;
   const bulk = intent.value === 'quote';
+  unit.disabled = !bulk;
+  document.querySelector('[data-quote-unit]').hidden = !bulk;
   quantity.required = bulk;
   quantity.disabled = !bulk;
   document.querySelector('[data-quote-quantity]').hidden = !bulk;
@@ -37,11 +57,14 @@ function updatePreview() {
   link.href = data.page;
   link.textContent = product.value + ' · ' + data.name;
   preview.append(link);
-  if (bulk && PACK_SIZES_KG.includes(kg) && Number(data.rate) > 0) {
-    if (kg !== 0.5) link.href = packLandingPath(data.page, kg);
-    const shipping = shippingCharge(Math.round(kg * 1000));
-    const price = packPricing(data.rate, kg).total;
-    preview.append(' — ' + packLabel(kg) + ' online, ' + money.format(price + shipping) +
+  if (bulk && !quantity.validity.valid) {
+    preview.append(bottles ? ' — Enter a whole number of bottles from 1 to 1,000.' : ' — Enter a weight from 0.5 to 10,000 kg.');
+  } else if (bulk && (bottles || PACK_SIZES_KG.includes(amount)) && Number(data.rate) > 0) {
+    link.href = packLandingPath(data.page, bottles ? BOTTLE : amount);
+    const shipping = bottles ? amount * BOTTLE_SHIPPING : shippingCharge(Math.round(amount * 1000));
+    const price = bottles ? bottlePricing(data.rate, amount).total : packPricing(data.rate, amount).total;
+    const size = bottles ? bottleLabel(amount) : packLabel(amount);
+    preview.append(' — ' + size + ' online, ' + money.format(price + shipping) +
       ' delivered within India (' + money.format(price) + ' incl. GST + ' + money.format(shipping) +
       ' shipping). Our team will confirm your quotation separately.');
   } else if (bulk) {
@@ -58,21 +81,26 @@ function selectProduct() {
 if ([...collection.options].some(o => o.value === initial)) collection.value = initial;
 filterProducts(requested?.value);
 if (['quote','sample','documents'].includes(params.get('intent'))) intent.value = params.get('intent');
-const kg = Number(params.get('quantity'));
-if (kg >= 0.5 && kg <= 10000 && Math.round(kg * 1000) / 1000 === kg) quantity.value = String(kg);
+// Legacy links that specify a quantity alone always mean kilograms.
+const requestedPack = params.get('pack');
+unit.value = requestedPack === BOTTLE || (!requestedPack && !params.has('quantity')) ? BOTTLE : 'kg';
+if (PACK_SIZES_KG.includes(Number(requestedPack))) amounts.kg = requestedPack;
+if (params.has('quantity')) amounts[unit.value] = params.get('quantity');
+setQuantityUnit();
 selectProduct();
 collection.addEventListener('change', () => { filterProducts(product.value); selectProduct(); });
 product.addEventListener('change', selectProduct);
 intent.addEventListener('change', updatePreview);
-quantity.addEventListener('input', updatePreview);
+unit.addEventListener('change', () => { setQuantityUnit(); updatePreview(); });
+quantity.addEventListener('input', () => { amounts[unit.value] = quantity.value; updatePreview(); });
 
 function draft(d) {
   // Only include product details in external links. Contact details stay on the form.
   message.value = [
     'Hello Shiv Prem Agencies,',
-    'I would like to request ' + ({quote:'a bulk quote',sample:'a trial',documents:'product documents'})[d.intent] + '.',
+    'I would like to request ' + ({quote:'a price quotation',sample:'a trial',documents:'product documents'})[d.intent] + '.',
     'Product: ' + (d.sku ? d.sku + ' · ' + product.selectedOptions[0].dataset.name : 'Help me choose'),
-    d.intent === 'quote' && d.quantity ? 'Quantity: ' + d.quantity + ' kg' : '',
+    d.intent === 'quote' && d.quantity ? 'Quantity: ' + (d.quantity_unit === BOTTLE ? bottleLabel(d.quantity) : d.quantity + ' kg') : '',
     d.intent === 'documents' ? 'Which documents are available for my intended use?' :
       d.intent === 'sample' ? 'Please confirm available trial sizes, delivered price and documents.' :
       'Please confirm availability, GST-inclusive price, delivery charge and dispatch time.'
@@ -80,7 +108,13 @@ function draft(d) {
   field('email').href = 'mailto:shivpremagencies16@gmail.com?subject=' + encodeURIComponent('Fragrance request ' + (d.sku || '')) + '&body=' + encodeURIComponent(message.value);
   field('whatsapp').href = 'https://wa.me/919599777465?text=' + encodeURIComponent(message.value);
 }
-field('whatsapp').addEventListener('click', () => draft(Object.fromEntries(new FormData(form))));
+field('whatsapp').addEventListener('click', event => {
+  if (sending || (intent.value === 'quote' && !quantity.reportValidity())) {
+    event.preventDefault();
+    return;
+  }
+  draft(Object.fromEntries(new FormData(form)));
+});
 form.addEventListener('input', () => {
   if (received) {
     requestId = crypto.randomUUID();
@@ -138,15 +172,19 @@ field('copy').addEventListener('click', async () => {
 button.disabled = false;
 
 // Reuse the form without reloading the page or dropping buyer contact details.
-setupCatalogue(document.querySelector('.bulk-list'), (sku, type, weight) => {
+setupCatalogue(document.querySelector('.bulk-list'), (sku, type, pack) => {
   const choice = choices.find(option => option.value === sku);
   if (sending || !choice) return;
   collection.value = choice.dataset.collection;
   filterProducts(sku);
   intent.value = type;
-  if (type === 'quote') quantity.value = weight;
+  if (type === 'quote') {
+    unit.value = pack === BOTTLE ? BOTTLE : 'kg';
+    amounts[unit.value] = pack === BOTTLE ? '1' : pack;
+    setQuantityUnit();
+  }
   selectProduct();
   intent.dispatchEvent(new Event('input', {bubbles: true}));
   intent.focus({preventScroll: true});
   document.getElementById('quote').scrollIntoView({block: 'start'});
-});
+}, unit.value === BOTTLE ? BOTTLE : quantity.value);

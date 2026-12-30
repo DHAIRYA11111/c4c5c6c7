@@ -1,4 +1,4 @@
-import {packLabel} from './product-pricing.js';
+import {BOTTLE, packLabel, packLandingPath} from './product-pricing.js';
 
 const normalize = value => value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
 const pageSize = 8;
@@ -15,7 +15,7 @@ export function filterOils(items, {search, range, scent, pack, budget, sort}) {
   return results;
 }
 
-export function setupCatalogue(section, onRequest) {
+export function setupCatalogue(section, onRequest, initialPack = BOTTLE) {
   if (!section) return;
   const controls = section.querySelector('.bulk-controls');
   const list = section.querySelector('.bulk-results');
@@ -29,19 +29,23 @@ export function setupCatalogue(section, onRequest) {
     budget: controls.querySelector('[data-budget]'),
     sort: controls.querySelector('[data-sort]')
   };
+  if ([...fields.pack.options].some(option => option.value === initialPack)) fields.pack.value = initialPack;
   const items = [...list.children].map(row => {
     const {sku, range, scents} = row.dataset;
-    const name = row.querySelector('.bulk-name a').textContent;
-    const prices = Object.fromEntries([...row.querySelectorAll('[data-kg]')].map(el =>
-      [el.dataset.kg, Number(el.dataset.paise)]));
-    return {row, sku, range, name, prices, scents: scents.split(' '),
+    const link = row.querySelector('.bulk-name a');
+    const name = link.textContent;
+    const prices = Object.fromEntries([...row.querySelectorAll('[data-pack-size]')].map(el =>
+      [el.dataset.packSize, Number(el.dataset.paise)]));
+    return {row, sku, range, name, link, page: link.getAttribute('href'), prices, scents: scents.split(' '),
       search: normalize(row.querySelector('.bulk-name').textContent)};
   });
   let results = [], shown = 0;
   function showMore() {
-    const pack = packLabel(fields.pack.value);
+    const size = fields.pack.value === BOTTLE ? BOTTLE : Number(fields.pack.value);
+    const pack = packLabel(size);
     const batch = results.slice(shown, shown + pageSize);
-    for (const {row, name, sku} of batch) {
+    for (const {row, name, sku, link, page} of batch) {
+      link.href = size === BOTTLE ? page : packLandingPath(page, size);
       const quote = row.querySelector('[data-quote]');
       quote.hidden = false;
       quote.textContent = 'Quote for ' + pack;

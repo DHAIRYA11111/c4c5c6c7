@@ -1,10 +1,10 @@
 import {collectionCards} from './collection-cards.js';
-import {refreshBagPrices} from './product-pricing.js';
-import {cartShipping,CHECKOUT_PRICING_VERSION} from './shipping.js';
+import {BOTTLE, bottlePricing, packLabel, christmasPrice, refreshBagPrices} from './product-pricing.js';
+import {BOTTLE_SHIPPING,cartShipping,CHECKOUT_PRICING_VERSION} from './shipping.js';
 import {promoTotals} from './promo-totals.js';
 import {applyResponsiveImages} from './optimized-images.js';
 import {recordBag} from './store-activity.js';
-import {trackEcommerce, trackCart, trackPurchase, cartItems} from './ecommerce.js';
+import {trackCart, trackPurchase, cartItems} from './ecommerce.js';
 import { productDetailUrl } from './product-links.js';
 import {ensureCheckoutProfile} from './supabase.js';
 import {loadPublicCatalogue} from './public-catalogue.js';
@@ -19,18 +19,17 @@ import { supabase, getCurrentProfile, friendlyError } from './supabase.js';
 import { wishlistHeart, initWishlist, toggleWishlist, isWishlisted, renderWishlist } from './wishlist.js';
 import { openRazorpayCheckout } from './razorpay.js';
 import { recoverProductOrder } from './order-recovery.js';
-import { isTenMl, cartLinePrice, cartUnitPrice, cartQuantityLabel, cartPayload } from './cart-quantity.js';
+import { isBottle, isValidCartItem, cartLinePrice, cartUnitPrice, cartQuantityLabel, cartPayload } from './cart-quantity.js';
 import { productImageMarkup, bindProductImageFallbacks } from './product-art.js';
 
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
 const money = n => '₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
-const weight = n => Number(n)<1 ? Math.round(Number(n)*1000)+' g' : Number(Number(n).toFixed(3))+' kg';
 const price = p => Number(p.price_per_kg ?? p.price);
 const LOCAL_PRODUCTS = [...DEFAULT_PRODUCTS, ...AGARBATTI_PRODUCTS, ...PERFUME_PRODUCTS];
 let products = [...LOCAL_PRODUCTS], settings={}, profile=null, authMode='login', cart=[], lastFocus, toastTimer, galleryTimer, galleryPaused=false, accountData={addresses:[],orders:[]}, pendingOrder=null, pendingSignature='';
 let retiredPacksRemoved=false;
-try { const data=JSON.parse(localStorage.getItem('spa_cart')||'[]'); if(Array.isArray(data)) cart=data.filter(p=>p&&p.id&&p.quantity_unit!=='ml'&&Number(p.litres)>0&&Number.isFinite(price(p))); if(Array.isArray(data)&&cart.length!==data.length) { retiredPacksRemoved=data.some(p=>p?.quantity_unit==='ml'); localStorage.setItem('spa_cart',JSON.stringify(cart)); } } catch {}
+try { const data=JSON.parse(localStorage.getItem('spa_cart')||'[]'); if(Array.isArray(data)) cart=data.filter(isValidCartItem); if(Array.isArray(data)&&cart.length!==data.length) { retiredPacksRemoved=data.some(p=>p?.quantity_unit==='ml'); localStorage.setItem('spa_cart',JSON.stringify(cart)); } } catch {}
 
 function showToast(message) { const t=$('#toast'); if(!t)return; clearTimeout(toastTimer); t.textContent=message; t.classList.add('show'); toastTimer=setTimeout(()=>t.classList.remove('show'),5000); }
 function openDrawer(id) { closeDrawers(false); lastFocus=document.activeElement; const d=$('#'+id); if(!d)return; d.inert=false; d.setAttribute('aria-hidden','false'); d.classList.add('open'); $('#overlay')?.classList.add('show'); d.querySelector('button,input,a')?.focus(); }
@@ -64,8 +63,11 @@ function renderFeaturedProducts() {
    const rest=categoryProducts.filter(p=>!selected.some(s=>s.id===p.id)).sort((a,b)=>Number(Boolean(b.image_url))-Number(Boolean(a.image_url)));
    const picks=[...selected,...rest].slice(0,3);
    return '<section class="featured-group" aria-label="'+title+'"><div class="featured-group-head"><h3>'+title+' <small>YOUR NEXT CREATION STARTS HERE</small></h3><a class="underlined-link" href="'+url+'">See all fragrances <svg class="ui-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div><div class="featured-grid">'+picks.map(p=>{
-    const href=productDetailUrl(p, url),buyUrl=url+'?p='+encodeURIComponent(p.id),saved=isWishlisted(p.id), tag=p.collection||p.tag;
-    return '<article class="featured-card"><div class="featured-img-wrap"><span class="featured-badge">'+(tag==='signature'?'Signature blend':category==='fragrance-oil'?'Perfume concentrate':category==='candle'?'Candle fragrance':'Incense fragrance')+'</span><button class="wishlist-toggle '+(saved?'saved':'')+'" data-wishlist-id="'+esc(p.id)+'" aria-label="Save '+esc(p.name)+' to wishlist" aria-pressed="'+saved+'">'+wishlistHeart+'</button><a href="'+href+'">'+productImageMarkup(p)+'</a></div><div class="featured-info"><div><a href="'+href+'"><h4>'+esc(p.name)+'</h4></a><p class="featured-category">'+(category==='fragrance-oil'?'THE PERFUME ATELIER':category==='candle'?'THE CANDLE LIBRARY':'AGARBATTI & DHOOP')+'</p></div><p class="featured-price">'+money(price(p))+' <small>/ kg</small><a class="view-fragrance" href="'+href+'">Explore fragrance ↗︎</a><form action="'+url+'" method="get" class="featured-buy-form"><input type="hidden" name="p" value="'+esc(p.id)+'"><input type="hidden" name="buy" value="1"><input type="hidden" name="pack" value="0.5"><button class="buy-now" type="submit">Buy now</button></form></p></div></article>';
+    const path=productDetailUrl(p, url);
+    const href=esc(path+(path.includes('?')?'&':'?')+'pack='+BOTTLE);
+    const saved=isWishlisted(p.id), tag=p.collection||p.tag;
+    const original=christmasPrice(p)?'<del class="sale-original">'+money(bottlePricing(p.original_price_per_kg).total)+'</del> ':'';
+    return '<article class="featured-card"><div class="featured-img-wrap"><span class="featured-badge">'+(tag==='signature'?'Signature blend':category==='fragrance-oil'?'Perfume concentrate':category==='candle'?'Candle fragrance':'Incense fragrance')+'</span><button class="wishlist-toggle '+(saved?'saved':'')+'" data-wishlist-id="'+esc(p.id)+'" aria-label="Save '+esc(p.name)+' to wishlist" aria-pressed="'+saved+'">'+wishlistHeart+'</button><a href="'+href+'">'+productImageMarkup(p)+'</a></div><div class="featured-info"><div><a href="'+href+'"><h4>'+esc(p.name)+'</h4></a><p class="featured-category">'+(category==='fragrance-oil'?'THE PERFUME ATELIER':category==='candle'?'THE CANDLE LIBRARY':'AGARBATTI & DHOOP')+'</p></div><div class="featured-price">'+original+money(bottlePricing(price(p)).total)+' <small>/ '+packLabel(BOTTLE)+' incl. GST</small><a class="view-fragrance" href="'+href+'">Explore fragrance ↗︎</a><form action="'+url+'" method="get" class="featured-buy-form"><input type="hidden" name="p" value="'+esc(p.sku||p.id)+'"><input type="hidden" name="buy" value="1"><input type="hidden" name="pack" value="'+BOTTLE+'"><button class="buy-now" type="submit" aria-label="Buy 100 ml of '+esc(p.name)+'">Buy 100 ml</button></form></div></div></article>';
    }).join('')+'</div></section>';
  }).join('');
  applyResponsiveImages(grid);
@@ -91,9 +93,26 @@ function renderCart() {
  for(const id of ['cart-count','drawer-count']){const el=$('#'+id);if(el)el.textContent=cart.length;}
  for(const [id,value]of Object.entries({'cart-subtotal':subtotal,'checkout-subtotal':subtotal,'cart-gst':gst,'checkout-gst':gst,'cart-shipping':shipping,'checkout-shipping':shipping,'cart-total':total,'checkout-total':total}))if($('#'+id))$('#'+id).textContent=money(value);
  refreshPromoTotals($('#checkout-form'));
- $('#cart-items').innerHTML=cart.length?cart.map((p,i)=>'<article class="cart-line"><div><h4>'+esc(p.name)+'</h4><p>'+cartQuantityLabel(p)+' · '+money(cartUnitPrice(p))+'/'+(isTenMl(p)?'10 ml':'kg')+'</p><div class="cart-stepper"><button data-cart-step="'+i+'" data-step="-0.5" aria-label="Reduce '+esc(p.name)+' quantity">−</button><span>'+cartQuantityLabel(p)+'</span><button data-cart-step="'+i+'" data-step="0.5" aria-label="Increase '+esc(p.name)+' quantity">+</button></div><button class="remove" data-remove="'+i+'">Remove</button></div><strong>'+money(cartLinePrice(p))+'</strong></article>').join(''):'<div class="wishlist-empty"><span>↗︎</span><h3>Make room for a new favourite.</h3><p>Your bag is waiting for its first fragrance.</p><a href="candle-fragrances.html" class="button primary">Explore candle fragrances ↗︎</a></div>';
+ $('#cart-items').innerHTML=cart.length?cart.map((p,i)=>{
+  const bottle=isBottle(p);
+  const unit=bottle?packLabel(BOTTLE):'kg';
+  const step=bottle?1:0.5;
+  const title=esc(p.name)+' ('+unit+')';
+  const delivery=bottle?' · '+money(BOTTLE_SHIPPING)+' shipping per bottle':'';
+  return `<article class="cart-line"><div><h4>${esc(p.name)}</h4><p>${money(cartUnitPrice(p))}/${unit}${delivery}</p>
+   <div class="cart-stepper"><button type="button" data-cart-step="${i}" data-step="${-step}" aria-label="Reduce ${title} quantity" ${Number(p.litres)<=(bottle?1:0.1)?'disabled':''}>−</button>
+   <span>${cartQuantityLabel(p)}</span><button type="button" data-cart-step="${i}" data-step="${step}" aria-label="Increase ${title} quantity" ${Number(p.litres)>=(bottle?1000:10000)?'disabled':''}>+</button></div>
+   <button class="remove" type="button" data-remove="${i}" aria-label="Remove ${title}">Remove</button></div><strong>${money(cartLinePrice(p))}</strong></article>`;
+ }).join(''):'<div class="wishlist-empty"><span>↗︎</span><h3>Make room for a new favourite.</h3><p>Your bag is waiting for its first fragrance.</p><a href="candle-fragrances.html" class="button primary">Explore candle fragrances ↗︎</a></div>';
  document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{cart.splice(Number(b.dataset.remove),1);saveCart();});
- document.querySelectorAll('[data-cart-step]').forEach(b=>b.onclick=()=>{const p=cart[Number(b.dataset.cartStep)];p.litres=isTenMl(p)?Math.max(10,Number(p.litres)+Math.sign(Number(b.dataset.step))*10):Math.max(.1,Math.round((Number(p.litres)+Number(b.dataset.step))*100)/100);saveCart();});
+ document.querySelectorAll('[data-cart-step]').forEach(b=>b.onclick=()=>{
+  const index=Number(b.dataset.cartStep), item=cart[index], step=Number(b.dataset.step);
+  const next=Math.round((Number(item.litres)+step)*100)/100;
+  item.litres=isBottle(item)?Math.min(1000,Math.max(1,next)):Math.min(10000,Math.max(.1,next));
+  saveCart();
+  const buttons=[...document.querySelectorAll(`[data-cart-step="${index}"]:enabled`)];
+  (buttons.find(button=>Number(button.dataset.step)===step)||buttons[0])?.focus();
+ });
  $('#checkout-btn').disabled=!cart.length;
 }
 async function fetchAccountData(){
@@ -174,9 +193,9 @@ async function submitCheckout(event){
  const signature=JSON.stringify({user:profile.id,items,form});
  if(!pendingOrder||signature!==pendingSignature){
  const orderData={pricing_version:CHECKOUT_PRICING_VERSION,promo_code:checkoutPromoCode(event.target),name:form.name,email:form.email,phone:form.phone,address:{address:form.address,city:form.city,pin:form.pin,notes:form.notes}};
- const pricedItems=items.map(item=>({...item,price_per_kg:byId.get(String(item.id)).price_per_kg,price_10ml:byId.get(String(item.id)).price_10ml}));
+ const pricedItems=items.map(item=>({...item,price_per_kg:byId.get(String(item.id)).price_per_kg}));
  pendingOrder=await recoverProductOrder(supabase,profile.id,pricedItems,orderData);
- if(!pendingOrder){const {data,error}=await supabase.rpc('create_order',{order_data:orderData,item_data:items});if(error)throw error;pendingOrder=data;await saveAddress(form);}
+ if(!pendingOrder){const {data,error}=await supabase.rpc(items.some(isBottle)?'create_bottle_order':'create_order',{order_data:orderData,item_data:items});if(error)throw error;pendingOrder=data;await saveAddress(form);}
  pendingSignature=signature;
  }
  const order=pendingOrder;
@@ -213,7 +232,7 @@ function bindEvents(){
  if(e.key==='Tab'){const d=$('.drawer.open');if(!d)return;const controls=[...d.querySelectorAll('button,a[href],input,select,textarea')].filter(x=>!x.disabled);if(!controls.length)return;const first=controls[0],last=controls.at(-1);if(e.shiftKey&&document.activeElement===first){last.focus();e.preventDefault();}else if(!e.shiftKey&&document.activeElement===last){first.focus();e.preventDefault();}}
  });
  const hash=()=>{if(location.hash==='#account'){openDrawer('account-drawer');renderAccount();}};window.addEventListener('hashchange',hash);hash();
- window.addEventListener('storage',event=>{if(event.key==='spa_cart'){try{const data=JSON.parse(event.newValue||'[]');cart=Array.isArray(data)?data.filter(p=>p?.id&&p.quantity_unit!=='ml'&&Number(p.litres)>0):[];renderCart();}catch{}}});
+ window.addEventListener('storage',event=>{if(event.key==='spa_cart'){try{const data=JSON.parse(event.newValue||'[]');cart=Array.isArray(data)?data.filter(isValidCartItem):[];renderCart();}catch{}}});
  initWishlist();
 }
 async function init(){

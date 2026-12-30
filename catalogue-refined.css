@@ -356,3 +356,36 @@ body[data-catalogue] :focus-visible{outline:2px solid #008742;outline-offset:5px
   #checkout-dialog .address-form > * { grid-column:1 / -1; min-width:0; }
   #checkout-dialog .address-form input:not([type=checkbox]) { width:100%; font-size:1rem; }
 }
+
+/* Keep pack units and GST visible on narrow cards and the pack picker. */
+.catalogue-page .pcard-price small, .catalogue-page .pcard-pack-note {
+  color: #48614d;
+  font-size: .78rem;
+  line-height: 1.45;
+}
+.catalogue-page .pcard .pill-btn[data-add],
+.catalogue-page .pcard .pill-btn[data-buy] {
+  min-height: 44px;
+  white-space: normal;
+  line-height: 1.25;
+  align-items: center;
+}
+.catalogue-page .pcard .pill-btn[data-buy] { margin-top: 8px; justify-content: center; }
+.catalogue-page .pp-sizes { grid-template-columns: repeat(auto-fit, minmax(min(96px,100%),1fr)); }
+.catalogue-page .pp-size { min-height: 52px; font-size: .9rem; }
+.catalogue-page .pp-size small { font-size: .8rem; color: #35513d; }
+.catalogue-page .pp-size[aria-pressed="true"] { background: #123c2b; color: #fff; }
+.catalogue-page .pp-size[aria-pressed="true"] small { color: inherit; }
+.catalogue-page .pp-taxnote { color: #48614d; font-size: .85rem; }
+.catalogue-page .bottle-quantity { display: flex; align-items: center; gap: .5rem; margin-block: .5rem; flex-wrap: wrap; font-size: .875rem; }
+.catalogue-page .bottle-quantity button {
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 1px solid #65806d;
+  color: #123c2b;
+  font-size: 1.125rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.catalogue-page .bottle-quantity button:disabled { opacity: .48; cursor: default; }

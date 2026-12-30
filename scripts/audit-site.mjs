@@ -2,7 +2,8 @@ import {merchantProductImage} from '../lib/merchant-feed.js';
 import {SAMPLE_PRICE} from '../js/sample-box-model.js';
 import {readFile, readdir, access, writeFile} from 'node:fs/promises';
 import path from 'node:path';
-import {PACK_SIZES_KG, packLandingPath, packPricing} from '../js/product-pricing.js';
+import {BOTTLE_SHIPPING, shippingCharge} from '../js/shipping.js';
+import {BOTTLE, PACK_OPTIONS, packLabel, packLandingPath, packPricing} from '../js/product-pricing.js';
 const root=path.resolve('dist'),base='https://www.shivpremagencies.in';
 const files=(await readdir(root)).filter(f=>f.endsWith('.html')&&!/^[0-9a-f-]{36}\.html$/.test(f));
 const snapshot=JSON.parse(await readFile('content/catalogue-snapshot.json','utf8'));
@@ -61,27 +62,44 @@ for(const [file,html]of htmlByFile){
       productImages.set(image,p.sku);
      }
      required(file,!productIds.has(item.productGroupID),'duplicate product group ID');productIds.add(item.productGroupID);
-     required(file,item.hasVariant?.length===PACK_SIZES_KG.length,'missing pack variants');
+     required(file,item.hasVariant?.length===PACK_OPTIONS.length,'missing pack variants');
+     required(file,/<title>[^<]*100 ml[^<]*<\/title>/.test(html),'bottle missing from product title');
+     required(file,html.match(/<meta name="description" content="([^"]+)"/)?.[1].includes('100 ml'),'bottle missing from product description');
+     const seenPacks=new Set();
      for(const variant of item.hasVariant||[]){
       variants++;
       required(file,variant.sku&&variant.brand?.name==='Shiv Prem Agencies'&&Boolean(variant.image?.length)===Boolean(merchantProductImage(p)),'incomplete variant');
       if(photo) required(file,variant.image?.[0]===item.image?.[0],'pack photo differs from group');
-      const kg=variant.weight?.value;
-      required(file,PACK_SIZES_KG.includes(kg),'unexpected pack');
+      const bottle = variant.size === packLabel(BOTTLE);
+      const pack = bottle ? BOTTLE : variant.weight?.value;
+      required(file,PACK_OPTIONS.includes(pack) && !seenPacks.has(pack),'unexpected or duplicate pack variant');
+      seenPacks.add(pack);
+      if (bottle) {
+       const volume = variant.additionalProperty;
+       required(file,!variant.weight && volume?.unitCode === 'MLT' && volume.value === 100,'bottle must have volume without assumed weight');
+       required(file,variant.sku === p.sku + '-100ML','incorrect bottle SKU');
+      }
+      const target = packLandingPath('/'+file, pack);
+      const shipping = bottle ? BOTTLE_SHIPPING : shippingCharge(Math.round(pack*1000));
+      const total = packPricing(p.price_per_kg,pack).total;
       if(snapshot.live){
-       required(file,variant.offers?.priceCurrency==='INR'&&Number(variant.offers?.price)===packPricing(p.price_per_kg,kg).total,'variant price differs from checkout');
-       required(file,variant.offers?.url===base+packLandingPath('/'+file,kg),'variant URL mismatch');
+       required(file,variant.offers?.priceCurrency==='INR'&&Number(variant.offers?.price)===total,'variant price differs from checkout');
+       required(file,variant.offers?.url===base+target,'variant URL mismatch');
+       required(file,Number(variant.offers?.shippingDetails?.shippingRate?.value)===shipping,'variant shipping differs from checkout');
       }
-      required(file,html.includes(`data-price-row="${kg}"`),'variant missing from visible price table');
-      if (kg !== 0.5) {
-       const variantPath = packLandingPath('/'+file, kg).slice(1);
-       const landing = await readFile(path.join(root, variantPath), 'utf8');
-       const price = landing.match(/data-pack-total>₹([\d,.]+)/)?.[1];
-       required(variantPath, landing.includes(`quantity=${kg}#quote`), 'wholesale quantity differs from selected pack');
-       required(variantPath, Number(price?.replaceAll(',', '')) === packPricing(p.price_per_kg, kg).total, 'initial price differs from checkout');
-       required(variantPath, landing.includes(`<option value="${kg}" selected>`) && landing.includes(`name="pack" value="${kg}"`), 'wrong pack selected in initial HTML');
-       required(variantPath, landing.includes(`rel="canonical" href="${base}/${file}"`), 'pack landing canonical mismatch');
-      }
+      required(file,html.includes(`data-price-row="${pack}"`),'variant missing from visible price table');
+      const variantPath = bottle ? file : target.slice(1);
+      const landing = bottle ? html : await readFile(path.join(root, variantPath), 'utf8');
+      const price = landing.match(/data-pack-total>₹([\d,.]+)/)?.[1];
+      const delivered = landing.match(/data-pack-delivered>₹([\d,.]+)/)?.[1];
+      const quoteParam = bottle ? `pack=${BOTTLE}` : `quantity=${pack}`;
+      required(variantPath, landing.includes(quoteParam+'#quote'), 'wholesale selection differs from selected pack');
+      required(variantPath, Number(price?.replaceAll(',', '')) === total, 'initial price differs from checkout');
+      required(variantPath, Number(delivered?.replaceAll(',', '')) === Number((total+shipping).toFixed(2)), 'incorrect delivered amount');
+      required(variantPath, landing.includes(`<option value="${pack}" selected>`) && landing.includes(`name="pack" value="${pack}"`) && landing.includes(`data-buy-label>Buy now · ${packLabel(pack)}`), 'wrong pack selected in initial HTML');
+      const options = landing.match(/<select [^>]*data-product-pack[^>]*>([\s\S]*?)<\/select>/)?.[1] || '';
+      required(variantPath, (options.match(/<option [^>]* selected>/g)||[]).length===1,'expected one preselected pack');
+      required(variantPath, landing.includes(`rel="canonical" href="${base}/${file}"`), 'pack landing canonical mismatch');
      }
      required(file,graph.some(x=>x['@type']==='BreadcrumbList'),'missing product breadcrumbs');
     }
@@ -132,11 +150,13 @@ for(const [file,html]of htmlByFile){
 }
 const sample=htmlByFile.get('sample-box.html')||'';
 required('sample-box.html',(sample.match(/class="sample-shipping-note"/g)||[]).length===1,'sample shipping note missing or duplicated');
-required('checkout',[...htmlByFile.values()].some(html=>html.includes('Shipping within India costs ₹50 for the first 100 g, plus ₹30 for each additional 100 g or part thereof. The Discovery Box ships for ₹50.')),'checkout does not state the shipping rule');
+const checkout = htmlByFile.get('index.html')?.match(/<dialog id="checkout-dialog"[^>]*>([\s\S]*?)<\/dialog>/)?.[1] || '';
+required('checkout',checkout.includes('₹50 for the first 100 g') && checkout.includes('₹30 for each additional 100 g') && /Discovery Box[^.]{0,50}₹50/.test(checkout), 'checkout does not state the weight and sample box shipping rules');
+required('checkout',checkout.includes('100 ml') && checkout.includes('₹'+BOTTLE_SHIPPING), 'checkout is missing bottle delivery charges');
 const feed=await readFile(path.join(root,'merchant-feed.xml'),'utf8');
 const feedIds=[...feed.matchAll(/<g:id>([^<]+)<\/g:id>/g)].map(m=>m[1]);
 required('feed',new Set(feedIds).size===feedIds.length,'duplicate pack ID');
-required('feed',feedIds.length===(snapshot.live?snapshot.products.filter(p=>merchantProductImage(p)).length*PACK_SIZES_KG.length+1:0),'incorrect offer count');
+required('feed',feedIds.length===(snapshot.live?snapshot.products.filter(p=>merchantProductImage(p)).length*PACK_OPTIONS.length+1:0),'incorrect offer count');
 const config=JSON.parse(await readFile('vercel.json','utf8'));
 required('redirect',config.redirects.some(r=>r.source==='/index.html'&&r.destination==='/'&&r.statusCode===301),'homepage must use 301');
 const robots=await readFile(path.join(root,'robots.txt'),'utf8');required('robots',!/^Disallow:\s*\/\s*$/m.test(robots)&&robots.includes('Sitemap: '+base+'/sitemap.xml'),'robots blocks public pages or omits sitemap');

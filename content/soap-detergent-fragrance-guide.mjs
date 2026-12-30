@@ -5,7 +5,7 @@ export default {
   category: 'Soap & laundry',
   readTime: '3 min read',
   published: '2026-12-11',
-  updated: '2026-12-11',
+  updated: '2026-12-30',
   description: 'Shortlist soap and detergent fragrance oils, check supplier documents and compare trials in bar soap, hand wash, detergent or fabric conditioner.',
   image: '/assets/products/shiv-prem-categories-soap-539254512cdf.webp',
   imageAlt: 'Laundry detergent powder spilling from a red scoop beside folded fabric',
@@ -31,7 +31,8 @@ export default {
       id: 'repeat-and-order',
       title: 'Take a repeatable trial into your next order',
       html: `<p>Label the samples A and B and keep the names on a separate sheet. Record the base version, fragrance and batch code, amounts weighed and observation date. Write one concrete note at each stage. “Citrus was clear in the lather and faint on the dry bar” is easier to act on than “B was stronger”. Repeat your preferred result with a fresh batch before increasing the order.</p>
-<p>For a <a href="/wholesale-fragrance-oils.html">wholesale fragrance quote in India</a>, send the chosen code, required weight and delivery PIN code. Ask the supplier to confirm the pack price including GST, shipping and current availability. Keep the reference sample so you can compare the next delivery with the trial you approved.</p>`
+<p>For another trial of one fragrance, order a 100 ml bottle using the code on the approved sample. If your formula uses grams, weigh the oil you dispense.</p>
+<p>For a <a href="/wholesale-fragrance-oils.html">wholesale fragrance quote in India</a>, send the chosen code, bottle count or weight and delivery PIN code. Ask the supplier to confirm the pack price including GST, shipping and current availability. Keep the reference sample so you can compare the next delivery with the trial you approved.</p>`
     }
   ],
   takeaway: 'Keep a sample of the finished bar, wash or treated fabric alongside its trial record. It gives your next batch a concrete reference.',

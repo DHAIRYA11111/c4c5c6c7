@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto';
+import {BOTTLE} from '../js/product-pricing.js';
 import pages from '../content/product-pages.json' with {type:'json'};
 
 const origins = new Set(['https://www.shivpremagencies.in','https://shivpremagencies.in']);
@@ -11,10 +12,22 @@ export function enquiryRecord(body) {
   if ((!email && !phone) || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) || (phone && (!/^[+()\d\s-]{7,25}$/.test(phone) || !/^\d{7,15}$/.test(phone.replace(/\D/g, ''))))) throw new Error('Enter a valid email address or phone number.');
   const deadline=text('deadline',10);
   if(deadline && !/^\d{4}-\d{2}-\d{2}$/.test(deadline))throw new Error('Check the requested date.');
-  const quantity=Number(body.quantity);
-  if (intent==='quote' && (!Number.isFinite(quantity) || quantity<0.5 || quantity>10000)) throw new Error('Enter a quote quantity between 0.5 and 10,000 kg.');
+  let quantityLine = '';
+  if (intent === 'quote') {
+    // Older submissions only supplied quantity and always meant kilograms.
+    const unit = body.quantity_unit ?? body.pack ?? 'kg';
+    if (![BOTTLE, 'kg'].includes(unit) || (body.pack != null && body.pack !== unit)) throw new Error('Choose weight in kg or 100 ml bottles.');
+    const quantity = ['string','number'].includes(typeof body.quantity) ? Number(body.quantity) : NaN;
+    if (unit === BOTTLE) {
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > 1000) throw new Error('Choose 1 to 1,000 whole 100 ml bottles.');
+      quantityLine = `Quantity: ${quantity} ${quantity === 1 ? 'bottle' : 'bottles'} of 100 ml`;
+    } else {
+      if (!Number.isFinite(quantity) || quantity < 0.5 || quantity > 10000) throw new Error('Enter a quote quantity between 0.5 and 10,000 kg.');
+      quantityLine = `Quantity: ${quantity} kg`;
+    }
+  }
   if (!sku && notes.length<5) throw new Error('Describe the fragrance you need.');
-  const message=[`Request: ${intent}`,`Product: ${sku || 'Help me choose'}`,`Application: ${application}`,intent==='quote'?`Quantity: ${quantity} kg`:'Trial size or documents: please confirm available options',`Delivery PIN: ${pin}`,deadline?`Requested deadline: ${deadline} (subject to confirmation)`:'',notes?`Requirements: ${notes}`:''].filter(Boolean).join('\n');
+  const message=[`Request: ${intent}`,`Product: ${sku || 'Help me choose'}`,`Application: ${application}`,quantityLine || 'Trial size or documents: please confirm available options',`Delivery PIN: ${pin}`,deadline?`Requested deadline: ${deadline} (subject to confirmation)`:'',notes?`Requirements: ${notes}`:''].filter(Boolean).join('\n');
   const record={name,email,phone:phone||null,application:`Wholesale ${intent} · ${sku||'Help me choose'}`,message,status:'new',user_id:null};
   // Same submission and retry produce the same primary key. Changed requests
   // produce a new key, without storing customer details in URLs or analytics.
