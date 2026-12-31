@@ -6,10 +6,15 @@ import handler from '../api/merchant-corrections.js';
 const products = ['C-013','C-017','DH-008','AG-023'].map(sku => ({sku, price_per_kg:1800}));
 const item = (feed, id) => [...feed.matchAll(/<item>(.*?)<\/item>/gs)].map(match => match[1]).find(value => value.includes(`<g:id>${id}</g:id>`));
 
-test('exported existing IDs receive only five current GST prices and checkout shipping for all 25 offers', () => {
+test('exported existing IDs receive eight current GST prices and checkout shipping for all 27 offers', () => {
   const feed = merchantCorrections(products);
-  assert.equal([...feed.matchAll(/<item>/g)].length, 25);
-  assert.equal([...feed.matchAll(/<g:shipping>/g)].length, 25);
+  assert.equal([...feed.matchAll(/<item>/g)].length, 27);
+  assert.equal([...feed.matchAll(/<g:shipping>/g)].length, 27);
+  for (const [kg, price] of [[1, '2124.00'], [6, '12744.00'], [7, '14868.00']]) {
+    assert.ok(item(feed, `AG-023_ag-023-${kg}kg`).includes(`<g:price>${price} INR</g:price>`));
+  }
+  assert.equal([...feed.matchAll(/<g:price>/g)].length, 35);
+  assert.equal(new Set([...feed.matchAll(/<g:id>(.*?)<\/g:id>/g)].map(match => match[1])).size, 27);
   assert.match(item(feed,'AG-023_ag-023-2kg'), /<g:price>4248.00 INR<\/g:price>/);
   assert.match(item(feed,'AG-023_ag-023-10kg'), /<g:price>21240.00 INR<\/g:price>/);
   assert.match(item(feed,'AG-023_ag-023-9kg'), /<g:shipping><g:country>IN<\/g:country><g:price>2720.00 INR<\/g:price>/);

@@ -116,7 +116,7 @@
     "id": "AG-023_ag-023-1kg",
     "sku": "AG-023",
     "kg": 1.0,
-    "attribute": "shipping"
+    "attribute": "price"
   },
   {
     "id": "C-017_c-017-7kg",
@@ -147,5 +147,17 @@
     "sku": "AG-023",
     "kg": 0.5,
     "attribute": "shipping"
+  },
+  {
+    "id": "AG-023_ag-023-6kg",
+    "sku": "AG-023",
+    "kg": 6.0,
+    "attribute": "price"
+  },
+  {
+    "id": "AG-023_ag-023-7kg",
+    "sku": "AG-023",
+    "kg": 7.0,
+    "attribute": "price"
   }
 ]
